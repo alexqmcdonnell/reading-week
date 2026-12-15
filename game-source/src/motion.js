@@ -19,6 +19,8 @@ const FX=(g,p,id,k=1)=>g.sound?.(id,p.x,p.z,clip(k))
 // Metres fallen from the top of a flight before a landing counts as big.
 // Well above any jump on flat ground, even with spring-heeled boots.
 const BIG_DROP=4
+// The swimmer's hop: seconds up and down, and metres out of the water.
+const HOP=.62,HOP_HEIGHT=.55
 const deck=(w,p,x,z)=>w.deck?.(x,z,p.y)??w.height(x,z)
 const floorAt=(g,x,z)=>g.glider?.flying?g.glider.ground(g.player,x,z):
   ledgeFloor(g.world,g.player,x,z,deck(g.world,g.player,x,z))
@@ -345,7 +347,7 @@ function enterWater(g,p,q){
   p.mode=q.mode='swim';p.grounded=false;p.air=p.clearance=0;p.wade=1
   p.y=-1.15;p.vy=0;p.surface='water';p.stride=0
   p.takeoff=0;p.touchdown=.42
-  q.jump=q.grace=q.up=q.grade=0
+  q.jump=q.grace=q.up=q.grade=q.hop=0
   FX(g,p,'splash',.64+.038*p.speed)
   g.fx?.('splash',p.x,.06,p.z)
 }
@@ -462,7 +464,18 @@ function tyres(w,p,q,dt,d){
 function strokes(g,p,q,dt,d){
   const swimmer=p.mode==='swim'
   if(swimmer){
-    p.y=-1.15+.027*sin(2*p.stride)
+    let pop=0
+    if(q.hop>0){
+      q.hop+=dt
+      const u=q.hop/HOP
+      if(u>=1){
+        q.hop=0
+        FX(g,p,'splash',.5)
+        g.fx?.('splash',p.x,.06,p.z)
+      }else pop=HOP_HEIGHT*sin(PI*u)*(1-.25*u)
+    }
+    p.swimHop=pop/HOP_HEIGHT
+    p.y=-1.15+.027*sin(2*p.stride)*(1-p.swimHop)+pop
     p.air=p.vy=0;p.grounded=false;p.wade=1
   }
   if(p.mode==='bike'){
@@ -544,7 +557,16 @@ function tick(g,p,q,dt){
       q.grace=q.jump=0
       FX(g,p,'jump',bike ? .56:.78)
     }
-  }else q.jump=q.grace=0
+  }else{
+    // Treading water, jump is a little pop up out of the water and back:
+    // a water polo lift, not a leap.
+    if(swim&&q.jump>0&&!(q.hop>0)){
+      q.hop=1e-4
+      FX(g,p,'splash',.42)
+      g.fx?.('splash',p.x,.06,p.z)
+    }
+    q.jump=q.grace=0
+  }
   if(p.mode==='foot'&&parkour(g,p,q,dt)){releaseSlope(p);return}
   if(bike){
     tricks(g,p,q,dt)

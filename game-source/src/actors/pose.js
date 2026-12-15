@@ -17,7 +17,7 @@ function local(dst,bone,x,y,z){return dst.set(x,y,z).applyQuaternion(bone.quater
 function fraction(t){return t-Math.floor(t)}
 // Radius of the circle where the upper and lower limb can meet. A small
 // allowance near extension smooths the last few centimetres at toe-off.
-const tangent=vec(),bend=vec(),middle=vec(),axis=vec()
+const tangent=vec(),bend=vec(),middle=vec(),axis=vec(),V3=vec()
 function beam(b,A,B){
  b.position.copy(A)
  axis.subVectors(B,A)
@@ -367,6 +367,9 @@ export function pose(rig,v,p,dt,time){
    yaw=-.096*cos(phase)
    roll=.158*stroll*move
    headPitch=-.15;headYaw+=.18*stroll;headRoll=.157*stroll
+   // The water polo pop: rise upright, chest out of the water.
+   const hop=smooth(clamp((p.swimHop||0)*1.4))
+   if(hop){tilt=mix(tilt,-.08,hop);headPitch=mix(headPitch,.12,hop);roll*=1-hop}
  }else{
    x+=.061*relax-.032*drag
    if(still){
@@ -692,6 +695,8 @@ export function pose(rig,v,p,dt,time){
      target.set(s*(.213+.199*abs(sin(t))),1.128-.31*sin(t),-.333-.482*cos(t))
      handPitch=1.52+sin(t)*1.1
      elbowX=s;elbowY=-sin(t);elbowZ=.22
+     const hop=smooth(clamp((p.swimHop||0)*1.4))
+     if(hop){target.lerp(V3.set(s*.46,1.52,-.12),hop);handPitch=mix(handPitch,.3,hop)}
    }else if(seat||angling){
      target.set(s*.217,y+.041,-.277)
      handPitch=.92

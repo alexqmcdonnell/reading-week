@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 15
+Browser edition · 15 December 2026 · game build 16
+
+Build 16: jump while swimming for a little pop up out of the water, like a water polo player, with a splash on the way up and down.
 
 Build 15: no falling: a big drop is just a thud you hear and feel through the camera, and you keep moving. Ring your bell on a race start line to set off, and every Loose Leaf race has its own song, which lifts on the final stretch and ends in a fanfare on the line. Paths are the fast lines: grass, sand and dirt are a little slower, while descents now really run (coasting down a steep hill nearly doubles your old speed, and pedalling reaches full pace). Plants are always full size and dissolve in at the edge of view instead of growing near you; walking or riding through them leaves a gentle sway behind you. Nesting geese keep honking, charging and bonking until you leave their patch. A dozen buildings that sat on the edge of a path (the ferry terminal, Wetlands Cabin, the Woodshop, Common Soup, The Late Fee and a few high street shops among them) step back onto their own ground, and cornices, bands, piers and plinths now meet cleanly at building corners instead of leaving gaps or doubled posts.
 
