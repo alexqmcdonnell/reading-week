@@ -47,5 +47,5 @@ export function exchange(g,n,asked=false){
 export function greeting(g,b){
  const member=b.student
  if(!member)return
- return {icon:'talk',label:member.name.split(' ')[0],run:()=>exchange(g,member,true)}
+ return {icon:'talk',label:'Talk',run:()=>exchange(g,member,true)}
 }

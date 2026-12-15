@@ -225,7 +225,11 @@ export function bicycles(g){
    else pendingPark={activity:g.activity}
  }
  function call(){
-   if(p.mode==='bike')return requestPark()
+   if(p.mode==='bike'){
+     if(!p.grounded||g.activity?.exclusive)return requestPark()
+     if(!hop)hop={at:g.time}
+     return
+   }
    if(p.mode!=='foot')return
    if(p.airborneRoof||p.climb||g.glider?.flying||!p.grounded){
      if(g.nav?.bike)endSearch()
@@ -297,9 +301,9 @@ export function bicycles(g){
  }
  // Only a deliberate Hop off gets the long parking flourish. Gameplay
  // always regains the player's feet immediately, including scripted exits.
- function park(){
+ function park(quick=false){
    const animate=p.mode==='bike'&&p.grounded&&p.mount>.75
-   const prev=animate?{x:p.x,y:p.y,z:p.z,yaw:p.yaw,steer:p.steer||0,lean:p.lean||0,pitch:p.pitch||0,
+   const prev=animate?{quick,x:p.x,y:p.y,z:p.z,yaw:p.yaw,steer:p.steer||0,lean:p.lean||0,pitch:p.pitch||0,
        pedal:p.pedal||0,wheel:p.wheel||0,speed:p.speed||0,time:g.time}:null
    leave()
    if(!prev)return
@@ -321,6 +325,27 @@ export function bicycles(g){
    g.bike.root.visible=false
    g.sound('return')
    return true
+ }
+ let doors=null,inCrease=true,hop=null
+ function crease(){
+   if(!doors){
+     doors=[]
+     for(const b of w.buildings||[])for(const side of b.doors||[]){
+       const ux=side==='left'?-1:side==='right'?1:0,uz=side==='front'?1:side==='back'?-1:0
+       const end=ux?b.w*.5:b.d*.5
+       const [x,z]=w.offset(b,ux*end,uz*end),[a,c]=w.offset(b,ux*(end+1),uz*(end+1))
+       const [ix,iz]=w.offset(b,ux*(end-.8),uz*(end-.8))
+       if(!w.indoor(ix,iz))continue
+       doors.push({x,z,ox:a-x,oz:c-z})
+     }
+   }
+   for(const d of doors){
+     const dx=p.x-d.x,dz=p.z-d.z
+     if(dx*dx+dz*dz>16)continue
+     const v=dx*d.ox+dz*d.oz,u=abs(-dx*d.oz+dz*d.ox)
+     if(v>-.6&&hypot(max(0,u-1.25),max(0,v))<2.5)return d
+   }
+   return null
  }
  function nearest(){
    if(g.time<disarmed)return null
@@ -345,13 +370,27 @@ export function bicycles(g){
    if(!g.activity?.exclusive&&!g.menu&&g.input.bell&&p.mode==='bike')ring()
    const usingOffer=g.input.action&&g.lastOffer?.id!=='park'||g.input.second&&g.lastOffer?.secondary
    if(pendingPark&&(p.mode!=='bike'||g.activity!==pendingPark.activity||g.activity?.exclusive||usingOffer||g.input.cancel))pendingPark=null
-   // Bikes stay outside. Riding up to a doorway, the rider hops off a
-   // stride short of the threshold and walks in; the bike waits by the door.
-   if(p.mode==='bike'&&p.grounded&&p.mount>.75&&!pendingPark&&!g.activity&&!g.menu&&!g.nav?.racing){
-     const ahead=.9+.32*max(0,p.speed||0)
-     const ax=p.x+sin(p.yaw)*ahead,az=p.z-cos(p.yaw)*ahead
-     const here=w.indoor(p.x,p.z),there=w.indoor(ax,az)
-     if(!here&&there?.portals?.length&&(p.speed||0)>.2)park()
+   // Bikes stay outside. Every enterable doorway has a crease in front of
+   // it, like the one round a hockey goal. Rolling into it hops you off
+   // once; you can still get back on inside it and ride away.
+   if(p.mode==='bike'){
+     const c=crease()
+     if(c&&!inCrease&&p.grounded&&p.mount>.75&&!pendingPark&&!hop&&!g.activity&&!g.menu&&!g.nav?.racing)park()
+     inCrease=!!c
+   }else inCrease=true
+   // Tap to hop off. Hold to swing both legs to one side and coast on the
+   // pedal, steering a little; let go to step off.
+   if(hop){
+     if(p.mode!=='bike'){hop=null;p.glideOff=0}
+     else if(!g.input.callHeld){
+       const quick=!p.glideOff
+       hop=null;p.glideOff=0
+       park(quick)
+     }else if(g.time-hop.at>.24&&p.grounded){
+       p.glideOff=1
+       const k=Math.exp(-.42*dt);p.vx*=k;p.vz*=k;p.speed*=k
+       if(p.speed<.45){hop=null;p.glideOff=0;park()}
+     }
    }
    if(!g.activity?.exclusive&&!g.menu){
      if(g.input.call&&!usingOffer&&!g.input.cancel)call()
@@ -367,7 +406,7 @@ export function bicycles(g){
      else b=tow.pose()
    }
    if(coasting){
-     const a=coasting,u=clamp((g.time-a.time)/.476)
+     const a=coasting,u=clamp((g.time-a.time)/(a.quick?.26:.476))
      if(u===1||riding||g.loan!==a.end||p.mode!=='foot'||g.activity||hypot(p.x-a.x,p.z-a.z)>2.7){
        coasting=null;p.parkPose=null;p.dismount=0
      }else{

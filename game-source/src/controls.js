@@ -409,6 +409,9 @@ export function controllers(g,canvas,ui){
      input.bank=shot?.tilt?input.lookX-(g.touch||input.actionHeld?0:lookX):0
      input.drawDepth=shot?.tilt&&!g.touch?lookY:0
      input.secondHeld=live.has('second')||down('KeyF')||b(1)
+     input.callHeld=live.has('call')||down('KeyG')||b(5)
+     // Coasting on one pedal: no pedalling, and only a little steering.
+     if(g.player.glideOff){input.z=0;input.x*=.55}
      padTime=b(15)&&(padTime||rise(15))&&!g.menu&&ui.running()
      if(g.clockHeld||down('KeyT')||padTime)g.fastTime=(g.fastTime||0)+dt
      else g.fastTime=0

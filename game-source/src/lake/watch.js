@@ -39,7 +39,7 @@ export function takeTurns(g,effects,boats,sailors){
        continue
      }
      if(distance(n,p)>4.92)continue
-     const chat={icon:'talk',label:n.name,
+     const chat={icon:'talk',label:'Talk',
        run(){exchange(g,n,true)}}
      const turn={label:'Play',icon:'paddle',run(){
        if(g.activity||distance(n,p)>5.51||b===boats?.active)return

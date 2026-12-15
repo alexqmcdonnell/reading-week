@@ -5,6 +5,7 @@ import {welcomeIn} from './life/welcome-in.js'
 import {hearing} from './life/hearing.js'
 import {four as appointment} from './life/four.js'
 import {anticipate,stepAside} from './life/courtesy.js'
+import {names} from './life/names.js'
 import {sideTalk} from './life/aside.js'
 import {signatures} from './life/signatures.js'
 import {reunion as album} from './life/reunion.js'
@@ -74,6 +75,7 @@ export function life(g){
     if((!actor.gesture||actor.pose==='talk')&&!(actor.pointUntil>now))gesture(actor,'talk',min(duration,2.7))
     return true
   }
+  const nameBook=names(g,profile,say)
   const overtake=passing(g,open)
   const hello=rolling(g,book,open)
   // Let an accepted invitation clear the view of a drawing, pitch or
@@ -380,6 +382,9 @@ export function life(g){
     }
     if(!n.action&&(replay||line===ordinary)&&!dedicated&&!rumour&&!shopping&&!sky&&!mittenGuide&&!findDog&&
        !n.club&&!n.canBorrow&&!owner&&!g.activity)line=join.before(n,line,count,returning||replay)
+    const named=!shopping&&!rumour&&!dedicated&&!sky&&!mittenGuide&&!findDog&&!owner&&
+      (!n.action||n.action.kind==='lead')&&nameBook.turn(n,count)
+    if(named){line=named;if(n.action?.kind==='lead')n.action=null}
     lastNoise=g.time
     if(!n.gesture&&!(n.pointUntil>g.time))gesture(n,'talk',2.54)
     const spoken=say(n,line,min(5.47,2.5+(line?.length||0)*.039),true)
@@ -544,6 +549,7 @@ export function life(g){
         book.known(n)&&dx*sin(p.yaw)-dz*cos(p.yaw)>.68*d&&open(p,n)){
       n.interestUntil=now+1.26;n.saluteAt=now;n.lastWave=now
       lastFamiliar=now
+      if(!bubbles.length)say(n,nameBook.familiar(n),1.9)
     }
     if(d<3.2&&n.chatUntil<now){
       n.interestUntil=now+.56
