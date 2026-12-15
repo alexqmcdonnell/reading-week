@@ -1,0 +1,31 @@
+name: Publish site to GitHub Pages
+
+# Every push to main that touches site/ republishes it to the gh-pages branch,
+# which GitHub Pages serves at https://alexqmcdonnell.github.io/reading-week/
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push site/ as a fresh gh-pages commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          touch site/.nojekyll
+          git add -f site/.nojekyll
+          tree=$(git write-tree --prefix=site/)
+          commit=$(git commit-tree "$tree" -m "Publish site from ${GITHUB_SHA::7}")
+          git push --force origin "$commit:refs/heads/gh-pages"
