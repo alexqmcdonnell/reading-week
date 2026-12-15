@@ -87,6 +87,22 @@ function way(points,distance,goal){
  goal.x=points[0][0];goal.z=points[0][1]
  return 0
 }
+// Round the survey's corners twice (Chaikin). The player's own position
+// and the destination stay exact; only the elbows between are eased, so
+// the paper banks through a turn instead of snapping at each waypoint.
+function soften(path){
+ let pts=path
+ for(let it=0;it<2&&pts.length>2;it++){
+   const out=[pts[0]],n=pts.length
+   for(let j=0;j<n-1;j++){
+     const [a,b]=pts[j],[c,d]=pts[j+1]
+     if(j>0)out.push([a*.75+c*.25,b*.75+d*.25])
+     if(j<n-2)out.push([a*.25+c*.75,b*.25+d*.75])
+   }
+   out.push(pts[n-1]);pts=out
+ }
+ return pts
+}
 // A shop can be narrow even when the route to the counter is clear.
 // Slip between the jambs and wait, nose pointed at the next turn, until
 // the walker has crossed too. The camera comes through a few steps later.
@@ -117,14 +133,15 @@ export function glide(g,paper){
  ctx.fillStyle=ring;ctx.fillRect(0,0,96,96)
  const light=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(spark),depthWrite:false,transparent:true,blending:T.AdditiveBlending,toneMapped:false}))
  light.visible=false;light.renderOrder=8;g.scene.add(light)
- const delta=vec(),goal=vec(),flight=vec(),start=vec(),face=new T.Quaternion(),finish=new T.Quaternion(),euler=new T.Euler()
- let yaw=0,bank=0,dive=0,scale=0,folded=false
+ const delta=vec(),goal=vec(),flight=vec(),start=vec(),vel=vec(),gvel=vec(),prev=vec(),face=new T.Quaternion(),finish=new T.Quaternion(),euler=new T.Euler()
+ let yaw=0,bank=0,dive=0,scale=0,folded=false,primed=false,cheered=false,sparked=false
  function begin(){
     buddy.clear()
     paper.airborne()
     scale=s.scale.x;start.copy(s.position);face.copy(s.quaternion)
     yaw=g.view.yaw;bank=0;dive=0;folded=true
     flight.set(p.x,p.y+1.68,p.z)
+    vel.set(0,0,0);gvel.set(0,0,0);primed=false;cheered=sparked=false
     ribbon.hide()
  }
  function fly(dt,nav,age,arrival){
@@ -135,15 +152,19 @@ export function glide(g,paper){
    const high=g.glider?.flying||p.airborneRoof
    const low=room&&!high
    const floating=p.mode==='canoe'||p.mode==='swim'||!!g.activity?.helm
-   const close=arrival||d<2.42
+   const landing=arrival>0
+   const close=landing||d<2.42
    let want=yaw
-   if(close){
-      const a=(arrival||0)*2.7+p.yaw
-      const r=(low?.31:.57)*smooth(0,.32,arrival||0)
+   if(landing){
+      goal.x=nav.x;goal.z=nav.z
+   }else if(close){
+      const a=p.yaw
+      const r=low?.31:.57
       goal.x=nav.x+cos(a)*r;goal.z=nav.z+sin(a)*r
       want=-a+PI
    }else{
-      const path=nav.points||[[p.x,p.z],[nav.x,nav.z]]
+      const raw=nav.points||[[p.x,p.z],[nav.x,nav.z]]
+      const path=!low&&!nav.racing&&raw.length>2&&!w.indoor(raw[1][0],raw[1][1])?soften(raw):raw
       let lead=min(d,low?3.3:high?10.8:5.62+.351*min(16,p.speed))
       if(path.length>2&&(low||w.indoor(path[1][0],path[1][1]))){
         const gap=hypot(path[1][0]-p.x,path[1][1]-p.z)
@@ -155,7 +176,7 @@ export function glide(g,paper){
    }
    const crossing=!close&&!high&&!floating&&!nav.racing&&d<55?sill(w,p,goal,nav,t):0
    const stop=hypot(goal.x-p.x,goal.z-p.z)
-   const height=close?1.94:low?1.7:1.76+smooth(2,8,stop)*.55
+   const height=landing?(low?1.62:2.05):close?1.94:low?1.7:1.76+smooth(2,8,stop)*.55
    let ground=w.height(goal.x,goal.z)
    if(low){
       const loft=room.loft
@@ -192,23 +213,59 @@ export function glide(g,paper){
       goal.x+=p.vx*ahead;goal.z+=p.vz*ahead
    }
    const alpha=1-pow(.0025,min(dt,.13))
+   // A damped spring that carries the goal's own velocity. A re-plan or a
+   // passed waypoint moves the goal; the paper eases onto the new line
+   // instead of snapping, and never trails a fast rider.
+   if(!primed){prev.copy(goal);gvel.set(0,0,0);primed=true}
+   const step=min(dt,.1)
+   if(step>0){
+      delta.subVectors(goal,prev).divideScalar(step)
+      if(delta.length()>30)delta.setLength(30)
+      gvel.lerp(delta,1-pow(.03,step))
+   }
+   prev.copy(goal)
+   const omega=low?9:landing?5.2:close?4.6:p.mode==='bike'?2.7:3.4
+   const reach=low?60:p.mode==='bike'?18:16
+   const n=Math.ceil(step/.0167)||1
+   for(let j=0;j<n;j++){
+      const h=step/n
+      delta.subVectors(goal,flight).multiplyScalar(omega*omega)
+      delta.x+=2*omega*(gvel.x-vel.x);delta.y+=2*omega*(gvel.y-vel.y);delta.z+=2*omega*(gvel.z-vel.z)
+      if(delta.length()>reach)delta.setLength(reach)
+      vel.addScaledVector(delta,h)
+      flight.addScaledVector(vel,h)
+   }
+   // Point where the paper is actually going, not at the next survey peg.
+   const moving=hypot(vel.x,vel.z)
+   if(!close&&!buddy.beside&&moving>.6)want+=turn(atan2(vel.x,-vel.z)-want)*smooth(.6,2.4,moving)
    delta.subVectors(goal,flight)
-   flight.addScaledVector(delta,min(alpha,25*dt/max(.1,delta.length())))
    const weight=smooth(0,.48,age)
    s.position.lerpVectors(start,flight,weight);s.position.y+=sin(PI*weight)*.59
+   // Arrival: nose straight down, a quickening spin and a warm glow over
+   // the spot, then (after the hover) the escort tucks it into the bag.
+   const hold=landing?smooth(0,.45,arrival)*(1-smooth(1.25,1.75,arrival)):0
    const a=turn(want-yaw)
-   yaw+=clamp(a,-1.28,1.28)*(1-pow(.00032,dt))
-   bank=mix(bank,clamp(-a*.71+.126*cos(t*2.02),-.76,.76),alpha)
-   dive=mix(dive,clamp(atan2(delta.y,.95+hypot(delta.x,delta.z)), -.39,.37),alpha)
+   if(landing){
+      yaw+=12*smooth(.05,.6,arrival)*(1-smooth(1.2,1.7,arrival))*dt
+      bank=mix(bank,0,alpha)
+      dive=mix(dive,-PI*.5*hold,1-pow(.0004,min(dt,.13)))
+      if(!cheered&&arrival>.42){cheered=true;g.sound('success')}
+      if(!sparked){sparked=true;g.fx?.('spark',nav.x,flight.y,nav.z)}
+   }else{
+      yaw+=clamp(a,-.9,.9)*(1-pow(.004,dt))
+      bank=mix(bank,clamp(-a*.6+.126*cos(t*2.02),-.62,.62),1-pow(.02,min(dt,.13)))
+      dive=mix(dive,clamp(atan2(delta.y,.95+hypot(delta.x,delta.z)), -.39,.37),alpha)
+   }
    // Roll around the nose, the vertical axis of the unfolded page.
-   const cruising=1-smooth(1.22,5.57,p.speed)
+   const cruising=(1-smooth(1.22,5.57,p.speed))*(1-hold)
    const arch=cruising*(.198+.059*cos(t*2.02))
    euler.set(-PI*.5+dive-arch+.057*sin(t*2.02),-yaw,0,'YXZ')
    finish.setFromEuler(euler)
    s.quaternion.slerpQuaternions(face,finish,weight);s.rotateY(weight*bank)
    const size=low?.688:mix(1.057+smooth(5,10,stop)*.19,.688,crossing)
-   s.scale.setScalar(mix(scale,size,weight)*(1-smooth(.88,1.5,arrival||0)))
-   buddy.fold(s.position,arrival,size,s)
+   const pulse=1+.14*hold*sin(t*9)
+   s.scale.setScalar(mix(scale,size,weight)*pulse*(1-smooth(1.6,2.5,arrival||0)))
+   buddy.fold(s.position,max(0,(arrival||0)-1.25),size,s)
    const raw=s.scale.x,shown=fit(raw,allowance(g.camera,s.position))
    s.scale.setScalar(mix(raw,shown,smooth(0,.203,age)))
    // A newly folded guide can be at eye level for half a second. The
@@ -216,9 +273,9 @@ export function glide(g,paper){
    s.visible=!g.cinema&&!g.loonlight?.riding&&!g.activity?.tabletop&&(!g.activity?.exclusive||!!g.activity.helm||nav.racing)
    light.visible=s.visible
    g.paperInAir=s
-   light.position.copy(s.position);light.scale.setScalar(s.scale.x*2.3)
-   light.material.opacity=(.719+.121*sin(g.time*5))*weight*(.77+.23*g.light)*(.54+.46*s.scale.x/max(raw,.001))
-   if(s.visible)ribbon.update(s.position,weight*(1-smooth(.41,1.43,arrival||0)))
+   light.position.copy(s.position);light.scale.setScalar(s.scale.x*(2.3+3.4*hold*(1+.2*sin(t*7))))
+   light.material.opacity=min(1,(.719+.121*sin(g.time*5)+.5*hold)*weight*(.77+.23*g.light)*(.54+.46*s.scale.x/max(raw,.001)))
+   if(s.visible)ribbon.update(s.position,weight*(1-smooth(.2,.9,arrival||0)))
    else ribbon.hide()
  }
  function hide(){if(g.paperInAir===s)g.paperInAir=null;ribbon.hide();paper.hide();light.visible=false;folded=false}

@@ -558,7 +558,7 @@ export function hud(g){
   const deep=!!g.deep?.active,tour=act?.id==='lake-tour'
   const deckBell=!!act?.helm||tour
   const bell=deep||deckBell||act?.id==='derby'&&act.go||act?.id==='press-portrait'||act?.id==='open-case'||
-      !focus&&(bike||foot||mode==='canoe')
+      !focus&&(bike||mode==='canoe')
   // Keep the real input bindings intact. When a shortcut and a prompt
   // do the same thing, show the one where a thumb will expect it.
   const duplicate=q=>!q||q.id==='park'||q.id==='deep-echo'||q.id==='deep-bell'||exitAlias(g,q)||
@@ -626,7 +626,7 @@ export function hud(g){
   }
   // Teach the pocket bell with a response from the flock.
   let flock
-  if(!act&&(bike||foot&&p.grounded)&&!p.airborneRoof){
+  if(!act&&bike&&!p.airborneRoof){
     for(const bird of g.life.geese){
       if(bird.index!==0||bird.flock.flight||abs(p.y-bird.y)>2.74)continue
       const group=bird.flock,following=group.guide>g.time

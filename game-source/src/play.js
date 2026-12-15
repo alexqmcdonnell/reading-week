@@ -283,7 +283,7 @@ export function *equip(g,book){
    }
    if(g.lastOffer?.id&&input.action)g.lastOffer.run()
    else if(g.lastOffer?.secondary&&input.second)g.lastOffer.secondary.run()
-   else if(input.second&&!cancelled&&!g.activity?.exclusive&&(p.mode==='bike'||p.mode==='foot'))g.bikes.ring()
+   else if(input.second&&!cancelled&&!g.activity?.exclusive&&p.mode==='bike')g.bikes.ring()
    if(g.speech.length&&g.speech[0].until<g.time)g.speech.shift()
    ledger.update()
    for(const s of g.systems)s.before?.(dt)

@@ -426,7 +426,7 @@ export function directions(g){
    if(i<path.length&&g.time>next){
     const [u,v]=path[i-1],[x,z]=path[i],d=max(.1,hypot(x-u,z-v))
     const cross=abs((p.x-u)*(z-v)-(p.z-v)*(x-u))/d
-    if(cross>(room?1.5:6)||hypot(p.x-x,p.z-z)>d+(room?1.52:4)||room&&!clear(x,z))plan()
+    if(cross>(room?1.5:p.mode==='bike'?9:6)||hypot(p.x-x,p.z-z)>d+(room?1.52:4)||room&&!clear(x,z))plan()
     next=g.time+(room?.226:.42)
    }
    o.points=[[p.x,p.z],...path.slice(i)]

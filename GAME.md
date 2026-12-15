@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 8
+Browser edition · 15 December 2026 · game build 9
+
+Build 9 smooths the paper map's flight. It eases through corners and re-routes without snapping, and on arrival it points nose-down over the spot, spins and glows with a chime, then tucks back into your bag. The bell now only rings when you're on a bike.
 
 Build 8 removes the Find a bike button. To ride, walk up to a bike and borrow it.
 

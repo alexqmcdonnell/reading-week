@@ -210,7 +210,7 @@ export function surveyFlight(g){
       plane.begin()
    }
    const age=g.time-at,end=land<0?0:g.time-land
-   if(end>1.49){retire();return}
+   if(end>2.6){retire();return}
    if(!air){
      const from=mail.get(active)
      const pass=from&&!fast&&!still

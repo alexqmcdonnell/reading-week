@@ -342,7 +342,7 @@ export function bicycles(g){
    if(echo>0&&echo<g.time){echo=-1;g.sound('ring',p.x,p.z,.63)}
    const c=g.camera.position
    p.mount=clamp(p.mount+dt*1.98);p.ring=max(0,p.ring-2.86*dt)
-   if(!g.activity?.exclusive&&!g.menu&&g.input.bell&&(p.mode==='bike'||p.mode==='foot'))ring()
+   if(!g.activity?.exclusive&&!g.menu&&g.input.bell&&p.mode==='bike')ring()
    const usingOffer=g.input.action&&g.lastOffer?.id!=='park'||g.input.second&&g.lastOffer?.secondary
    if(pendingPark&&(p.mode!=='bike'||g.activity!==pendingPark.activity||g.activity?.exclusive||usingOffer||g.input.cancel))pendingPark=null
    if(!g.activity?.exclusive&&!g.menu){
