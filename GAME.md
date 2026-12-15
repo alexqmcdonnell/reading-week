@@ -1,0 +1,44 @@
+# Reading Week · Autumn Term
+
+Browser edition · 14 December 2026 · game build 7
+
+Build 7 fixes a crash when a glider landing sets a new distance record. Desktop action buttons now follow people and objects in the world. The geese have found some quieter places to nest. Existing saves remain compatible on the same origin.
+
+## Put it online
+
+The game is already built. Upload the contents of `site/` to an ordinary static HTTPS host. The home page opens `game/`. When the store is included, its page lives at `store/` and its Play buttons lead to the game. Both can sit under the same directory on a larger site.
+
+To serve the game at the root of its own domain, publish just the contents of `site/game/` instead. In that case, follow STORE.md to point the storefront there. Keep directory index serving enabled and end directory URLs with a slash. Only the site directory needs to be public.
+
+For a local check, open a terminal in the folder containing this file and run
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open http://127.0.0.1:8000/game/ with a current WebGL 2 browser. On Windows, use `py -3` in place of `python3`. Stop the server with Control+C. Local files opened by double-clicking HTML commonly block modules, terrain or audio.
+
+## Hosting notes
+
+* All resources are local. No account, platform API, database or application server is needed.
+* Serve `.js` as text/javascript, `.css` as text/css, `.mp3` as audio/mpeg, `.woff2` as font/woff2, `.ttf` as font/ttf and `.bin` and `.land` as application/octet-stream. Keep paths and filename case intact.
+* Keep the bytes of isle.land unchanged. Its internal compression is decoded by the game. Do not declare that compression as an HTTP Content-Encoding. Avoid SPA fallbacks returning HTML for missing assets.
+* Revalidate HTML and week.js on updates. Upload all release files together. Test both a cold start and a page reload.
+* Saves, preferences and photos stay in the browser profile on the same origin. Changing domain, protocol or port starts a separate save. These files contain no player data. Use a stable origin for future updates. Use separate subdomains for independent installations if players should have distinct journals.
+* Retain the font licences in type/, the Three.js licence in vendor/ and the music and field recording credits in audio/CREDITS.txt.
+
+## Edit and rebuild
+
+The 814 files inside `game-source/src/` include every source module and the original runtime assets. `game-source/bundle.mjs` is the release bundler. Use Node.js 22.13+ or 24 with npm.
+
+```sh
+cd game-source
+npm install
+npm run build
+```
+
+The build creates `game-source/dist/`. Copy that folder's contents into `site/game/` when you want to update the playable build. The prebuilt site requires no npm install.
+
+## Check the extracted files
+
+From the folder containing this guide, run `python3 verify.py`. This checks all supplied files against their SHA-256 manifests before you edit them. If using the separate packages, keep both folders named `game` and `store` beside one another inside the same `site` directory, or point the store to your chosen game URL.

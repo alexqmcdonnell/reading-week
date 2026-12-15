@@ -1,0 +1,58 @@
+/* A bookplate and a contact sheet. All controls remain ordinary menu buttons. */
+#yearbook{color:var(--ink);container-type:inline-size;scroll-margin:14px}
+#yearbook .rw-blank{max-width:24em;margin:1.4em auto;text-align:center;padding:1.2em .8em}
+#yearbook .rw-blank svg{max-width:11em;display:block;margin:auto}
+#yearbook .rw-blank strong{font:2em/1.1 var(--hands);color:var(--red)}
+#yearbook .rw-blank p{margin:1em auto;max-width:19em}
+#yearbook .rw-open{scroll-margin:16px}
+#yearbook .rw-entry{position:relative;padding:1em;display:grid;grid-template-columns:minmax(78px,30%) 1fr;grid-template-areas:"art intro" "memory memory" "buttons buttons";gap:.85em;align-items:center;overflow-wrap:anywhere;
+ background:linear-gradient(110deg,#fff8dd,#ffefd3);border-radius:4px;box-shadow:0 2px 4px #45261033,inset 0 0 0 1px #9c805d60}
+#yearbook .rw-print{grid-area:art;transform:rotate(-3deg);background:#fffdf1;padding:5%;box-shadow:1px 3px 5px #28190140;position:relative}
+#yearbook .rw-print:before{content:'';position:absolute;top:-5%;left:27%;width:48%;height:12%;transform:rotate(7deg);background:#e5bd668a;border-inline:1px dotted #8564317a}
+#yearbook .rw-print svg,#yearbook .rw-gallery svg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+#yearbook .rw-print span{display:block;color:#345878;text-align:center;line-height:1;padding:.1em 0;font:1.12em/1.08 var(--hands)}
+#yearbook .rw-copy{grid-area:intro;min-width:0}
+#yearbook .rw-copy strong{display:block;font:1.23em/1.12 var(--title);color:var(--spruce)}
+#yearbook .rw-where{display:block;color:#65513f;line-height:1.2;margin-top:.38em;font-size:.94em}
+#yearbook .rw-memory{grid-area:memory;min-width:0;display:flow-root;text-wrap:pretty}
+#yearbook .rw-kept{float:right;width:clamp(42px,20%,70px);margin:0 0 .1em .38em}
+#yearbook .rw-kept svg{display:block;width:100%;aspect-ratio:1;filter:drop-shadow(.04em .09em .02em #74321129)}
+#yearbook .rw-memory span{color:#923132;font-size:.92em}
+#yearbook .rw-memory p{margin:.32em 0 .05em;font:italic 1em/1.32 Georgia,serif;color:#223954}
+#yearbook .rw-actions{grid-area:buttons;display:flex;flex-wrap:wrap;gap:.35em;align-items:center}
+#yearbook .rw-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.45em;max-width:100%;border-radius:12px;min-height:43px;line-height:1.14;font-size:.94em;padding:.55em .84em}
+#yearbook .rw-actions [data-flip]{color:#165b58}
+#yearbook .rw-prints{margin-top:1.2em}
+#yearbook .rw-leafs{display:flex;align-items:center;justify-content:center;gap:.25em;margin:.12em auto .75em}
+#yearbook .rw-leafs button{background:#fffaf0;border:1px solid #3265556b;border-radius:14px;padding:.55em .8em;min-height:44px;min-width:44px}
+#yearbook .rw-gallery{gap:.72em;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(6em,100%),1fr))}
+#yearbook .rw-gallery button{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;max-width:165px;gap:.42em;background:#fffdf0;border-radius:3px;box-shadow:1px 2px 5px #32190032;padding:.4em;line-height:1.07;border:2px solid transparent}
+#yearbook .rw-gallery button[aria-pressed=true]{border-color:var(--spruce);box-shadow:0 1px 2px #342b1930}
+#yearbook .rw-gallery span{overflow-wrap:anywhere;font-size:.87em;padding-bottom:.22em}
+@container (min-width:460px){
+ #yearbook .rw-entry{grid-template-columns:minmax(130px,28%) 1fr;grid-template-areas:"art intro" "art memory" "art buttons";gap:.7em 1.5em;padding:1.4em}
+ #yearbook .rw-print{width:100%;max-width:206px;margin:auto}
+ #yearbook .rw-copy strong{font-size:1.63em}
+ #yearbook .rw-print span{font-size:1.41em}
+ #yearbook .rw-actions button{font-size:1em}
+}
+
+#yearbook .rw-blank{position:relative}
+#yearbook .rw-violet{position:absolute;right:-11%;top:-9%;width:39%;transform:rotate(6deg);filter:drop-shadow(1px 2px 1px #30222540)}
+#yearbook .rw-violet svg{width:100%;aspect-ratio:86/99}
+#yearbook .rw-blank .rw-violet{right:1%;top:0;max-width:6em}
+
+/* The white edge and the lettering are already on the contact print.
+   Leave the whole frame visible, even for a very tall phone exposure. */
+#yearbook .rw-snapshot{grid-column:1/-1;grid-row:4;min-width:0;margin:.32em .25em .16em}
+#yearbook .rw-snapshot:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.85em}
+#yearbook .rw-snapshot>span{display:block;position:relative;min-width:0;max-width:min(68%,11em);transform:rotate(3deg)}
+#yearbook .rw-snapshot>span:before{content:'';position:absolute;top:-.32em;left:50%;width:min(47%,3.1em);height:.66em;transform:translateX(-50%) rotate(-7deg);background:#94ada28c;border-inline:1px dotted #34584a75}
+#yearbook .rw-snapshot img{display:block;margin:auto;max-width:100%;max-height:7em;width:auto;height:auto;box-shadow:1px 3px 5px #28190142}
+#yearbook .rw-snapshot figcaption{font:1.13em/1.08 var(--hands);color:#345878;transform:rotate(-4deg);max-width:7em}
+@container (min-width:700px){
+ #yearbook .rw-entry.rw-illustrated{grid-template-columns:23% minmax(0,1fr) 23%;grid-template-areas:"art intro snap" "art memory snap" "art buttons snap";column-gap:1.32em}
+ #yearbook .rw-snapshot{grid-area:snap;flex-direction:column;margin:0}
+ #yearbook .rw-snapshot>span{max-width:100%}
+ #yearbook .rw-snapshot img{max-height:10.6em}
+}

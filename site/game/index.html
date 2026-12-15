@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#103b39">
+<meta name="description" content="Autumn at Bellwether University. A whole island, an empty timetable and a wonderfully generous bike co-op.">
+<title>Reading Week • Bellwether Island</title>
+<link rel="icon" href="./loon.svg" type="image/svg+xml">
+<link rel="preload" href="./type/yellowtail.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./type/alfaslabone.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./type/graduate.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./type/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./isle.land" as="fetch" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./life/yearbook.css">
+<link rel="preload" as="image" type="image/webp" href="./rooms/press.webp" crossorigin="anonymous">
+<link rel="modulepreload" href="./week.js">
+</head>
+<body>
+<main id="game" aria-label="Reading Week">
+<canvas id="scene" aria-label="Bellwether Island" tabindex="-1"></canvas>
+<div id="vignette"></div>
+<section id="title" hidden aria-label="Start">
+  <div id="brand">
+    <h1 class="sr">Reading Week</h1>
+    <canvas id="logo" width="1200" height="834" aria-hidden="true"></canvas>
+    <button id="start" class="mainbtn" aria-label="Play">Play</button>
+    <div id="enterHint" aria-hidden="true"><kbd>Enter</kbd></div>
+  </div>
+  <button id="soundToggle" class="round" data-icon="sound" title="Toggle sound" aria-label="Toggle sound"></button>
+</section>
+<section id="hud" hidden aria-label="Play controls">
+  <div id="airspace"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div id="upperLeft"><button id="mini" data-action="map" class="round" aria-label="Pause and open paper map" aria-keyshortcuts="M" title="Island map">
+    <svg aria-hidden="true" viewBox="0 0 36 36" width="72%" height="72%">
+     <path fill="#fff3d5" stroke="#fff3d5" stroke-width="2.5" stroke-linejoin="round" d="M4 9l9-4 10 4 9-4v22l-9 4-10-4-9 4Z"/>
+     <path fill="#eac68a" d="M13 5l10 4v22l-10-4Z"/>
+     <path fill="#348d7d" d="M4 24l5-7 4 .8 5 4 5 1.5 4-6 5-3v12l-9 4-10-4-9 4Z"/>
+     <path stroke="#efe8c6" fill="none" stroke-width="1.7" d="M5 26q5-10 14-3t12-4"/>
+     <path fill="#b73627" stroke="#84241e" stroke-width=".8" d="M24 4a5.5 5.5 0 0 1 5.5 5.5c0 4-5.5 10-5.5 10s-5.5-6-5.5-10A5.5 5.5 0 0 1 24 4Z"/>
+     <circle cx="24" cy="9.5" r="2.05" fill="#ffe69a"/>
+    </svg><kbd id="mapKey" aria-hidden="true">M</kbd></button></div>
+  <div id="upperRight" class="row">
+   <div id="campusCard">
+   <button id="clock" data-action="time" aria-keyshortcuts="T" aria-label="Hold to move time forward"><i id="hourIcon"></i><span id="hour"></span></button></div>
+   <button class="round" data-action="bag" aria-label="Backpack" aria-keyshortcuts="Tab I" id="satchel">
+    <svg aria-hidden="true" viewBox="0 0 36 36" width="72%" height="72%" stroke-linecap="round" stroke-linejoin="round">
+     <path fill="none" stroke="#fff2d2" stroke-width="2.3" d="M13.6 7V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2"/>
+     <path fill="#903438" stroke="#fff2d2" stroke-width="2.3" d="M7 11Q7 7 11 7h14q4 0 4 4v10l2 2v6q0 3-3 3H8q-3 0-3-3v-6l2-2Z"/>
+     <path fill="#24736c" stroke="#fff2d2" stroke-width="1.9" d="M7 11q0-4 4-4h14q4 0 4 4v5l-4 3H11l-4-3Z"/>
+     <path fill="#813530" stroke="#ffd389" stroke-width="1.9" d="M11 8.5V21m14-12.5V21"/>
+     <path fill="#ffcc69" d="M15 12h6v3h-6zM9 16h4v3H9zm14 0h4v3h-4z"/>
+     <path fill="#14534f" stroke="#fff0c7" stroke-width="1.7" d="M12 23h12v5.5H12Z"/>
+    </svg><kbd id="bagKey" aria-hidden="true">Tab</kbd></button>
+  </div>
+  <button id="earned" hidden aria-live="polite" aria-atomic="true" aria-keyshortcuts="V" data-action="pins" title="See club pins"></button>
+  <aside id="notice" hidden aria-live="polite"></aside>
+
+  <canvas id="postscript" hidden width="1" height="1"></canvas>
+  <div id="brief" hidden></div>
+  <div class="stick" id="walk" aria-label="Walk or ride"><i></i></div>
+
+  <div id="offerGroup">
+   <button id="primary" class="context" data-action="action" aria-keyshortcuts="E Enter" hidden></button>
+   <button id="secondary" class="context" data-action="second" aria-keyshortcuts="F" hidden></button>
+  </div>
+  <div id="shortcuts">
+    <button id="quickbike" data-action="call" aria-label="Find a bike" aria-keyshortcuts="G"></button>
+    <button id="quickbell" data-action="bell" aria-label="Ring the bell" aria-keyshortcuts="B" hidden></button>
+    <button id="quickcam" data-action="camera" aria-label="Take a photo" aria-keyshortcuts="C"></button>
+    <button id="quickuse" data-action="use" aria-label="Use item" aria-keyshortcuts="Q" hidden></button>
+    <button id="quickexit" data-action="cancel" aria-label="Stop activity" aria-keyshortcuts="X Escape Backspace" hidden></button>
+  </div>
+  <button id="jump" data-action="jump" aria-label="Jump" class="round" data-icon="jump"></button>
+  <div id="onboard" hidden></div>
+</section>
+<section id="book" hidden aria-label="Campus guide">
+ <div id="page">
+   <nav id="spine">
+     <div id="schoolmark"><canvas id="crest" width="150" height="99"></canvas><div>Bellwether<br><em>University</em></div></div>
+     <button id="go" class="navbutton">Resume</button>
+     <button id="mapTab" class="navbutton" data-page="map"><i data-icon="map"></i><span>Island map</span></button>
+     <button id="bagTab" class="navbutton" data-page="bag"><i data-icon="pack"></i><span>Backpack</span></button>
+     <button id="pinsTab" class="navbutton" data-page="pins"><i data-icon="trophy"></i><span>Club pins</span></button>
+     <button id="helpTab" class="navbutton" data-page="help"><i data-icon="gear"></i><span>Options</span></button>
+     <div id="saved"></div>
+   </nav>
+   <section id="pages" aria-live="polite">
+    <div id="mapPage">
+      <canvas id="paperMap" aria-label="Island map"></canvas>
+      <div id="find"><i data-icon="search"></i><input id="query" autocomplete="off" placeholder="Find a place or activity" aria-label="Search"><button id="clear" data-icon="stop" hidden aria-label="Clear search"></button></div>
+      <div id="results" hidden></div>
+      <button hidden id="putAway" aria-label="Clear route"></button>
+      <div id="pinDetails" hidden></div>
+      <div id="zoom"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="home" data-icon="pin" aria-label="Centre on me"></button></div>
+    </div>
+    <div id="content" hidden></div>
+   </section>
+ </div>
+</section>
+<section id="boot" aria-label="Travelling to Bellwether">
+  <canvas id="bay" aria-hidden="true"></canvas>
+  <canvas id="crossing" width="480" height="252" aria-hidden="true"></canvas>
+  <div id="wait">
+    <canvas id="stamp" width="256" height="160" aria-hidden="true"></canvas>
+    <strong id="loading">Bellwether Island</strong>
+    <span id="subtitle">Lake Superior, Ontario</span>
+    <div id="progress"><div id="fill"></div></div>
+  </div>
+</section>
+<section id="repair" hidden role="alert">
+  <div><h2 id="repairHead">A little turbulence</h2><p id="repairText"></p><button id="reload" class="mainbtn" onclick="location.reload()">Try again</button></div>
+</section>
+</main>
+<script type="module" src="./week.js"></script>
+</body>
+</html>

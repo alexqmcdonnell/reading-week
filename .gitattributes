@@ -1,0 +1,3 @@
+# Keep shipped bytes exact (checksummed, and isle.land must be unchanged)
+site/** -text
+game-source/src/** -text

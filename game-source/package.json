@@ -1,0 +1,11 @@
+{
+  "name": "reading-week-autumn",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.25.12"
+  }
+}

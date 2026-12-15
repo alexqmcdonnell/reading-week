@@ -1,0 +1,136 @@
+READING WEEK
+Before submitting to Steam
+
+This kit contains promotional materials for a single-player exploration
+game set on Bellwether Island, a fictional university campus on Lake
+Superior. The game runs in a browser. A Steam release, retail price,
+launch date and supported desktop operating systems have yet to be
+confirmed. Keep this checklist separate from the store description.
+
+
+1   Confirm who can release the game
+
+[ ] Confirm publishing authority, developer and publisher names, tax and
+    banking details, the app record, territory rights, title clearance,
+    ownership of original materials, support contact and official site.
+
+[ ] Review the production process and the material players will receive.
+    Complete the current Steamworks content survey, including relevant
+    AI-assisted or generated material, regional ratings and disclosures.
+    Check campus pubs, stylized animal chases and player-created designs
+    in context. Review privacy, hosting and local data practices.
+
+[ ] Keep Attribution.txt with this kit. Retain source records and licence
+    evidence for the sound library, music, game code and typefaces.
+    Confirm permission for the intended commercial use of the game and
+    promotional material, including third-party marks, identifiable
+    voices and any incidental recordings.
+
+[ ] Give each film its own visible music credit wherever it is published.
+    Include the artist, song, licence, source and edit note provided in
+    Attribution.txt. Verify that credits remain accessible after platform
+    processing. Confirm an acceptable alternative with the artist if a
+    service cannot accommodate full attribution. Keep complete credits
+    in the game and on the official site.
+
+[ ] Check current Steamworks rules for external links. Use approved
+    fields for the official site and support. Keep URLs and QR codes
+    out of store descriptions and promotional graphics.
+
+
+2   Prepare the release build and listing
+
+[ ] Choose the distribution runtime. Create and test the Steam build,
+    launch settings, depots, packages and branches. A link to the
+    browser build alone does not establish Steam install support.
+
+[ ] Test a clean install, launch, update, suspend, resume, sound,
+    graphics, local saves and downloads on each target platform.
+    Verify measured CPU, operating system, graphics, RAM, disk and
+    network requirements. Confirm the save location and whether any
+    browser progress can carry over before promising continuity.
+
+[ ] The browser build uses WebGL 2 and supports keyboard and mouse,
+    touch and compatible gamepads. It has Light, Rich and Ultra scenery
+    settings. Progress depends on local browser storage. Confirm the
+    published build’s actual behaviour with storage blocked or cleared.
+
+[ ] Validate controller-only use from launch through menus, play and
+    exit. Confirm each feature before enabling Steam labels, including
+    Steam Cloud, achievements, full controller support, accessibility
+    features or Steam Deck compatibility.
+
+[ ] Choose the price model, currencies, regions, release timing and
+    any discounts. Confirm the English interface and on-screen dialogue.
+    Student murmurs alone do not qualify as full English voice acting.
+    Verify any claims about subtitles or additional languages.
+
+[ ] Enter the short description, About This Game, genre, tags, feature
+    flags, support links, content notices and copyright details. Use
+    current gameplay evidence. Avoid claims of multiplayer, reviews,
+    ratings, awards or other unverified features. Keep purchase and
+    wishlist controls native to the store.
+
+
+3   Match the media to the upload fields
+
+    Store header              920 × 430
+    Store small capsule       462 × 174
+    Store main capsule      1,232 × 706
+    Store vertical capsule    748 × 896
+    Page background         1,438 × 810  optional
+
+    Library capsule           600 × 900
+    Library header            920 × 430  reuse the store header
+    Library hero            3,840 × 1,240  artwork only
+    Library logo            1,188 × 720  transparent PNG
+
+    App icon                  184 × 184  opaque JPG
+    Shortcut icon             256 or 512 square, PNG or ICO
+    Mac icon                  ICNS, if supporting macOS
+
+[ ] Check title readability at 120 × 45 and 184 × 69. Use permanent
+    capsule art without marketing copy, review quotes, prices or dates.
+    Check the library hero crop in Steam’s preview. Keep the logo in
+    its separate field.
+
+[ ] Use at least five actual gameplay stills at 1920 × 1080 or larger
+    in 16:9 format. Reserve staged artwork for capsules. Review each
+    screenshot individually. Mark at least four suitable for all ages
+    if justified. This flag is separate from the game’s age rating.
+
+[ ] Select the Gameplay category after reviewing the final films.
+    Lead with “A very busy week off” and follow with “Wish you were
+    here”. Each master is a 30-second, 1920 × 1080 H.264 MP4 with
+    stereo AAC at 48 kHz. The 60 fps files carry 24 fps gameplay
+    captures. Use actual frames from each film for its custom poster.
+
+[ ] Verify both masters before uploading. SHA-256 for the supplied cuts
+
+    A very busy week off  •  32,654,537 bytes
+    7f760a7ef804e463653cc9636ac8095d1c6523951a13c71204471dbfd6fb343c
+
+    Wish you were here  •  32,708,829 bytes
+    8e48146776fff8cb29718eb30040ad62788e392e1d2ac4b71a9305e7d99165cd
+
+    Re-encoded copies and platform transcodes will have different hashes.
+
+[ ] Check converted video, audio sync, mute playback, thumbnail crops,
+    gallery order, localized text, alternative text and credits in the
+    store preview. Confirm every claim against the release candidate.
+
+
+4   Review and publish
+
+[ ] Recheck the current Steamworks requirements, account-specific
+    checklists and review lead times. Submit the store page and build
+    for review. Confirm approval, availability, pricing and the owner’s
+    release decision before announcing a launch.
+
+Official guidance
+https://partner.steamgames.com/doc/store/assets/rules
+https://partner.steamgames.com/doc/store/assets/standard
+https://partner.steamgames.com/doc/store/assets/libraryassets
+https://partner.steamgames.com/doc/store/trailer
+https://partner.steamgames.com/doc/store/assets/community
+https://partner.steamgames.com/doc/store/page/description

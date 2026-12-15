@@ -1,0 +1,468 @@
+READING WEEK
+Art, gameplay and sound credits
+
+Bellwether Island and its university are fictional. Each licence below
+applies to the named material. The credits grant no additional rights to
+publish the game, its branding or complete promotional materials. No
+endorsement by any contributor, institution or platform is implied.
+
+
+TRAILER MUSIC
+
+A very busy week off  •  30 seconds
+
+Music by Audionautix.com
+“Travel Light” by Jason Shaw
+https://audionautix.com/Music/TravelLight.mp3
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Excerpted, faded, level-adjusted and mixed with stereo game audio for
+this trailer, then encoded as AAC.
+
+Wish you were here  •  30 seconds
+
+Music by Audionautix.com
+“Autumn Sunset” by Jason Shaw
+https://audionautix.com/Music/AutumnSunset.mp3
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Excerpted, faded, level-adjusted and mixed with stereo game audio for
+this trailer, then encoded as AAC.
+
+Artist and music catalogue
+https://audionautix.com/
+https://audionautix.com/free-music/acoustic
+https://audionautix.com/creative-commons-music
+
+When sharing a film, keep its music credit, source and licence together
+with it. Include the credit in the accompanying text where possible.
+Video services may remove embedded metadata.
+
+
+ART AND CAPTURE
+
+The store capsules use custom compositions made with Reading Week’s
+three-dimensional character, bike, birds, foliage and campus scenery.
+The poses, camera angles and framing were staged for the cover art.
+The wide library panorama and page background use dedicated views of
+the game world. The launcher icon uses the Bellwether bell and loon.
+The two-line title adapts the game lettering for small and large formats.
+
+The gallery stills and both trailers come from gameplay. Each film cuts
+between fifteen two-second sequences. The game sound, including student
+murmurs, bells and wildlife, was captured through the game’s audio
+engine. The separately edited music is credited above.
+
+
+TYPE AND GRAPHICS
+
+Yellowtail, the script in “Reading”
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI).
+All rights reserved. Available under the Apache 2.0 licence.
+https://www.apache.org/licenses/LICENSE-2.0
+
+Alfa Slab One, the lettering in “WEEK”
+Designed by JM Sole. Copyright 2016 The Alfa Slab One Project Authors.
+Reserved Font Name “Alfa Slab”.
+
+Graduate
+Designed by Eduardo Tunni. Copyright 2012 The Graduate Project Authors.
+Reserved Font Name “Graduate”.
+https://github.com/etunni/graduate
+
+Barlow SemiBold
+Copyright 2017 The Barlow Project Authors.
+https://github.com/jpt/barlow
+
+Alfa Slab One, Graduate and Barlow are licensed under the
+SIL Open Font License, version 1.1.
+https://openfontlicense.org/open-font-license-official-text/
+
+Three.js r170
+Copyright © 2010-2024 three.js authors. MIT License.
+https://github.com/mrdoob/three.js/blob/r170/LICENSE
+https://opensource.org/license/mit
+
+The game includes third-party notices for these fonts and Three.js.
+Keep the corresponding licences and notices with any distribution of
+the software or font files.
+
+
+GAME AUDIO
+
+Below are the game’s audio credits. The two complete songs in the game
+are licensed under CC BY 4.0. The Freesound section lists 115 recording
+sources from 96 contributor accounts under CC0. The list covers the full
+game sound library. Each trailer uses only some of these sounds.
+
+Music by Audionautix.com
+https://audionautix.com/
+Autumn Sunset and Travel Light by Jason Shaw
+https://audionautix.com/Music/AutumnSunset.mp3
+https://audionautix.com/Music/TravelLight.mp3
+https://audionautix.com/free-music/acoustic
+https://audionautix.com/creative-commons-music
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Both complete tracks were converted to 32 kHz stereo MP3 at 80 kbps.
+Music mixes respond to the player’s movement and surroundings,
+with volume changes and fades. No artist endorsement is implied.
+
+Field recordings and sampled instruments from Freesound
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+These are excerpts from the sound contributors’ public previews.
+Some were layered, trimmed, filtered, retuned or mixed in stereo.
+The instrument notes and the tower clock are arranged for the island.
+The sounds stand in for fictional places and do not claim to document
+the animals, voices or landscape of a particular campus.
+
+splash.wav — 03Thib
+https://freesound.org/people/03Thib/sounds/488507/
+
+bird wings flapping.wav — 21100495
+https://freesound.org/people/21100495/sounds/655322/
+
+Shop door bell.wav — 775noise
+https://freesound.org/people/775noise/sounds/494565/
+
+CanadaGeese1.wav — AlanCat
+https://freesound.org/people/AlanCat/sounds/389302/
+
+Running on dry leaves — AudioPapkin
+https://freesound.org/people/AudioPapkin/sounds/716949/
+
+Nylon Plucks — bangcorrupt
+https://freesound.org/people/bangcorrupt/sounds/833157/
+
+Footsteps_Pavement_Single_01.wav — BenDrain
+https://freesound.org/people/BenDrain/sounds/488078/
+
+Footsteps_Pavement_Single_02.wav — BenDrain
+https://freesound.org/people/BenDrain/sounds/488081/
+
+Footsteps_Pavement_Single_03.wav — BenDrain
+https://freesound.org/people/BenDrain/sounds/488080/
+
+cajonsnare.wav — bikesnbassboi
+https://freesound.org/people/bikesnbassboi/sounds/517522/
+
+cajonbass.wav — bikesnbassboi
+https://freesound.org/people/bikesnbassboi/sounds/517523/
+
+Soccer Ball Kick — bittermelonheart
+https://freesound.org/people/bittermelonheart/sounds/555042/
+
+Book Closing.m4a — chancelombardo
+https://freesound.org/people/chancelombardo/sounds/412158/
+
+bike_gear_shift_click.aif — ChemiCatz
+https://freesound.org/people/ChemiCatz/sounds/267915/
+
+SHIPBELL.wav — chenzo55
+https://freesound.org/people/chenzo55/sounds/665100/
+
+RUTE BICYCLE CHAIN SPINNING — chillaquil
+https://freesound.org/people/chillaquil/sounds/849073/
+
+Splashing Footsteps Shallow Water — ChristopherJngs
+https://freesound.org/people/ChristopherJngs/sounds/861369/
+
+air over mic.wav — cognito perceptu
+https://freesound.org/people/cognito%20perceptu/sounds/20108/
+
+Basketball Bouncing — Connorisfine
+https://freesound.org/people/Connorisfine/sounds/708564/
+
+Princess Ave.m4a — Damascus8
+https://freesound.org/people/Damascus8/sounds/563613/
+
+FX_Dog Barking.wav — davidmenke
+https://freesound.org/people/davidmenke/sounds/231762/
+
+TennisBallBounce.wav — drivr3joe
+https://freesound.org/people/drivr3joe/sounds/533410/
+
+Overhead_Projector_Focus_Knob.wav — Duesenbert
+https://freesound.org/people/Duesenbert/sounds/477952/
+
+Jump Into Gravel.MP3 — EchoCinematics
+https://freesound.org/people/EchoCinematics/sounds/132901/
+
+Stacking books — Elizabethmoimane
+https://freesound.org/people/Elizabethmoimane/sounds/766037/
+
+hmmm question.wav — esperar
+https://freesound.org/people/esperar/sounds/170776/
+
+hmm oh.wav — esperar
+https://freesound.org/people/esperar/sounds/170778/
+
+Outdoor Basketball Shot.wav — fattirewhitey
+https://freesound.org/people/fattirewhitey/sounds/381410/
+
+Hiking Boot Footsteps on Gravel — Fission9
+https://freesound.org/people/Fission9/sounds/521588/
+
+Hiking Boot Footsteps on Grass — Fission9
+https://freesound.org/people/Fission9/sounds/521587/
+
+ticket canceler machine stamp beat — Garuda1982
+https://freesound.org/people/Garuda1982/sounds/530429/
+
+Reading a Paperback Book — gettinsomegamesounds
+https://freesound.org/people/gettinsomegamesounds/sounds/851250/
+
+frying pan open stirring closing Shakshouka — gustavoganso
+https://freesound.org/people/gustavoganso/sounds/871871/
+
+Basketball Net Swish Sound.wav — Hann90
+https://freesound.org/people/Hann90/sounds/518048/
+
+bec westminster 10am cropped.wav — HMTSCCSound
+https://freesound.org/people/HMTSCCSound/sounds/554654/
+
+deep laugh chuckle.mp3 — hsmith1986
+https://freesound.org/people/hsmith1986/sounds/458101/
+
+loons.mp3 — hypnogurl71
+https://freesound.org/people/hypnogurl71/sounds/278857/
+
+Bike freewheel — Ian_G
+https://freesound.org/people/Ian_G/sounds/547410/
+
+Footsteps On Tile — IENBA
+https://freesound.org/people/IENBA/sounds/834027/
+
+Jump_Landing_Wood_02.wav — IPaddeh
+https://freesound.org/people/IPaddeh/sounds/422869/
+
+Canadian Geese flying in the sky -  Outardes en vol — isabelled
+https://freesound.org/people/isabelled/sounds/744344/
+
+Tennis Serves 3 — jamesdrake89
+https://freesound.org/people/jamesdrake89/sounds/662266/
+
+Cheer 1 short.wav — jayfrosting
+https://freesound.org/people/jayfrosting/sounds/333405/
+
+Sweeping the leaves of the street with a big broom — jaziel_.arroyo
+https://freesound.org/people/jaziel_.arroyo/sounds/850592/
+
+Hockey Stick On Ground.wav — jpkweli
+https://freesound.org/people/jpkweli/sounds/154778/
+
+Stamp — kermite607
+https://freesound.org/people/kermite607/sounds/362623/
+
+Ceramic jug, bowl and bottle clank — kessir
+https://freesound.org/people/kessir/sounds/264760/
+
+Camera Shutter Click — Kodack
+https://freesound.org/people/Kodack/sounds/271010/
+
+Late Summer Woods Labor Day Wknd  Midwest Lake Sept  6  2020 .WAV — kvgarlic
+https://freesound.org/people/kvgarlic/sounds/534283/
+
+footsteps shoes hollow wood platform.flac — kyles
+https://freesound.org/people/kyles/sounds/451142/
+
+water movements swimming around various splashes random.flac — kyles
+https://freesound.org/people/kyles/sounds/637958/
+
+water splashes big hand slaps spray and wave.flac — kyles
+https://freesound.org/people/kyles/sounds/637974/
+
+kitchen restaurant fries deep fryer basket pickup put down clack metal.flac — kyles
+https://freesound.org/people/kyles/sounds/637625/
+
+crowd int medium loud chatty mall food court or cafeteria Montreal, Canada.flac — kyles
+https://freesound.org/people/kyles/sounds/455725/
+
+crickets and birds country morning rural farm field2 crow Ontario, Canada.flac — kyles
+https://freesound.org/people/kyles/sounds/452188/
+
+ontario_birdsong — larsn.wav
+https://freesound.org/people/larsn.wav/sounds/735169/
+
+100 applause.wav — leo153
+https://freesound.org/people/leo153/sounds/338259/
+
+Disc brake — LePainMaudit
+https://freesound.org/people/LePainMaudit/sounds/791905/
+
+Coffee Pour.wav — loganrando
+https://freesound.org/people/loganrando/sounds/553148/
+
+soccer ball kick 2 edit — Luisa_Sanchez
+https://freesound.org/people/Luisa_Sanchez/sounds/816823/
+
+soccer net — Luisa_Sanchez
+https://freesound.org/people/Luisa_Sanchez/sounds/816989/
+
+Mark Tree Fast Down Scale — mbthetd
+https://freesound.org/people/mbthetd/sounds/796546/
+
+Night Ambience - River — michalhue
+https://freesound.org/people/michalhue/sounds/608147/
+
+Large rope pulley operated.wav — mikewest
+https://freesound.org/people/mikewest/sounds/394222/
+
+Cappucino coffee machine — mycompasstv
+https://freesound.org/people/mycompasstv/sounds/474599/
+
+bicycle-bell_09.wav — newagesoup
+https://freesound.org/people/newagesoup/sounds/383602/
+
+medium_strength_winds_through_trees_summer_ambience.wav — nickmaysoundmusic
+https://freesound.org/people/nickmaysoundmusic/sounds/523376/
+
+Guy saying mmhmm *5 takes* — NicolasLikesThisWebsite496
+https://freesound.org/people/NicolasLikesThisWebsite496/sounds/806888/
+
+Crackling fireplace — nielstii
+https://freesound.org/people/nielstii/sounds/346321/
+
+ding 2.wav — organicmanpl
+https://freesound.org/people/organicmanpl/sounds/149269/
+
+Drop Coin 1 — OutbreakProtocol
+https://freesound.org/people/OutbreakProtocol/sounds/746472/
+
+Bicycle stand sound.wav — PanosA
+https://freesound.org/people/PanosA/sounds/546374/
+
+Cleat Knotting on Boat — paulprit
+https://freesound.org/people/paulprit/sounds/724416/
+
+SFX_GEOFON-METAL-SQUEAK-FERRY-DOCK_4824_06 — pblzr
+https://freesound.org/people/pblzr/sounds/785944/
+
+Basketball backboard.wav — PerMagnusLindborg
+https://freesound.org/people/PerMagnusLindborg/sounds/324247/
+
+Standup_Bass_Normal_G2.wav — pjcohen
+https://freesound.org/people/pjcohen/sounds/383706/
+
+Standup_Bass_Normal_G1.wav — pjcohen
+https://freesound.org/people/pjcohen/sounds/383707/
+
+Braking on gravel (bike) — prsvl
+https://freesound.org/people/prsvl/sounds/437537/
+
+Bike Bump and Slowdown.flac — qubodup
+https://freesound.org/people/qubodup/sounds/184943/
+
+basketball.wav — reedhos
+https://freesound.org/people/reedhos/sounds/244348/
+
+small chuckle.wav — Reitanna
+https://freesound.org/people/Reitanna/sounds/241489/
+
+great giggle laugh!.wav — Reitanna
+https://freesound.org/people/Reitanna/sounds/323702/
+
+flip page — ROFD
+https://freesound.org/people/ROFD/sounds/188485/
+
+Lifting a truss by pulling down heavy chains in a factory hall. — RutgerMuller
+https://freesound.org/people/RutgerMuller/sounds/155859/
+
+Drinking Tea — RyanKingArt
+https://freesound.org/people/RyanKingArt/sounds/613616/
+
+Footsteps on Stone - Variations — SecureSubset
+https://freesound.org/people/SecureSubset/sounds/784301/
+
+Upright Piano - E#3 (Player_dyn1_rr1_016.wav) — sgossner
+https://freesound.org/people/sgossner/sounds/374284/
+
+Upright Piano - C#4 (Player_dyn1_rr1_020.wav) — sgossner
+https://freesound.org/people/sgossner/sounds/374286/
+
+Upright Piano - E#4 (Player_dyn1_rr1_022.wav) — sgossner
+https://freesound.org/people/sgossner/sounds/374287/
+
+Upright Piano - C#5 (Player_dyn1_rr1_026.wav) — sgossner
+https://freesound.org/people/sgossner/sounds/374289/
+
+Clap 1.wav — Sorinious_Genious
+https://freesound.org/people/Sorinious_Genious/sounds/561089/
+
+Clap-9.wav — Sorinious_Genious
+https://freesound.org/people/Sorinious_Genious/sounds/561119/
+
+Strum mute up.wav — SpeedY
+https://freesound.org/people/SpeedY/sounds/8595/
+
+Referee whistle blow, gymnasium.wav — SpliceSound
+https://freesound.org/people/SpliceSound/sounds/218318/
+
+Toy Electronic Typewriter Return Lever — sprinkleCipher
+https://freesound.org/people/sprinkleCipher/sounds/752753/
+
+Vinyl  Needle Drop 01.wav — Stratocube
+https://freesound.org/people/Stratocube/sounds/456281/
+
+Owl-3 — SyntaxSeed
+https://freesound.org/people/SyntaxSeed/sounds/871239/
+
+Female laugh (short).aif — thedialogueproject
+https://freesound.org/people/thedialogueproject/sounds/565973/
+
+Sandwich bite.m4a — TiidWunduniik
+https://freesound.org/people/TiidWunduniik/sounds/489550/
+
+desk bell center.mp3 — tonmayster
+https://freesound.org/people/tonmayster/sounds/685111/
+
+FEETHmn-Exterior_worn sneakers on old, rickety, wooden boardwalk over marshland, walking pace_QCF_Gulf Shores Alabama_Zoom F3 with Rode NTG2 — treytatum3
+https://freesound.org/people/treytatum3/sounds/815316/
+
+230911 Gulls, waterfront, distant traffic, near Ontario Place, mixpreEM272s, Toronto 2pm — TRP
+https://freesound.org/people/TRP/sounds/717896/
+
+230807 Waves, choppy Lake Ontario, shoreline waterfront, mixpre AT875r EM272s, Toronto 2pm — TRP
+https://freesound.org/people/TRP/sounds/717883/
+
+Mallard Duck Quack Flying Away.wav — WavJunction.com
+https://freesound.org/people/WavJunction.com/sounds/456770/
+
+Rustling grass — Wigglesworth
+https://freesound.org/people/Wigglesworth/sounds/767220/
+
+Clothes rustling when running — xkeril
+https://freesound.org/people/xkeril/sounds/611276/
+
+bike-wheel-free-looped.flac — yurkobb
+https://freesound.org/people/yurkobb/sounds/274481/
+
+Underlining Stroke on Paper — zembacraftworks
+https://freesound.org/people/zembacraftworks/sounds/428338/
+
+cat meow — tuberatanka
+https://freesound.org/people/tuberatanka/sounds/110011/
+
+Cat purrs — rainkencana
+https://freesound.org/people/rainkencana/sounds/784350/
+
+Rain light 2 (rural) — jmbphilmes
+https://freesound.org/people/jmbphilmes/sounds/200273/
+
+hydrophone bubbles straw small.wav — JavierZumer
+https://freesound.org/people/JavierZumer/sounds/422666/
+
+063015 Hydrophone water bubbles 4.wav — thaighaudio
+https://freesound.org/people/thaighaudio/sounds/349885/
+
+Ice at MacLeod
+Freesound, CC0 1.0 Universal. Trimmed skate passes, 24 kHz mono.
+
+Skates on Ice.wav — Rehanjo
+https://freesound.org/people/Rehanjo/sounds/593623/
+
+Ice skating — Luisa_Sanchez
+https://freesound.org/people/Luisa_Sanchez/sounds/813414/
