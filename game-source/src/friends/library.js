@@ -1,7 +1,8 @@
 // The travelling library. Aïcha's suggested route is a straight-up contest
 // to get a book to its reader. Her path is public. The player can improvise.
+import * as T from '../vendor/three.module.js'
 import {loanBooks} from '../clubs/pages.js'
-import {T,cs as C,group,model,flag,canvas,drop} from '../fieldwork/art.js'
+import {cs as C,group,model,flag,canvas,drop} from '../fieldwork/art.js'
 import {sin,cos,face,gap,clip,PI,abs} from './motion.js'
 const colours=[0x8f1f3a,0x154437,0x244486,0x755222]
 function returnSign(g,site,book){

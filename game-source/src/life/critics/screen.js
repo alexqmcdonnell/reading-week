@@ -1,4 +1,5 @@
-import {T,group,canvas,model,put} from '../../fieldwork/art.js'
+import * as T from '../../vendor/three.module.js'
+import {group,canvas,model,put} from '../../fieldwork/art.js'
 import {offset} from '../../shore.js'
 import {artwork,frame,medal} from './filmstock.js'
 const {sin,cos,hypot,PI,abs,floor}=Math

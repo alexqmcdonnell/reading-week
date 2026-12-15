@@ -1,7 +1,8 @@
 // Warm Seats is a club of three, which is why there are always four cups.
 // Members own their Yearbook signatures and appear on the same guest list
 // in rehearsal, on the walk over and beside the fire.
-import {T,hypot,atan2,sin,cos,min,max,abs,exp,smooth,clip,mix} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {hypot,atan2,sin,cos,min,max,abs,exp,smooth,clip,mix} from '../fieldwork/art.js'
 import {wrap} from '../life/walks.js'
 import {anticipate,stepAside} from '../life/courtesy.js'
 import {actor} from '../actors.js'

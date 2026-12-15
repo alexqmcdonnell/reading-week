@@ -1,6 +1,7 @@
 // The old picnic circles are always there. Look for the one with
 // the striped hamper and the four enamel cups set out for tonight.
-import {T,model as shaped,group,cos,sin,tau,PI,maple} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {model as shaped,group,cos,sin,tau,PI,maple} from '../fieldwork/art.js'
 import {random} from '../actors/sculpt.js'
 
 // Static pieces use colour and surface normals only. Drop the skin

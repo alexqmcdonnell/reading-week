@@ -1,6 +1,7 @@
+import * as T from '../vendor/three.module.js'
 import {answers} from './replies.js'
 import {slips} from './landings.js'
-import {T,PI,TAU,sin,cos,max,min,abs,distance,rng,Boards,Yard,painted,label,lettering,plain,colours as C} from './kit.js'
+import {PI,TAU,sin,cos,max,min,abs,distance,rng,Boards,Yard,painted,label,lettering,plain,colours as C} from './kit.js'
 
 // Pare away the intersections first. A finger pier and a crosspiece
 // share neither a plank nor a face, including at the distant shoreline.

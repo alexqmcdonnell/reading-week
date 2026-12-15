@@ -1,5 +1,6 @@
+import * as T from '../vendor/three.module.js'
 import {actor} from '../actors.js'
-import {T,PI,TAU,cos,sin,max,min,abs,hypot,clamp,damp,mix,smooth,distance,bearing,angle,here,circuit,grip} from './plot.js'
+import {PI,TAU,cos,sin,max,min,abs,hypot,clamp,damp,mix,smooth,distance,bearing,angle,here,circuit,grip} from './plot.js'
 import {handTools} from './cradle.js'
 
 const roster=[

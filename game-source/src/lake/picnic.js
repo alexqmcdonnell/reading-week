@@ -1,6 +1,7 @@
 // Lunch on the Rocks. The last thing on the turntable goes home with
 // the person who passed the other two. The neighbours have opinions.
-import {T,Yard,Boards,colours as C,coords,PI,TAU,sin,cos,abs,min,max,round,distance,clamp,aim,blend,mix,smooth,V} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,coords,PI,TAU,sin,cos,abs,min,max,round,distance,clamp,aim,blend,mix,smooth,V} from './kit.js'
 import {resetMotion} from '../motion.js'
 const recipes=[
  {key:'tart',name:'Butter tart',verb:'Pass tart',tone:C.blue,want:'Butter tart, please. With or without the raisins.'},

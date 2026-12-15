@@ -1,6 +1,7 @@
 // Black-capped chickadees cache hundreds of seeds in separate places.
 // This one has been keeping an eye on the inhabitants of the forest.
-import {T,TAU,PI,abs,sin,cos,max,min,hypot,angle,bearing,clamp,distance,mix,damp,smooth} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,abs,sin,cos,max,min,hypot,angle,bearing,clamp,distance,mix,damp,smooth} from './parts.js'
 import {excursion,closer,shortcut} from './birch.js'
 import {windowSeat} from './windowseat.js'
 import {trained} from '../honours.js'

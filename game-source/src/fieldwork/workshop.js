@@ -1,6 +1,7 @@
 // Four peg looms. The rope belongs to the path, not the cursor, so each
 // diagonal actually crosses over the last. Backtracking unravels one span.
-import {T,cs as C,group,put,model,line,drop,paper,plastic,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,sqrt,canvas} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,line,drop,paper,plastic,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,sqrt,canvas} from './art.js'
 import {study,paint,script,circle,mark} from './case.js'
 const patterns={
   rope:['Boat loop',[[-3.48,-.48],[-1.86,1.628],[1.79,1.628],[3.48,-.48],[1.76,-2.23],[-1.87,-2.23]],

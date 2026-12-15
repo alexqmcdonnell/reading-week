@@ -1,6 +1,7 @@
 // The Foundry's rejected test castings. Students walking round the
 // cottages turn them into music on the way to the Sock Exchange.
-import {T,Sculpt} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {Sculpt} from '../fieldwork/art.js'
 import {flatten} from './grass.js'
 import {rounds} from '../jubilee/song.js'
 const {hypot,sin,cos,PI,atan2,min,max}=Math

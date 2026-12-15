@@ -1,4 +1,5 @@
-import {T,max,min,hypot,sin,cos,atan2,mix,clip,smooth,exp,abs} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {max,min,hypot,sin,cos,atan2,mix,clip,smooth,exp,abs} from '../fieldwork/art.js'
 import {limbs} from '../actors/outfits.js'
 import {drawShot} from '../sport/draw.js'
 import {resetMotion} from '../motion.js'

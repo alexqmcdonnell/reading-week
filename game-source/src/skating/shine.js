@@ -1,4 +1,5 @@
-import {T,group,put,model,PI,tau,sin,cos,max,min,atan2,hypot} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {group,put,model,PI,tau,sin,cos,max,min,atan2,hypot} from '../fieldwork/art.js'
 import {smooth,mix} from '../shore.js'
 import {random} from '../actors/sculpt.js'
 import {silk} from './silk.js'

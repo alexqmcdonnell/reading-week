@@ -6,6 +6,7 @@ import {gardenTexture} from './wildflowers.js'
 import {impression} from './press.js'
 import {windrows} from './windrows.js'
 import {tend} from './glasshouse.js'
+import {stretch,thinning} from './thinning.js'
 const {sin,cos,PI,min,max,abs,sqrt,floor,hypot}=Math
 const tau=PI*2
 const V=(x,y,z)=>new T.Vector3(x,y,z)
@@ -466,7 +467,7 @@ export function meadow(g,sky,planting){
   const contact=shade(g,U)
   const archive=new Map(),staging={array:new Float64Array(356*stride)}
   let patches=[],lastI=-999,lastJ=-999
-  const span=12,R=lite?3:5
+  const span=12,R=[4,6,7][g.quality??1]
   // A photographable visitor can settle on the same bloom the player
   // is looking at. The creature remembers the flower, even if its turf
   // patch eventually falls outside the visible ring.
@@ -544,7 +545,11 @@ export function meadow(g,sky,planting){
         if(abs(i-q.i)>8||abs(j-q.j)>8)archive.delete(k)
       }
     }
-    const range=[26.5,42,52][g.quality??1]
+    // Plants never grow out of the ground in front of the player. Inside
+    // the old full-size radius the meadow is complete; beyond it a steady
+    // share of plants drops out (each by its own fixed lot) until the far
+    // edge, so the field thins with distance as a real one appears to.
+    const range=[26.5,42,52][g.quality??1]*stretch
     let budget=4
     cull.radius=13.4
     for(const p of patches){
@@ -565,7 +570,8 @@ export function meadow(g,sky,planting){
         const ax=eye.x-x,ay=eye.y-y,az=eye.z-z
         const a=ax*ax+ay*ay+az*az
         if(a>limit*limit)continue
-        const size=min(1,(limit*limit-a)*2.5/(limit*limit))
+        const size=thinning(a,limit,x,z)
+        if(size<=0)continue
         const R=data[i+4],G=data[i+5],B=data[i+6],dark=data[i+7]
         const u=data[i+8],v=data[i+9],h=data[i+10]
         flora.write(x,y,z,k,R,G,B,dark,u,v,h,size)
@@ -579,18 +585,22 @@ export function meadow(g,sky,planting){
     }
     // The porch survey runs after the wild meadow has been established,
     // so it can see the last stall, flower tub and reader on the stoop.
-    const reach=range+13
+    const border=range+13*stretch
     if(w.borders)for(const bed of w.borders){
       const q=(eye.x-bed.x)**2+(eye.y-bed.y)**2+(eye.z-bed.z)**2
-      if(q>reach*reach)continue
+      const far=border+bed.length*.5
+      if(q>far*far)continue
       cull.center.set(bed.x,bed.y+.45,bed.z)
       cull.radius=bed.length*.5+1.13
       if(!frustum.intersectsSphere(cull))continue
-      const size=min(1,(reach*reach-q)*3.56/(reach*reach))*(bed.scale??1)
-      if(size<=0)continue
-      const a=bed.sprays
+      const a=bed.sprays,scale=bed.scale??1
       const key=bed.key?2:0
-      for(let k=0;k<a.length;k+=8)flora.write(a[k],a[k+1],a[k+2],a[k+3],-a[k+4]-key,0,0,.86,a[k+5],a[k+6],a[k+7],size)
+      for(let k=0;k<a.length;k+=8){
+        const x=a[k],z=a[k+2],e=(eye.x-x)**2+(eye.y-a[k+1])**2+(eye.z-z)**2
+        if(e>border*border)continue
+        const size=thinning(e,border,x,z)
+        if(size>0)flora.write(x,a[k+1],z,a[k+3],-a[k+4]-key,0,0,.86,a[k+5],a[k+6],a[k+7],size*scale)
+      }
     }
     contactCount=contact.count
     duff(close,frustum,dirty)

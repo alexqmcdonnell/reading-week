@@ -1,6 +1,7 @@
 // Two people can share the water without fighting over the controls. Pete
 // takes the outside lane. The fish, landing net and aiming all stay yours.
-import {T,cs as C,group,model,drop,line,clip,mix,smooth} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,model,drop,line,clip,mix,smooth} from '../fieldwork/art.js'
 import {makeFly,tie} from './streamer.js'
 import {relative,face,gap,sin,cos,abs,PI,max,min} from './motion.js'
 

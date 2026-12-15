@@ -1,5 +1,6 @@
 // Branta canadensis. Something glints in the long grass.
-import {T,Sculpt,sides,ink,cream,sin,cos,PI,TAU,clamp,mix,angle,hypot,min,max,abs,smooth,damp} from '../fauna/parts.js'
+import * as T from '../vendor/three.module.js'
+import {Sculpt,sides,ink,cream,sin,cos,PI,TAU,clamp,mix,angle,hypot,min,max,abs,smooth,damp} from '../fauna/parts.js'
 const reeds=0xbc8138,linen=0xe7cf92,brown=0x75513a,dark=0x33272b
 const corn=0xf9b749,gold=0xffd66a,straw=0xffe592
 const strawColours=[0x664330,0xb27e42,0x896038,0x966432,0xdcaa52,0xf6d783,0x716b39]

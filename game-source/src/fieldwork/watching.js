@@ -1,6 +1,7 @@
 // Three outdoor hides share their real feeders with their indoor scope.
 // The little cast visits whether anyone happens to be at the eyepiece.
-import {T,cs as C,group,put,model,drop,paper,clip,mix,tau,PI,sin,cos,exp,smooth,hypot,abs,min,max,atan2,canvas} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,drop,paper,clip,mix,tau,PI,sin,cos,exp,smooth,hypot,abs,min,max,atan2,canvas} from './art.js'
 import {songbird,plumage} from './songbird.js'
 const wrap=a=>atan2(sin(a),cos(a))
 const hides={pond:[0,3,5],cottage9:[1,6,7],shelter:[2,4,8]}

@@ -1,11 +1,12 @@
 // In the signal relay the first runner is usually a blue jay. The old
 // handkerchief goes around again. The club hangs one square for each run.
+import * as T from '../vendor/three.module.js'
 import {actor} from '../actors.js'
 import {Yard} from '../lake/kit.js'
 import {songbird} from './songbird.js'
 import {point,damp} from './high-fork.js'
 import {patch} from './high-works.js'
-import {T,group,canvas,flag,cs as C,clip,mix,smooth,sin,cos,atan2,hypot,abs,PI,min,max} from './art.js'
+import {group,canvas,flag,cs as C,clip,mix,smooth,sin,cos,atan2,hypot,abs,PI,min,max} from './art.js'
 const seasons=['autumn','winter','spring','summer']
 const dyed=[0xb82b26,0x256592,0xd85272,0x169278]
 const clock=n=>n?(n/1000).toFixed(1)+'s':'—'

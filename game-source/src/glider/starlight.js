@@ -1,6 +1,7 @@
 // A glint travels the two silk tails. Only the part of a glide
 // for which the sky is actually helping you gets the extra ink.
-import {T,TAU,sin,cos,clamp} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,sin,cos,clamp} from '../lake/kit.js'
 export function starlight(ribbons,N){
  const shape=new T.BufferGeometry(),idx=[],hue=[]
  const points=new T.BufferAttribute(new Float32Array(8*9*3),3).setUsage(T.DynamicDrawUsage)

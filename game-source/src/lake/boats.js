@@ -1,4 +1,5 @@
-import {T,Yard,Boards,colours as C,PI,TAU,min,max,abs,sin,cos,hypot,smooth,mix,clamp,yawDelta,aim,nearestDry,distance,plain} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,PI,TAU,min,max,abs,sin,cos,hypot,smooth,mix,clamp,yawDelta,aim,nearestDry,distance,plain} from './kit.js'
 import {surveyPennants} from './replies.js'
 import {takeTurns} from './watch.js'
 import {hulls} from './landings.js'

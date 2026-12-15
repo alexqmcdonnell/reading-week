@@ -1,4 +1,5 @@
-import {T,Yard,Boards,colours as C,painted,plain,PI,TAU,sin,cos,mix,clamp,blend,abs} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,painted,plain,PI,TAU,sin,cos,mix,clamp,blend,abs} from './kit.js'
 import {runningLights,footfall} from './afterglow.js'
 import {stand} from './wheel.js'
 import {flag,islands} from './silks.js'

@@ -1,6 +1,7 @@
 // A signal chest at each of the three rocks. The pennants are kept in a
 // copper-lined box in wet weather. Run one up and the club will come.
-import {T,Yard,PI,max,min,abs,sin,cos,mix,smooth,clamp,distance,colours as C} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,PI,max,min,abs,sin,cos,mix,smooth,clamp,distance,colours as C} from './kit.js'
 import {islands,flag} from './silks.js'
 
 // Mooring tangents follow the actual skerries, not the island coastline.

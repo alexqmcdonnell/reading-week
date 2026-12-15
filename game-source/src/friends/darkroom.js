@@ -1,9 +1,10 @@
+import * as T from '../vendor/three.module.js'
 import {inFront} from '../life/viewfinder.js'
 import {head as crown} from '../actors/outfits.js'
 import {clearLens} from './lens.js'
 // Ezra's folding camera. Set up a portrait wherever two people can stand,
 // invite nearby students and bring the picture to the actual Loon board.
-import {T,cs as C,group,model,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
+import {cs as C,group,model,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
 import {gap,face,relative,wrap,PI,sin,cos,min,max,abs,exp,hypot} from './motion.js'
 function oldCamera(parent){
   const stand=group(parent)

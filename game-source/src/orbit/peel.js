@@ -1,7 +1,8 @@
 // Every afternoon someone brings out half-time oranges for the flyers.
 // Each kite is one juicy slice of a real orange, enlarged beyond reason.
 // The little tails, sewn with thick white thread, show which way it tips.
-import {C,Table,T,paint,group,vec,signs,sin,cos,tau,PI,mix,smooth,clamp} from './paint.js'
+import * as T from '../vendor/three.module.js'
+import {C,Table,paint,group,vec,signs,sin,cos,tau,PI,mix,smooth,clamp} from './paint.js'
 import {zero,R,aim,breeze} from './course.js'
 
 function wedge(){

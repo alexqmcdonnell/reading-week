@@ -1,6 +1,7 @@
 // Outdoor specimens come from the trees rendered by the grove, including
 // Jubilee’s sugar maple and its crabapple. Sap stays in cold storage.
-import {imprint,T,cs as C,group,put,model,drop,cutout,plastic,paper,canvas,flag,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {imprint,cs as C,group,put,model,drop,cutout,plastic,paper,canvas,flag,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
 import {taxa,specimens,taxon,names,paints,outline,details,labels} from '../fauna/botanic.js'
 export {taxa,names,paints,outline,taxon}
 export function sign(parent,title,subtitle,x,y,z,yaw=0,colour=C.green,scale=1){

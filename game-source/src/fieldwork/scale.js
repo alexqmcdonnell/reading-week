@@ -1,5 +1,6 @@
 // Borrow a brass balance from Tillman Science and weigh the whole island.
-import {T,cs as C,group,put,model,plastic,paper,clip,mix,PI,sin,cos,exp,abs,max,min} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,plastic,paper,clip,mix,PI,sin,cos,exp,abs,max,min} from './art.js'
 import {study,paint,script,circle} from './case.js'
 function play(ctx,station){
   return study(ctx,station,{title:'Equal Measures',no:'MASS',tone:0x84233c,ink:0x713121,rim:C.bark,base:0xf3deac,

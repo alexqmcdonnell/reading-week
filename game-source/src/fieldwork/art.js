@@ -1,7 +1,7 @@
 // Bellwether Field Club • waxed cotton, brass, enamel and boxwood.
 import * as T from '../vendor/three.module.js'
 import {Sculpt} from '../actors/sculpt.js'
-export {T,Sculpt}
+export {Sculpt}
 export const {sin,cos,PI,abs,hypot,min,max,exp,atan2,sqrt}=Math
 export const clip=(v,a=0,b=1)=>v>a?v>b?b:v:a
 export const mix=(a,b,t)=>a+(b-a)*t

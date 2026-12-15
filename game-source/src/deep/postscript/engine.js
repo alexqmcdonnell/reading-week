@@ -1,5 +1,6 @@
 // A second pull was the old signal to go ahead. The engine still tries.
-import {T,Yard,Boards,PI,TAU,cos,sin,min,max,abs,mix,smooth,rng,painted,ink as C} from './foundry.js'
+import * as T from '../../vendor/three.module.js'
+import {Yard,Boards,PI,TAU,cos,sin,min,max,abs,mix,smooth,rng,painted,ink as C} from './foundry.js'
 export const shaft=-2.137
 function buildPropeller(parent,yard){
  const a=new Yard()

@@ -1,6 +1,7 @@
 // The darkroom line loops through the latest shared photos. One small print
 // is pinned independently, so the twelfth new shot won't displace a keepsake.
-import {T,canvas,flag,paper,drop,group,cos,sin,min,max,PI,smooth} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {canvas,flag,paper,drop,group,cos,sin,min,max,PI,smooth} from '../fieldwork/art.js'
 
 export function contactSheet(ctx,s,phone){
  const {g,p,get,begin,button,controls}=ctx

@@ -1,6 +1,7 @@
 // Paper flowers folded from lecture notes. The folded shape on the last
 // stem also fits into a coat buttonhole or the seam of a rucksack.
-import {model,plastic,cs,T,sin,cos,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {model,plastic,cs,sin,cos,tau} from '../fieldwork/art.js'
 import {pack} from '../actors/outfits.js'
 
 const violet=0x9754c5,lilac=0xe4b6ff,leaf=0x276553

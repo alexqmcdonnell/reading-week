@@ -804,7 +804,9 @@ export function radio(g){
   for(const type of ['pageshow','focus'])listen(globalThis.window,type,visible)
   listen(globalThis.document,'visibilitychange',visible)
   hidden=!!globalThis.document?.hidden
-  if(globalThis.AudioContext||globalThis.webkitAudioContext)bytes('first.bin')
+  // Prefetch the first cues for the opening click. The sound preference is
+  // applied right after construction, so skip the download when muted.
+  if(globalThis.AudioContext||globalThis.webkitAudioContext)queueMicrotask(()=>{if(enabled)bytes('first.bin')})
 
   function facing(camera,fallback){
     const q=camera?.quaternion

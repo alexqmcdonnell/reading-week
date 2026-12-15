@@ -1,6 +1,7 @@
 // Pommes Point. Bank-shot an apple off a trunk and catch it before the
 // first bounce, or follow rolling windfalls downhill at walking pace.
-import {T,canvas,cs as C,group,model,drop,clip,smooth,mix,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {canvas,cs as C,group,model,drop,clip,smooth,mix,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
 import {sign,spotsNear,storage} from './field.js'
 const fruit=[['McIntosh',0xe01c26],['Spartan',0xa21c36],['Golden',0xf4ad16]]
 function apple(m,x,y,z,tone,r=.118){

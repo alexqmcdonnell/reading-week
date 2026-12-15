@@ -239,7 +239,9 @@ export function outdoors(g){
  function configure(){
    quality=g.quality
    renderer.toneMapping=T.ACESFilmicToneMapping
-   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+   // Phones take the cheaper filtered PCF lookup; its radius widens the
+   // penumbra to match. Larger screens keep the softer filter.
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=quality===0?T.PCFShadowMap:T.PCFSoftShadowMap
    sun.castShadow=true
    const r=[26,44,65][quality]
    const n=min(renderer.capabilities.maxTextureSize,[1024,2048,4096][quality])

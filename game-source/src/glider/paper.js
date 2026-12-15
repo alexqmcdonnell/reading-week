@@ -1,6 +1,7 @@
 // Newsprint and cane. The printing plate spans both halves of the sheet,
 // including its folds. Folded areas use their own paper grain directions.
-import {T,Yard,Boards,V,painted,paperCanvas,colours as C,cos,sin,abs,TAU,clamp,mix,smooth,rng} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,V,painted,paperCanvas,colours as C,cos,sin,abs,TAU,clamp,mix,smooth,rng} from '../lake/kit.js'
 import {loon} from '../insignia.js'
 import {activeEdition} from '../press/nightflight.js'
 import {pennant} from '../press/wings.js'

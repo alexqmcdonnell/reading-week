@@ -1,4 +1,5 @@
-import {T,put,sin,cos,max,min,hypot} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {put,sin,cos,max,min,hypot} from '../fieldwork/art.js'
 import {smooth,mix} from '../shore.js'
 
 // The borrowed sky unrolls from the actual cut made in the ice.

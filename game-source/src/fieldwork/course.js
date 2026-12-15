@@ -1,6 +1,7 @@
 // The Big Knots. Rigged at true scale above the island, with a procession of
 // hanging cedar steps, a free-swinging rope bridge and one last wire home.
-import {imprint,T,Sculpt,cs as C,group,model,canvas,flag,plastic,clip,mix,cos,sin,atan2,hypot,abs,exp,PI,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {imprint,Sculpt,cs as C,group,model,canvas,flag,plastic,clip,mix,cos,sin,atan2,hypot,abs,exp,PI,min,max} from './art.js'
 import {plan} from './high-fork.js'
 import {trail} from './knot-plan.js'
 import {highRig} from './high-rig.js'

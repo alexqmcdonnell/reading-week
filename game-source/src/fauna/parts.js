@@ -3,7 +3,7 @@
 import * as T from '../vendor/three.module.js'
 import {skin,Sculpt,tint,blend} from '../actors/sculpt.js'
 import {mix,smooth,clamp} from '../shore.js'
-export {T,skin,Sculpt,tint,blend,mix,smooth,clamp}
+export {skin,Sculpt,tint,blend,mix,smooth,clamp}
 export const {cos,sin,sqrt,abs,max,min,PI,hypot,atan2,exp}=Math
 export const TAU=2*PI
 export const distance=(a,b)=>hypot(b.x-a.x,b.z-a.z)

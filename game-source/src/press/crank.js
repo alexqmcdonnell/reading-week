@@ -1,4 +1,5 @@
-import {T,model,group,canvas,put} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {model,group,canvas,put} from '../fieldwork/art.js'
 import {maple} from '../playbook/ink.js'
 const {PI,sin,cos,floor,abs}=Math
 const ink=0x172636,bright=0xffec9b,cream=0xfff1c7,metal=0xf4ae36,edge=0x873921

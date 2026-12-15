@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 12
+Browser edition · 15 December 2026 · game build 13
+
+Build 13: plants no longer grow out of the ground as you approach. Grass, flowers, flower beds and fallen leaves are full size nearby and thin out gently with distance, reaching further than before. The Loonlight sign on Horseshoe Pier reads the right way round from the town side. Smoother edges on the low quality setting, sharper roads and paths at a glance, smaller fonts and game script, no sound download when sound is off, and the Sandwich Orbit theme rests the audio when it finishes.
 
 Build 12: the library riders are now Book Bikes, a delivery peloton. Ring alongside to join; the group carries you and you throw each order (in a parachute case) to the student waving for it. Meeting someone officially is a celebration with their face and where you met. Take a corner too fast and you'll spill; the nearest passer-by runs over to check on you, and that's how you meet. The Sandwich Orbit Society blasts straight up off the pad and has its own synthesised theme.
 
@@ -31,7 +33,7 @@ Open http://127.0.0.1:8000/game/ with a current WebGL 2 browser. On Windows, use
 ## Hosting notes
 
 * All resources are local. No account, platform API, database or application server is needed.
-* Serve `.js` as text/javascript, `.css` as text/css, `.mp3` as audio/mpeg, `.woff2` as font/woff2, `.ttf` as font/ttf and `.bin` and `.land` as application/octet-stream. Keep paths and filename case intact.
+* Serve `.js` as text/javascript, `.css` as text/css, `.mp3` as audio/mpeg, `.woff2` as font/woff2 and `.bin` and `.land` as application/octet-stream. Keep paths and filename case intact.
 * Keep the bytes of isle.land unchanged. Its internal compression is decoded by the game. Do not declare that compression as an HTTP Content-Encoding. Avoid SPA fallbacks returning HTML for missing assets.
 * Revalidate HTML and week.js on updates. Upload all release files together. Test both a cold start and a page reload.
 * Saves, preferences and photos stay in the browser profile on the same origin. Changing domain, protocol or port starts a separate save. These files contain no player data. Use a stable origin for future updates. Use separate subdomains for independent installations if players should have distinct journals.

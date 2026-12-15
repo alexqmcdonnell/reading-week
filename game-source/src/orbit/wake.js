@@ -1,4 +1,5 @@
-import {C,T,group,vec,signs,sin,cos,PI,tau,smooth,clamp,rng} from './paint.js'
+import * as T from '../vendor/three.module.js'
+import {C,group,vec,signs,sin,cos,PI,tau,smooth,clamp,rng} from './paint.js'
 import {drawing} from './coda.js'
 import {peels} from './peel.js'
 

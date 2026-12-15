@@ -1,4 +1,5 @@
-import {T,Yard,PI,TAU,sin,cos,abs,max,min,distance,smooth,blend,V,colours as C} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,PI,TAU,sin,cos,abs,max,min,distance,smooth,blend,V,colours as C} from './kit.js'
 export const lures=[
  {name:'Copper bug',ink:C.orange,range:1.74,drag:.258},
  {name:'Cloudberry',ink:C.honey,range:2.15,drag:.341},

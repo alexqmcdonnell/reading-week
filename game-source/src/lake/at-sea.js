@@ -1,4 +1,5 @@
-import {T,PI,TAU,min,max,sin,cos,abs,smooth,mix,blend,aim,yawDelta,coords,distance,nearestDry,V} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {PI,TAU,min,max,sin,cos,abs,smooth,mix,blend,aim,yawDelta,coords,distance,nearestDry,V} from './kit.js'
 import {lookAhead} from './wheel.js'
 import {helm,advance,plot} from './keel.js'
 import {cadet,exchange,greeting} from './crew.js'

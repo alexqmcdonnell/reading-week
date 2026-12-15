@@ -1,6 +1,7 @@
 // Outside steering stand. The wheel can travel fifty degrees either way
 // without the student skipper ever having to let go of the same spoke.
-import {T,Yard,Boards,colours as C,plain,PI,TAU,sin,cos,blend,yawDelta,max,abs} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,plain,PI,TAU,sin,cos,blend,yawDelta,max,abs} from './kit.js'
 
 export function stand(root,x,y,z,ink=C.green){
  const base=new Yard(),wood=new Yard(),dial=new Boards()

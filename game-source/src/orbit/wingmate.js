@@ -1,6 +1,7 @@
 // A volunteer goes up for every rehearsal. The last person you spoke to
 // takes the second seat. They call the bank and play the recovery bell.
-import {T,vec,angle,abs,mix,sin,PI,smooth} from './paint.js'
+import * as T from '../vendor/three.module.js'
+import {vec,angle,abs,mix,sin,PI,smooth} from './paint.js'
 import {pilot,navigatorSeat} from './bread.js'
 const near=(u,v,k)=>angle(u+angle(v-u)*k)
 

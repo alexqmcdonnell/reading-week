@@ -1,5 +1,6 @@
 // Bellwether Packet Co. No. 3 • S.S. Postscript, 1912
-import {T,yard} from './postscript/foundry.js'
+import * as T from '../vendor/three.module.js'
+import {yard} from './postscript/foundry.js'
 import {origin,bellAt,floor} from './postscript/lines.js'
 import {launch,machinery} from './postscript/hull.js'
 import {postal} from './postscript/mail.js'

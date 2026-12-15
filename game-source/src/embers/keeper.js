@@ -1,7 +1,8 @@
 // 1878. The first week the new light at North Head drew only moths.
 // Sometimes one of the volunteers still escorts you home.
+import * as T from '../vendor/three.module.js'
 import {trim} from './rings.js'
-import {T,Sculpt,put,group,sin,cos,min,clip,mix,smooth,exp} from '../fieldwork/art.js'
+import {Sculpt,put,group,sin,cos,min,clip,mix,smooth,exp} from '../fieldwork/art.js'
 
 function build(g){
  const m=new Sculpt(),head=0xffe88c,copper=0xb85319,pearl=0xfffae6

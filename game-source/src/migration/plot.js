@@ -1,5 +1,6 @@
-import {T,TAU,PI,sin,cos,abs,min,max,atan2,hypot,distance,mix,smooth,clamp,bearing,damp,angle} from '../fauna/parts.js'
-export {T,TAU,PI,sin,cos,abs,min,max,atan2,hypot,distance,mix,smooth,clamp,bearing,damp,angle}
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,sin,cos,abs,min,max,atan2,hypot,distance,mix,smooth,clamp,bearing,damp,angle} from '../fauna/parts.js'
+export {TAU,PI,sin,cos,abs,min,max,atan2,hypot,distance,mix,smooth,clamp,bearing,damp,angle}
 export const here={x:202.36,z:4.98}
 export const lawn={x:215,z:6}
 export const silent=()=>0

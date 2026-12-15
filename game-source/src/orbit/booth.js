@@ -1,4 +1,5 @@
-import {C,Table,T,group,signs,PI,tau,rng,sin,cos} from './paint.js'
+import * as T from '../vendor/three.module.js'
+import {C,Table,group,signs,PI,tau,rng,sin,cos} from './paint.js'
 import {Boards,painted} from '../lake/kit.js'
 import {pad} from './course.js'
 import {dish} from '../food/models.js'

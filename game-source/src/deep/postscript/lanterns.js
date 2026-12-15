@@ -1,4 +1,5 @@
-import {T,Yard,Boards,V,PI,TAU,cos,sin,min,max,abs,mix,smooth,aged,painted,ink as C} from './foundry.js'
+import * as T from '../../vendor/three.module.js'
+import {Yard,Boards,V,PI,TAU,cos,sin,min,max,abs,mix,smooth,aged,painted,ink as C} from './foundry.js'
 import {origin,bellAt,deck} from './lines.js'
 
 // A wave of amber travels from bow to stern. Every warm window gets a

@@ -1,8 +1,9 @@
 // Tuck Two • diesel launch, winter refit 1968. All passenger stations
 // and the boarding ramp are measured from the same deck as the hull.
+import * as T from '../vendor/three.module.js'
 import {teak} from './refit.js'
 import {stand} from './wheel.js'
-import {T,PI,TAU,abs,cos,sin,smooth,Yard,Boards,colours as C,label,lettering,plain} from './kit.js'
+import {PI,TAU,abs,cos,sin,smooth,Yard,Boards,colours as C,label,lettering,plain} from './kit.js'
 const red=0x9f3429,green=0x1e534b,linen=0xffedc0,oxide=0xd45131
 export const watch={u:0,v:-1.86}
 export const HALF=3.04,DECK=1.14

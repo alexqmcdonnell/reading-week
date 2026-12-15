@@ -1,6 +1,7 @@
 // The compass in the ice is also an octave. Once the lesson is over
 // every jump can play it. Her answer fits into the gaps in your print.
-import {T,canvas,PI,sin} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {canvas,PI,sin} from '../fieldwork/art.js'
 import {smooth} from '../shore.js'
 import {pad,radius} from './edge.js'
 

@@ -17,13 +17,15 @@ import {resetMotion} from './motion.js'
 import {follow} from './pursuit.js'
 import {seasonAt} from './forecast.js'
 
+// Multisampling stays on at every quality. Phone GPUs resolve it on chip
+// at little cost, and the low-quality draw scale makes jagged edges plain.
 export function island(canvas,world,{quality=1,touch=false,profile={},renderer}={}){
  const {clientWidth,clientHeight}=canvas
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(61,clientWidth&&clientHeight?clientWidth/clientHeight:1,.066,1575)
  const player={...start,y:world.height(start.x,start.z),mode:'foot',surface:world.surface(start.x,start.z),grounded:true,ring:0,mount:1}
  const view={yaw:player.yaw,pitch:start.pitch,reveal:!profile.position?1:0}
  const input={x:0,z:0,lookX:0,lookY:0}
- const g={shoeAnchor,scene,camera,player,view,input,renderer:renderer||new T.WebGLRenderer({canvas,antialias:quality>0,powerPreference:'high-performance',alpha:false}),
+ const g={shoeAnchor,scene,camera,player,view,input,renderer:renderer||new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false}),
   weather:{wind:.25,rain:0,damp:0,rainbow:0,gust:0},time:0,hour:15.78,day:1,light:1,cloud:.034,quality,world,rng,touch,profile,menu:false,
   mods:{speed:1,jump:1,grip:1,sprint:1},sound(){},notice(){},fx(){}}
  g.season=seasonAt(profile.days||1,profile.hour??g.hour)

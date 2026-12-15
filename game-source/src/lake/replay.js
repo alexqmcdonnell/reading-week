@@ -1,6 +1,7 @@
 // A paddler races the wake they left last time. Store eight samples per
 // second, relative to Tuck, including stroke side and paddle phase.
-import {T,TAU,sin,cos,abs,min,max,floor,round,mix,clamp,smooth,distance,yawDelta} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,sin,cos,abs,min,max,floor,round,mix,clamp,smooth,distance,yawDelta} from './kit.js'
 import {actor} from '../actors.js'
 const rate=8,limit=180*rate
 export function record(g,q){

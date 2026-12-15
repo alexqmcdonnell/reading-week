@@ -8,7 +8,7 @@ const chords=[[50,54,57,61,64],[52,56,59,61,66],[47,50,54,57,61],[43,47,50,54,61
 const bassRoots=[38,40,35,43]
 const mtof=m=>440*2**((m-69)/12)
 export function orbitTheme(g){
-  let c=null,out=null,filter=null,running=false,next=0,step=0,stopAt=0
+  let c=null,out=null,filter=null,noise=null,running=false,asleep=false,next=0,step=0,stopAt=0
   function setup(){
     const AC=globalThis.AudioContext||globalThis.webkitAudioContext
     if(!AC)return false
@@ -33,9 +33,13 @@ export function orbitTheme(g){
     o.start(at);o.stop(at+len+.05)
   }
   function hat(at,gain){
-    const n=c.createBufferSource(),len=.05
-    const b=c.createBuffer(1,Math.ceil(c.sampleRate*len),c.sampleRate),d=b.getChannelData(0)
-    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)
+    // One decaying noise burst serves every hat.
+    if(!noise){
+      noise=c.createBuffer(1,Math.ceil(c.sampleRate*.05),c.sampleRate)
+      const d=noise.getChannelData(0)
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)
+    }
+    const n=c.createBufferSource(),b=noise
     const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000
     const v=c.createGain();v.gain.value=gain
     n.buffer=b;n.connect(hp);hp.connect(v);v.connect(out);n.start(at)
@@ -69,7 +73,7 @@ export function orbitTheme(g){
     const want=flying&&g.radio?.musicEnabled!==false&&!g.menu
     if(want&&!running){
       if(!c&&!setup())return
-      c.resume?.()
+      c.resume?.();asleep=false
       running=true;next=c.currentTime+.05;step=0
       out.gain.cancelScheduledValues(c.currentTime)
       out.gain.setTargetAtTime(.55,c.currentTime,.6)
@@ -83,6 +87,9 @@ export function orbitTheme(g){
       const level=phase==='vault'?.2:phase==='rise'?.7:1
       filter.frequency.setTargetAtTime(phase==='vault'?700:phase==='rise'?1800:2600+600*Math.sin(c.currentTime*.5),c.currentTime,.4)
       schedule(level)
+    }else if(!asleep&&c.currentTime>stopAt+1.5){
+      // Once the echo has died away, stop the audio thread until the next launch.
+      asleep=true;c.suspend?.()
     }
   }
   return {update}

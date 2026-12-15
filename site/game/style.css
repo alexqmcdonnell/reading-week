@@ -1,6 +1,6 @@
-@font-face{font-family:Alfa;src:url('./type/alfaslabone.ttf')}
-@font-face{font-family:Yellowtail;src:url('./type/yellowtail.ttf')}
-@font-face{font-family:Graduate;src:url('./type/graduate.ttf')}
+@font-face{font-family:Alfa;src:url('./type/alfaslabone.woff2') format('woff2')}
+@font-face{font-family:Yellowtail;src:url('./type/yellowtail.woff2') format('woff2')}
+@font-face{font-family:Graduate;src:url('./type/graduate.woff2') format('woff2')}
 /* Same face, smaller ascent for the optical centre of short button labels. */
 @font-face{font-family:Labels;src:url('./type/barlow-latin-600-normal.woff2');font-weight:100 900;ascent-override:92%;descent-override:28%;line-gap-override:0%}
 @font-face{font-family:Barlow;src:url('./type/barlow-latin-600-normal.woff2');font-weight:100 900}

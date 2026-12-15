@@ -1,6 +1,7 @@
 // Three spare joints under the cheekbones. Things that stick to a damp
 // nose for just long enough to get a photograph.
-import {T,TAU,sin,cos,smooth,max,mark,cream,linen,sides,joint} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,sin,cos,smooth,max,mark,cream,linen,sides,joint} from './parts.js'
 
 export function clippings(m){
  m.joint(6)

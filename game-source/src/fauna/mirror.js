@@ -1,7 +1,8 @@
 // A small patch at lake level, aligned to the sightline between each
 // bird and the camera. Ray-cast its reflection against the real, moving
 // locations of the breast and head. No duplicate scene or render target.
-import {T,cos,sin,min,max,hypot,smooth} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {cos,sin,min,max,hypot,smooth} from './parts.js'
 const vertex=`
  attribute vec4 bird;
  attribute vec4 crown;

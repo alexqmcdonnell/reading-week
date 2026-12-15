@@ -1,4 +1,5 @@
-import {Sculpt,T,PI,sin,cos,abs,group,clamp,smooth,
+import * as T from '../vendor/three.module.js'
+import {Sculpt,PI,sin,cos,abs,group,clamp,smooth,
  pine,foam,gilt,ochre,glow,coal,rust,ivory,shade,granite,plaque,touchBell} from './foundry.js'
 
 function steps(a,theta,r0,r1,y,h,tone){

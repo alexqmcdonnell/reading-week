@@ -1,4 +1,5 @@
-import {T,painted,sin,cos,abs,mix,max,smooth} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {painted,sin,cos,abs,mix,max,smooth} from '../lake/kit.js'
 
 // The floating shadow gives a landing reference even on a low graphics
 // preset without sun shadows. Re-fit the surface below each vertex near

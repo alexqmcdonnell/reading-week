@@ -1,6 +1,7 @@
 // Small home ranges of the island's land mammals. Players can stay
 // off the path and follow a neighbour on its own rounds of the wood.
-import {T,cos,sin,min,max,hypot,PI,abs,clamp,mix,smooth,damp,angle,bearing,distance,cast} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {cos,sin,min,max,hypot,PI,abs,clamp,mix,smooth,damp,angle,bearing,distance,cast} from './parts.js'
 import {rng} from '../shore.js'
 import {moose} from './wetlands.js'
 import {parents,poseMoose} from './hoof.js'

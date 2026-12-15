@@ -1,6 +1,7 @@
 // Warm pockets over lawns, sunny outcrops and the roofs of boiler rooms.
 // Look for the maple keys rising past the treetops.
-import {T,PI,sin,cos,TAU,hypot,mix,smooth,rng} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {PI,sin,cos,TAU,hypot,mix,smooth,rng} from '../lake/kit.js'
 const pockets=[
   [0,-3,19,54],[-306,-271,19,54],[76,-9,18,39],[0,-88,19,51],
   [-205,-122,24,59],[-248,30,23,47],[-167,170,22,47],[108,157,21,44],

@@ -1,6 +1,7 @@
 // Maddie's tablecloth. Pick a real clearing in the shade or above the water.
 // The mugs, fold-up seats and little honey jar all belong to that hillside.
-import {T,cs as C,group,model,canvas,put,plastic,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,model,canvas,put,plastic,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
 import {relative,gap,face,wrap,hypot,PI,sin,cos,max,min,abs,exp} from './motion.js'
 
 function choose(ctx,q){

@@ -1,4 +1,5 @@
-import {T,Boards,colours as C,PI,TAU,sin,cos,distance,atan2,mix,smooth,V} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Boards,colours as C,PI,TAU,sin,cos,distance,atan2,mix,smooth,V} from './kit.js'
 import {fenders} from './fenders.js'
 import {routes} from './route.js'
 import {crest} from './sloop.js'

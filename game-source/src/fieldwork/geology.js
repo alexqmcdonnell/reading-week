@@ -1,6 +1,7 @@
 // Every specimen owns a local rotation. Turning a vein away actually
 // hides it behind the basalt. The gold pin stays on the rim like a compass.
-import {T,cs as C,group,put,model,plastic,paper,clip,mix,tau,PI,sin,cos,smooth,hypot,abs,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,plastic,paper,clip,mix,tau,PI,sin,cos,smooth,hypot,abs,min,max} from './art.js'
 import {study,paint,script,circle} from './case.js'
 import {sign} from './field.js'
 import {workbench,lightTable} from '../fauna/workbench.js'

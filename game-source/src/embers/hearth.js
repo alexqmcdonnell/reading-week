@@ -1,6 +1,7 @@
 // Bent, layered tongues over actual split cedar. One little fire follows
 // the club between rings. No scene light, full-screen effect or flipbook.
-import {T,put,sin,cos,tau,smooth,clip} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {put,sin,cos,tau,smooth,clip} from '../fieldwork/art.js'
 import {random} from '../actors/sculpt.js'
 
 function smoke(){

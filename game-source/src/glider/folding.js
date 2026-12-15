@@ -1,6 +1,7 @@
 // Fold the outer edge first so each inside panel carries the parts already
 // folded onto it. Reset to the uncreased shape before every operation.
-import {T,Boards,V,PI,cos,sin,smooth,mix,colours as C} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {Boards,V,PI,cos,sin,smooth,mix,colours as C} from '../lake/kit.js'
 
 const hinges=[
    [1.96,.048,1.063,.728,.928],

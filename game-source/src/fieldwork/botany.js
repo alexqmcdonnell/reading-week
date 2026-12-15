@@ -1,4 +1,5 @@
-import {T,cs as C,group,put,model,cutout,plastic,paper,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,hex} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,cutout,plastic,paper,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,hex} from './art.js'
 import {study,paint,script,circle,stamp,mark} from './case.js'
 import {taxa,names,paints,outline,taxon} from './field.js'
 import {studio} from '../fauna/printshop.js'

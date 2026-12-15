@@ -1,6 +1,7 @@
+import * as T from '../../vendor/three.module.js'
 import {actor} from '../../actors.js'
 import {offset,smooth,clamp} from '../../shore.js'
-import {T,put,canvas} from '../../fieldwork/art.js'
+import {put,canvas} from '../../fieldwork/art.js'
 import {anticipate,stepAside} from '../courtesy.js'
 import {wrap} from '../walks.js'
 import {present} from './copies.js'

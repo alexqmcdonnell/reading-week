@@ -1,6 +1,7 @@
 // A portable field case raised over the worktop. Its scale fits a phone
 // in either orientation. The room stays alive behind it and keeps its light.
-import {T,cs as C,group,put,model,drop,cutout,maple,plastic,paper,canvas,flag,hex,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,drop,cutout,maple,plastic,paper,canvas,flag,hex,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
 
 export function paint(parent,x,y,w,h,draw,z=.047){
   const width=Math.round(clip(w*108,82,1200)),height=Math.round(clip(h*108,50,1040))

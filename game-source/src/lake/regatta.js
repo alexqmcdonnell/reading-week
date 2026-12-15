@@ -1,4 +1,5 @@
-import {T,Yard,PI,TAU,cos,sin,atan2,hypot,abs,min,max,round,mix,clamp,distance,smooth,blend,aim,plain,colours as C} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,PI,TAU,cos,sin,atan2,hypot,abs,min,max,round,mix,clamp,distance,smooth,blend,aim,plain,colours as C} from './kit.js'
 import {resetMotion} from '../motion.js'
 import {record,personalBest} from './replay.js'
 

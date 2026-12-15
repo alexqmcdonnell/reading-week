@@ -1,7 +1,8 @@
 // A pocket interpretation of the engineering students' loon. Warm paper
 // shades, the little bronze rings of a borrowed fishing pole, cotton line.
+import * as T from '../vendor/three.module.js'
 import {limbs} from '../actors/outfits.js'
-import {T,cs as C,group,model,line,canvas,flag,put,paper,clip,mix,PI,tau,smooth,exp} from '../fieldwork/art.js'
+import {cs as C,group,model,line,canvas,flag,put,paper,clip,mix,PI,tau,smooth,exp} from '../fieldwork/art.js'
 import {gap,sin,cos,face,relative,max,min} from './motion.js'
 const tones=[0xff7f4c,0xf1b729,0x78dbb0,0xe0698a,0x58d5ed,0xdba3fa,0xfbd84c]
 const cream=0xfff2ae,wood=0x642e29,light=0xffd44e

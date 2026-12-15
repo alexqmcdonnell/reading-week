@@ -1,6 +1,7 @@
 // A phone number on a visiting card is an object, just like a book on loan.
 // A brief rise toward the player and into the bag teaches the exchange.
-import {T,paper,canvas,group,drop,put} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {paper,canvas,group,drop,put} from '../fieldwork/art.js'
 import {relative,face,gap,wrap,clip,cos,sin,PI,max,min,abs} from './motion.js'
 const calls={
   pete:'Ever seen a brook trout that lives in a lake?',

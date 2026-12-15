@@ -4,7 +4,7 @@
 import * as T from '../vendor/three.module.js'
 import {Sculpt} from '../actors/sculpt.js'
 import {clamp,mix,smooth,rng} from '../shore.js'
-export {T,clamp,mix,smooth,rng}
+export {clamp,mix,smooth,rng}
 export const {abs,atan2,cos,sin,sqrt,max,min,PI,exp,hypot,round,floor}=Math
 export const TAU=PI*2
 export const yawDelta=a=>atan2(sin(a),cos(a))

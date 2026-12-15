@@ -1,6 +1,7 @@
 // The greenhouse club makes cloth corsages. Studio and shoulder versions
 // share a petal pattern, a thread choice and the same permanent dye recipe.
-import {T,cs as C,group,put,model,drop,paper,plastic,clip,mix,PI,tau,sin,cos,abs,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,drop,paper,plastic,clip,mix,PI,tau,sin,cos,abs,min,max} from './art.js'
 import {study,paint,circle,script} from './case.js'
 import {nursery} from './perch.js'
 const shades=[

@@ -1,6 +1,7 @@
 // A folded copy of the club's lake chart lives with each loan canoe.
 // The locations and bearings are surveyed again wherever the boat lands.
-import {T,Boards,PI,TAU,atan2,sin,cos,smooth,mix,blend,clamp,rng,painted,aim,distance,colours as C} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Boards,PI,TAU,atan2,sin,cos,smooth,mix,blend,clamp,rng,painted,aim,distance,colours as C} from './kit.js'
 import {drafting,plotCourse} from './draft.js'
 import {slips} from './landings.js'
 import {landings} from './boats.js'

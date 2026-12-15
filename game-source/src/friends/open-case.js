@@ -1,6 +1,7 @@
 // Pass the Hat. A deliberate walk through a crowd is a way of arranging
 // a song. Every person who comes over brings a distinct part and behaviour.
-import {T,cs as C,group,model,put,paper,canvas,flag,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,model,put,paper,canvas,flag,drop,clip,mix,smooth,tau} from '../fieldwork/art.js'
 import {gap,face,relative,wrap,PI,sin,cos,min,max,abs,exp,hypot} from './motion.js'
 import {grade} from '../journal.js'
 const styles=['clap','dance','hum','cheer','wave','listen']

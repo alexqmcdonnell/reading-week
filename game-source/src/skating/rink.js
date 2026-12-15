@@ -1,4 +1,5 @@
-import {T,group,put,model,paper,canvas,sin,cos,tau,PI} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {group,put,model,paper,canvas,sin,cos,tau,PI} from '../fieldwork/art.js'
 import {random} from '../actors/sculpt.js'
 import {tan,forest,linen,arms} from '../college/arms.js'
 import {pad,world} from './edge.js'

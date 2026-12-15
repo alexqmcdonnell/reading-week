@@ -241,6 +241,10 @@ const puddle=`
 function material(g,prints){
  const maps={rwTreads:{value:prints.tex},rwPatch:{value:prints.center},rwYear:g.sky.U.rwYear,rwRoads:{value:routes(g.world,g.quality===0?1024:2048)},rwNoise:g.sky.U.rwGrain,rwPaver:{value:limestone()}}
  g.footbed=maps.rwRoads.value
+ // Roads and paths are read at grazing angles a few metres ahead.
+ // Anisotropic filtering keeps their edges crisp instead of smearing.
+ maps.rwRoads.value.anisotropy=g.quality===0?4:8
+ g.sky.U.rwGrain.value.anisotropy=g.quality===0?1:4
  for(const key of ['rwRain','rwDamp','rwBright','rwSec','rwMist','rwBlue','rwSun','rwRay'])maps[key]=g.sky.U[key]
  const ground=new T.MeshLambertMaterial({color:0xffffff})
  ground.onBeforeCompile=s=>{

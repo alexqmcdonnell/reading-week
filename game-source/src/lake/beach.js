@@ -1,6 +1,7 @@
 // Indian summer reading. The last parasols are still out on both
 // beaches. Current loans and the campus paper travel down to shore.
-import {T,Yard,Boards,painted,colours as C,coords,PI,TAU,sin,cos,abs,min,max,round,floor,distance,hypot,clamp,aim,blend,mix,smooth,V,rng,plain} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,painted,colours as C,coords,PI,TAU,sin,cos,abs,min,max,round,floor,distance,hypot,clamp,aim,blend,mix,smooth,V,rng,plain} from './kit.js'
 import {loanBooks,body,relief,bindings} from '../clubs/pages.js'
 import {resetMotion} from '../motion.js'
 const dispatches=[

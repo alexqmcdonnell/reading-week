@@ -1,6 +1,7 @@
 // A screen-printing frame leans into the meadow. The last season's
 // silk and its paper template stay on the rail when the crew leaves.
-import {T,Sculpt} from '../fauna/parts.js'
+import * as T from '../vendor/three.module.js'
+import {Sculpt} from '../fauna/parts.js'
 import {here,PI,sin,cos,pattern} from './plot.js'
 import {butterfly} from './silk.js'
 import {plot,lateType} from '../college/typecase.js'

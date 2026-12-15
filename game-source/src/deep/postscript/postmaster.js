@@ -1,6 +1,7 @@
 // A postage-stamp-sized shadow play behind one of the wheelhouse panes.
 // Three cutouts share the glass. A pair of square teeth is a good clue.
-import {T,PI,TAU,sin,cos,smooth,painted,aged,Boards} from './foundry.js'
+import * as T from '../../vendor/three.module.js'
+import {PI,TAU,sin,cos,smooth,painted,aged,Boards} from './foundry.js'
 const attention={x:-242.079,y:-5.76,z:618.742}
 function puppet(){
  return painted(512,256,c=>{

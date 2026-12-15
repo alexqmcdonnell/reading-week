@@ -1,6 +1,7 @@
 // A few warm, quiet places with late flowers. Individual travellers
 // keep their own route from bloom to bloom. One might take the bus.
-import {T,TAU,PI,cos,sin,abs,hypot,max,min,distance,damp,clamp,mix,smooth,angle,bearing} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,cos,sin,abs,hypot,max,min,distance,damp,clamp,mix,smooth,angle,bearing} from './parts.js'
 import {rng} from '../shore.js'
 const fields=[
  [14,-105],[-15,-75],[-36,-62],[77,-88],[96,-33],[121,-89],[193,-61],

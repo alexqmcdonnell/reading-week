@@ -1,6 +1,7 @@
 // Guide a school of young yellow perch into cover. Each fish swims
 // independently. Neighbours can draw others around the basalt ledges.
-import {T,cs as C,group,put,model,paper,plastic,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,sqrt} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,paper,plastic,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot,sqrt} from './art.js'
 import {study,paint,script,circle} from './case.js'
 function perch(parent,s,i){
   const root=group(parent)

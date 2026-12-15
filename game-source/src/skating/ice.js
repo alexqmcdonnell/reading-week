@@ -1,4 +1,5 @@
-import {canvas,put,T,PI,sin,cos,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {canvas,put,PI,sin,cos,tau} from '../fieldwork/art.js'
 import {monogram} from '../college/arms.js'
 import {random} from '../actors/sculpt.js'
 import {pad} from './edge.js'

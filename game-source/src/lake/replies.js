@@ -1,5 +1,6 @@
+import * as T from '../vendor/three.module.js'
 import {mechanism} from './instruments.js'
-import {T,PI,min,abs,distance} from './kit.js'
+import {PI,min,abs,distance} from './kit.js'
 import {slips} from './landings.js'
 
 const songs=[[2,1,0],[3,1,2,0,1,3,2],[1,2,3,2],[0,0,2,1]]

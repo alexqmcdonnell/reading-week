@@ -1,6 +1,7 @@
 // A canoe sail pieced from retired residence pennants. The rolled spar
 // opens on the starboard side so that the helmsman can see the next point.
-import {T,V,Yard,painted,PI,TAU,colours as C,clamp,mix,smooth,cos,sin,hypot,rng} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {V,Yard,painted,PI,TAU,colours as C,clamp,mix,smooth,cos,sin,hypot,rng} from './kit.js'
 import {trained} from '../honours.js'
 import {films,seal,inkLines,impressions} from '../press/blocks.js'
 import {loon} from '../insignia.js'

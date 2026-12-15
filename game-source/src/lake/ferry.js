@@ -1,6 +1,7 @@
+import * as T from '../vendor/three.module.js'
 import {runningLights} from './afterglow.js'
 import {fenders} from './fenders.js'
-import {T,PI,TAU,min,max,abs,sin,cos,atan2,hypot,clamp,coords,mix,blend,aim,smooth,yawDelta,distance,V} from './kit.js'
+import {PI,TAU,min,max,abs,sin,cos,atan2,hypot,clamp,coords,mix,blend,aim,smooth,yawDelta,distance,V} from './kit.js'
 import {minute} from './missed-minute.js'
 import {captain} from './helmsman.js'
 import {watch,beam,launchArt,launchOutline,passengers,DECK} from './tuck.js'

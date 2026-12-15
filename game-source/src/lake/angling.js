@@ -1,6 +1,7 @@
 // Fly fishing. Move the painted fly in the water until a fish follows.
 // Lead it gently back over the mesh and send it home.
-import {T,Yard,colours as C,PI,TAU,sin,cos,atan2,abs,max,hypot,round,floor,distance,clamp,aim,blend,mix,smooth,rng,yawDelta,V} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,colours as C,PI,TAU,sin,cos,atan2,abs,max,hypot,round,floor,distance,clamp,aim,blend,mix,smooth,rng,yawDelta,V} from './kit.js'
 import {lures} from './clubhouse.js'
 import {resetMotion} from '../motion.js'
 

@@ -1,4 +1,5 @@
-import {T,TAU,PI,sin,cos,abs,max,min,hypot,clamp,mix,smooth,pattern} from './plot.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,sin,cos,abs,max,min,hypot,clamp,mix,smooth,pattern} from './plot.js'
 import {canvas} from '../fieldwork/art.js'
 import {butterfly} from './silk.js'
 import {model} from './cradle.js'

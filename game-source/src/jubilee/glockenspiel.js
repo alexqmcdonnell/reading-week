@@ -1,6 +1,7 @@
 // Little figures in Jubilee's south arcade. One spring, one crankshaft.
 // A student, a borrowed bicycle and four loud graduates of the college.
-import {T,Sculpt,group,put,PI,sin,cos,abs,min,max,hypot,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {Sculpt,group,put,PI,sin,cos,abs,min,max,hypot,tau} from '../fieldwork/art.js'
 import {outfits} from '../actors/outfits.js'
 import {firstPins,inlay} from './invitation.js'
 import {rounds} from './song.js'

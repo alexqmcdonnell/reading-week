@@ -1,4 +1,5 @@
-import {T,PI,TAU,sin,cos,min,max,abs,clamp,damp,mix,smooth,distance,angle,bearing,lawn,near,earn,grip,pattern} from './plot.js'
+import * as T from '../vendor/three.module.js'
+import {PI,TAU,sin,cos,min,max,abs,clamp,damp,mix,smooth,distance,angle,bearing,lawn,near,earn,grip,pattern} from './plot.js'
 import {cloth} from './butterfly.js'
 import {model,spool} from './cradle.js'
 

@@ -1,4 +1,5 @@
-import {T,group,canvas,cs as C,clip,mix,smooth,cos,sin,atan2,hypot,exp,PI,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {group,canvas,cs as C,clip,mix,smooth,cos,sin,atan2,hypot,exp,PI,min,max} from './art.js'
 import {Yard,Boards} from '../lake/kit.js'
 import {point,swingAt} from './high-fork.js'
 import {highWorks} from './high-works.js'

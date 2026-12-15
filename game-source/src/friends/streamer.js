@@ -1,6 +1,7 @@
 // On the bench at Tuck. Fish see the colours and movement of the actual fly
 // in the water. Every bigger dressing casts a longer flash but pulls harder.
-import {T,cs as C,group,model,paper,drop,sin,cos,PI,clip,mix,smooth} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,model,paper,drop,sin,cos,PI,clip,mix,smooth} from '../fieldwork/art.js'
 import {study,paint,script,circle} from '../fieldwork/case.js'
 
 const material=[

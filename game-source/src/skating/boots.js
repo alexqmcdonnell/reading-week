@@ -1,7 +1,8 @@
 // Clip-on blades from the outdoor cupboard. The buckskin ankle loops
 // go over the player's own footwear, so costume changes still show.
+import * as T from '../vendor/three.module.js'
 import {limbs} from '../actors/outfits.js'
-import {model,T} from '../fieldwork/art.js'
+import {model} from '../fieldwork/art.js'
 const sole=0x26314a,ice=0xf2faf6,brass=0xd1934e,silver=0xa8c7db
 function blades(m,colour,detail=true){
   m.block(0,-.084,-.054,.14,.026,.293,sole,.013,10,2.81)

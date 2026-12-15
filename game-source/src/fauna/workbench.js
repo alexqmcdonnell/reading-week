@@ -1,7 +1,8 @@
 // The corner of a field case has room for a lab partner’s initials
 // and a tiny drawing in the same colours as their yearbook portrait.
+import * as T from '../vendor/three.module.js'
 import {cast} from '../actors/outfits.js'
-import {T,model,group,paper,cs,hex} from '../fieldwork/art.js'
+import {model,group,paper,cs,hex} from '../fieldwork/art.js'
 import {script} from '../fieldwork/case.js'
 import {cue,labPartner,signTogether} from './keepers.js'
 import {PI,cos,sin,angle} from './parts.js'

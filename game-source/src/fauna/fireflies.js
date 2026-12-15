@@ -1,6 +1,7 @@
 // The insects pass a pulse through the glade. For a few seconds after
 // a bell, their lights have the hand of the last visitor to MacLeod.
-import {T,sin,cos,PI,mix,smooth,abs,max,min,hypot,distance,clamp} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {sin,cos,PI,mix,smooth,abs,max,min,hypot,distance,clamp} from './parts.js'
 import {rng} from '../shore.js'
 
 const camps=[

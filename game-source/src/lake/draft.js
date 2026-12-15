@@ -1,6 +1,7 @@
 // A brass drawing compass over the folded chart. Aim with the stick,
 // mouse or fingertip. Once the point settles, draw the course in ink.
-import {T,Boards,PI,abs,cos,sin,clamp,hypot,blend,distance,paperCanvas} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Boards,PI,abs,cos,sin,clamp,hypot,blend,distance,paperCanvas} from './kit.js'
 import {voyage,warm} from './coastwise.js'
 
 export function plotCourse(c,world,ticket,goal,px,pz){

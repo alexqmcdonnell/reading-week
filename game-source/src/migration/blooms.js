@@ -1,7 +1,8 @@
 // Milkweed umbels, five-pointed corollas over paired, folded leaves.
 // One instanced patch for each seed colour. Young shoots, leaves and
 // flower heads lift together so a fresh footfall leaves a visible wake.
-import {T,TAU,PI,cos,sin,min,max,hypot,clamp,mix,smooth,distance,lawn} from './plot.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,cos,sin,min,max,hypot,clamp,mix,smooth,distance,lawn} from './plot.js'
 
 function plant(tone,late=false){
  const p=[],col=[],idx=[],paint=new T.Color()

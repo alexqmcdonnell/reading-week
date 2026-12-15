@@ -1,6 +1,7 @@
 // Saturday seats. Two punched tickets from a ridge of old brass, then
 // the two stubs fold into a letter boat over the bow of a borrowed canoe.
-import {T,cs as C,group,put,model,drop,canvas,flag,paper,plastic,clip,mix,smooth,PI,tau,cos,sin,abs,min,max} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,put,model,drop,canvas,flag,paper,plastic,clip,mix,smooth,PI,tau,cos,sin,abs,min,max} from '../fieldwork/art.js'
 import {offset} from '../shore.js'
 import {gap,relative,face} from './motion.js'
 

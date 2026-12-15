@@ -58,7 +58,14 @@ export const line={
  trophy:'M7 3h10v7q0 5-5 6-5-1-5-6zM7 5H3q0 8 5 8m9-8h4q0 8-5 8M12 16v5m-4 0h8'
 }
 export const aliases={mug:'cup',letter:'book',plant:'leaf',bagel:'disc',loaf:'food',goal:'flag',race:'flag',play:'game',tea:'cup',coin:'money'}
+// The HUD asks for the same few icons every frame. Build each string once.
+const icons=new Map()
 export function icon(id){
+ let svg=icons.get(id)
+ if(svg===undefined)icons.set(id,svg=draw(id))
+ return svg
+}
+function draw(id){
  return '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(id==='pause'?4.4:2.08)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+(line[id]||line[aliases[id]]||line.stars)+'"/></svg>'
 }
 export function stampIcons(root=document){

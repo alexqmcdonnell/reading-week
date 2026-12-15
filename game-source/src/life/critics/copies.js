@@ -1,6 +1,7 @@
 // The library prints on both sides. An over-the-shoulder view and a
 // face-on view should both show the actual island, correctly handed.
-import {T,canvas,put,group,model,drop} from '../../fieldwork/art.js'
+import * as T from '../../vendor/three.module.js'
+import {canvas,put,group,model,drop} from '../../fieldwork/art.js'
 import {medal} from './filmstock.js'
 import {smooth} from '../../shore.js'
 const {PI,sin,cos,exp,min,abs}=Math

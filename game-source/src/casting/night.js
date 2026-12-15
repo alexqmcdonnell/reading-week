@@ -1,4 +1,5 @@
-import {T,PI,tau,sin,cos,min,max,abs,hypot,atan2,mix,smooth,clamp,turn,angle,gap,earth,
+import * as T from '../vendor/three.module.js'
+import {PI,tau,sin,cos,min,max,abs,hypot,atan2,mix,smooth,clamp,turn,angle,gap,earth,
  mould,motion,wake,gratitude} from './foundry.js'
 import {school,eddy} from './sturgeon.js'
 // A class from before the charter. Follow the copper into the shallows,

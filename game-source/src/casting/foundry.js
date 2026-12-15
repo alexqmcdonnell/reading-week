@@ -4,7 +4,7 @@ import * as T from '../vendor/three.module.js'
 import {Sculpt,hash} from '../actors/sculpt.js'
 import {clamp,mix,smooth} from '../shore.js'
 import {arms,linen,tan,forest} from '../college/arms.js'
-export {T,Sculpt,clamp,mix,smooth}
+export {Sculpt,clamp,mix,smooth}
 export const {PI,sin,cos,max,min,abs,hypot,atan2}=Math,tau=2*PI
 export const coal=0x163237,pine=0x24554d,salt=0x557e6d,foam=0x92bfa4,
  rust=0x8c4b29,brown=0x563321,ochre=0xb47938,gilt=0xe7a94a,glow=0xffdf83,ivory=0xffedc6,

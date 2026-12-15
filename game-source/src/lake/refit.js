@@ -1,7 +1,8 @@
 // Forty feet of chalked planking, the white compass painted at refit.
 // Paint and seam share one surface, so the joints soften into the distance
 // and stay quiet under a wheel-level camera.
-import {T,TAU,painted,rng,plain} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {TAU,painted,rng,plain} from './kit.js'
 let varnish
 export function teak(){
  if(varnish)return varnish

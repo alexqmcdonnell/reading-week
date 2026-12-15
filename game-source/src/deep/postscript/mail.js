@@ -1,6 +1,7 @@
 // Lettering and stamped bags. A single little printer's sheet covers
 // the hull, funnel, mail room, labels, letters and engraved bell plate.
-import {PI,TAU,sin,cos,rng,mix,Boards,T,painted,aged,ink as C} from './foundry.js'
+import * as T from '../../vendor/three.module.js'
+import {PI,TAU,sin,cos,rng,mix,Boards,painted,aged,ink as C} from './foundry.js'
 import {deck} from './lines.js'
 
 const stock={

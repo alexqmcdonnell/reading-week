@@ -1,6 +1,7 @@
 // The flat-stone club. A short sidearm swing, a little backspin and a
 // generous stretch of water. Try to clear three floats in three throws.
-import {T,Yard,colours as C,coords,PI,TAU,sin,cos,max,hypot,round,distance,clamp,aim,blend,mix,smooth,V,plain} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,colours as C,coords,PI,TAU,sin,cos,max,hypot,round,distance,clamp,aim,blend,mix,smooth,V,plain} from './kit.js'
 import {resetMotion} from '../motion.js'
 const slate=[
  {name:'Blue slate',tone:0x647da7,bounce:.543,drag:.843,spin:.62,curve:0},

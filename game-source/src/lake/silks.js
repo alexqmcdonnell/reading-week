@@ -1,6 +1,7 @@
 // Three camp signals, copied at canoe scale from the hand-sewn flags
 // on the outer rocks. They appear on every boat borrowed afterwards.
-import {T,cos,sin,PI,TAU,painted} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {cos,sin,PI,TAU,painted} from './kit.js'
 export const islands=[
  {name:'Split Rock',stamp:'islet.pine',ink:0x1c625c,icon:'leaf',title:'Windblown pine',x:-1.72,z:-1.49,yaw:1.32},
  {name:'The Sounding',stamp:'islet.north',ink:0x224f80,icon:'stars',title:'North Star',x:1.17,z:-.64,yaw:2.95},

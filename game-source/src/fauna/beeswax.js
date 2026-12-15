@@ -1,6 +1,7 @@
 // Honey bees spend the winter clustered inside. In their place two
 // students light beeswax lanterns, one for each bed of sleeping flowers.
-import {T,group,model,paper,cs as C} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {group,model,paper,cs as C} from '../fieldwork/art.js'
 import {PI,sin,cos,max,min} from './parts.js'
 const frost=0xf0f8ff,snow=0xfff8e9,cedar=0x633926,iron=0x302c38,bronze=0x99531f
 const leaves=[0xd94327,0x167365,0x345c94,0x8c3651,0xd8732f]

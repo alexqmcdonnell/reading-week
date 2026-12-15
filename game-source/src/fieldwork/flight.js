@@ -1,6 +1,7 @@
 // The Big Lawn flies kites like a fall regatta. A run draws the line taut,
 // then the player steers through gusts carrying torn-off maple leaves.
-import {imprint,T,cs as C,group,put,model,drop,line,cutout,maple,plastic,paper,canvas,hex,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {imprint,cs as C,group,put,model,drop,line,cutout,maple,plastic,paper,canvas,hex,clip,mix,smooth,PI,tau,sin,cos,exp,abs,max,min,atan2,hypot} from './art.js'
 
 const designs=[
   ['North Light',C.red,C.paper,C.green,C.gold],

@@ -1,6 +1,7 @@
 // Roast the actual surface on the fork. One heat value per meridian.
 // Only the part facing the coals takes colour. Roll to see the other side.
-import {T,group,cos,sin,tau,smooth,clip,max,min} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {group,cos,sin,tau,smooth,clip,max,min} from '../fieldwork/art.js'
 import {model,wood,paper,brass,copper,cedar} from './rings.js'
 
 const stock=0xffe9c9,count=18,arc=tau/count

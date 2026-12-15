@@ -1,7 +1,8 @@
 // Fixed ship fittings have no bones or UV skin. In a dive their detail
 // must be ready within a few strokes. Write just the two lit attributes
 // and positions, sharing the same stock section shapes as the other boats.
-import {T,Yard,Boards} from '../../lake/kit.js'
+import * as T from '../../vendor/three.module.js'
+import {Yard,Boards} from '../../lake/kit.js'
 
 const swatches=new Map()
 function paint(number){

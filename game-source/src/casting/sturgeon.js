@@ -1,4 +1,5 @@
-import {T,Sculpt,PI,tau,sin,cos,min,max,hypot,group,plaque,touchBell,
+import * as T from '../vendor/three.module.js'
+import {Sculpt,PI,tau,sin,cos,min,max,hypot,group,plaque,touchBell,
  coal,pine,salt,foam,gilt,glow,ochre,brown,ivory,granite,shade} from './foundry.js'
 // Acipenser fulvescens. Long blunt rostrum, four tactile barbels, high
 // bony scutes, the upper lobe of the tail longer than the lower. The

@@ -1,6 +1,7 @@
 // Bellwether rooftop post. Every sender is someone else's addressee.
 // The letters are little eavesdropped campus moments, in any order.
-import {T,Yard,Boards,colours as C,painted,paperCanvas,sin,cos,TAU,PI,hypot,atan2,min,max,mix,smooth,rng} from '../lake/kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,painted,paperCanvas,sin,cos,TAU,PI,hypot,atan2,min,max,mix,smooth,rng} from '../lake/kit.js'
 import {loon} from '../insignia.js'
 
 // Flat landing patches surveyed on the existing roof meshes, local X/Z.

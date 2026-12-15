@@ -1,6 +1,7 @@
 // The lens looks into a turn and follows the weight beneath the cable.
 // Touch drags, mouse and right analogue stick always offset that frame.
-import {T,clip,mix,smooth,sin,cos,atan2,hypot,PI,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {clip,mix,smooth,sin,cos,atan2,hypot,PI,min,max} from './art.js'
 import {damp,sailHeight} from './high-fork.js'
 const wrap=a=>atan2(sin(a),cos(a))
 

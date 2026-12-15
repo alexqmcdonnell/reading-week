@@ -1,6 +1,7 @@
 // The slalom loons at Tuck are wood. Along the quieter shores, watch
 // one parent carry the chick while the other fishes and brings food back.
-import {T,TAU,PI,cos,sin,abs,min,max,hypot,distance,angle,bearing,damp,
+import * as T from '../vendor/three.module.js'
+import {TAU,PI,cos,sin,abs,min,max,hypot,distance,angle,bearing,damp,
     cast,smooth,clamp,mix} from './parts.js'
 import {slips} from '../lake/landings.js'
 import {loon,loonParents,poseLoon} from './gavia.js'

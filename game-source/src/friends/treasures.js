@@ -1,6 +1,7 @@
 // A folding table, green metal book truck, fishing workbench and three
 // borrowed crates. Every person leaves a different thing in their own hands.
-import {T,cs as C,group,flag,canvas,model,paper,drop,put,clip,hex,mix,smooth,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,group,flag,canvas,model,paper,drop,put,clip,hex,mix,smooth,tau} from '../fieldwork/art.js'
 import {sin,cos,PI,exp,abs,max,min,gap} from './motion.js'
 import {dress,makeFly} from './streamer.js'
 

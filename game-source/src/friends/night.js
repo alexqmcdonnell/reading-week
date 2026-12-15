@@ -1,6 +1,7 @@
 // Lighting up the east lawn. Yesterday’s errands become invitations.
 // Each classmate comes on foot or by bicycle, bringing a hand-made loon.
-import {T,clip,mix,smooth,tau} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {clip,mix,smooth,tau} from '../fieldwork/art.js'
 import {relative,gap,face,wrap,min,max,hypot,cos,sin,PI,exp,abs} from './motion.js'
 import {lantern} from './luminaria.js'
 const invitation={

@@ -3,7 +3,7 @@
 import * as T from '../vendor/three.module.js'
 import {Yard} from '../lake/kit.js'
 import {clamp,mix,smooth,rng} from '../shore.js'
-export {T,clamp,mix,smooth,rng}
+export {clamp,mix,smooth,rng}
 export const {abs,sin,cos,atan2,hypot,max,min,PI,exp,floor,sqrt}=Math
 export const tau=2*PI
 export const signs=[-1,1]

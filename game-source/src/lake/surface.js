@@ -1,4 +1,5 @@
-import {T,PI,TAU,sin,cos,abs,max,min,clamp,distance,rng,colours as C} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {PI,TAU,sin,cos,abs,max,min,clamp,distance,rng,colours as C} from './kit.js'
 
 // A seal on a piling, a paddle stroke and a herring all displace the
 // surface differently. Keep all the moving whitewater in two draws.

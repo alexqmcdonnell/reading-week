@@ -1,7 +1,8 @@
 // Campus witnesses. The artist has to go away and come back. Only a
 // deliberate hello puts someone in the yearbook. Never stop the player.
+import * as T from '../vendor/three.module.js'
 import {screenings} from './critics/screen.js'
-import {T} from '../fieldwork/art.js'
+
 import {scripts,exchange} from './critics/stories.js'
 import {distance,open,places,hide,perform,sidestep} from './critics/cast.js'
 import {removeCopy} from './critics/copies.js'

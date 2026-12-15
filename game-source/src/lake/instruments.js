@@ -1,6 +1,7 @@
 // Four notes used by the first field survey. A mariner learned each
 // landing's reply before ever seeing it through the Superior fog.
-import {T,Yard,Boards,colours as C,PI,TAU,sin,cos,exp,max,min,mix,smooth,plain,painted} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,Boards,colours as C,PI,TAU,sin,cos,exp,max,min,mix,smooth,plain,painted} from './kit.js'
 const {floor}=Math
 const straps=[0x433f68,0x20544f,0x893d2b,0x685135]
 const brass=0xe4a548,coal=0x273744,birch=0xfde8bf,putty=0xecd9b5

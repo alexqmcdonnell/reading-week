@@ -1,9 +1,10 @@
 // All shipwrights' coordinates are local metres. Positive X goes toward
 // the stem. A small shear gives the foundered hull a list without moving
 // the plan used for deck contact or disconnecting the bell trigger.
+import * as T from '../../vendor/three.module.js'
 import {Cast as Yard,Timber} from './cast.js'
-import {T,Boards,V,PI,TAU,cos,sin,abs,min,max,clamp,mix,smooth,rng,painted} from '../../lake/kit.js'
-export {T,Yard,Boards,V,PI,TAU,cos,sin,abs,min,max,clamp,mix,smooth,rng,painted}
+import {Boards,V,PI,TAU,cos,sin,abs,min,max,clamp,mix,smooth,rng,painted} from '../../lake/kit.js'
+export {Yard,Boards,V,PI,TAU,cos,sin,abs,min,max,clamp,mix,smooth,rng,painted}
 export const keelwork=new T.Matrix4().set(1,0,0,0,0,1,-.081,0,0,0,1,0,0,0,0,1)
 export const ink={
  coal:0x14252e,carbon:0x1b2d30,resin:0x3c3031,pitch:0x302122,iron:0x445955,soil:0x654336,

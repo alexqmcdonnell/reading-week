@@ -1,4 +1,5 @@
-import {T,Yard,PI,sin,smooth,mix} from './kit.js'
+import * as T from '../vendor/three.module.js'
+import {Yard,PI,sin,smooth,mix} from './kit.js'
 // Boat lights below the horizon at dusk. Each cabin has its own little
 // lamp, frosted glass on the passenger launch and inboard brass on the
 // training fleet. Keep all the glowing panes together as one draw.

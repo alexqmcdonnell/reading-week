@@ -1,6 +1,7 @@
 // Two student apiaries grow in different terrain. Find each open
 // flower by following the flights of the bees, then lead them home.
-import {T,cs as C,put,model,group,clip,mix,tau,PI,sin,cos,smooth,hypot,atan2,abs,min,max} from './art.js'
+import * as T from '../vendor/three.module.js'
+import {cs as C,put,model,group,clip,mix,tau,PI,sin,cos,smooth,hypot,atan2,abs,min,max} from './art.js'
 import {sign,storage,spotsNear} from './field.js'
 import {gardener} from '../fauna/keepers.js'
 import {beeswax} from '../fauna/beeswax.js'

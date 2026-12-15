@@ -1,4 +1,5 @@
-import {T,PI,sin,cos,min,max,hypot,exp} from '../fieldwork/art.js'
+import * as T from '../vendor/three.module.js'
+import {PI,sin,cos,min,max,hypot,exp} from '../fieldwork/art.js'
 import {smooth,mix,clamp} from '../shore.js'
 import {world,pad} from './edge.js'
 const {abs,sqrt,tan}=Math

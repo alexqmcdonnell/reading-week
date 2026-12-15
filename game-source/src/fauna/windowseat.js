@@ -1,7 +1,8 @@
 // The wicker rail lends the little passenger a way into the opening shot.
 // The hill is a lesson in listening. At the bottom it really does need the
 // rest of the island for company. Meet it again in the woods after practice.
-import {T,PI,TAU,sin,cos,min,max,bearing,clamp,distance,smooth} from './parts.js'
+import * as T from '../vendor/three.module.js'
+import {PI,TAU,sin,cos,min,max,bearing,clamp,distance,smooth} from './parts.js'
 import {longBike,overlook} from '../firstlook.js'
 import {cycleTilt} from '../cycles.js'
 
