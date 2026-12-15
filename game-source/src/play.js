@@ -178,7 +178,8 @@ export function *equip(g,book){
   const n=recent?talker:g.life.near()
   if(!n)return
   const goose=n.mode==='goose'
-  const label=n.mode==='dog'?'Pat Tuesday':goose?(n.name==='The Dean'?'The Dean':'Honk'):n.name?.split(' ')[0]||'Chat'
+  // Names are learned by meeting people, so the button never gives one away.
+  const label=n.mode==='dog'?'Pat':goose?'Honk':'Talk'
   const act=g.life.join?g.life.join.choice(n):n.action
   const borrow=n.canBorrow&&p.mode==='foot'&&act?.kind!=='friend'
   const second=act?.label||(borrow?'Borrow':null)
@@ -314,6 +315,7 @@ export function *equip(g,book){
  g.sport=sport(g);g.systems.push(g.sport);yield 0.887
  g.signs=directions(g);g.systems.push(g.signs)
  g.placeCue=placeCue(g);g.systems.push(g.placeCue)
+ g.systems.push({offer:()=>g.life?.offer?.()})
  g.footprints=footprints(g);g.systems.push(g.footprints)
  g.chimes=chimes(g);g.systems.push(g.chimes)
  g.ensemble=ripple(g);g.systems.push(g.ensemble)

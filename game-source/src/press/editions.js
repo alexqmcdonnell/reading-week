@@ -7,7 +7,7 @@ const {abs,hypot,round,min,floor}=Math
 
 // Object in the room, name, short instructions, motto for the reverse.
 const deck={
- pedal:[null,'The Quiet Ride','Find the library bikes. Ring while riding, then keep up for 70 m.','8 AM  /  NOON  /  4 PM  /  8 PM'],
+ pedal:[null,'Book Bikes','Find the library bikes. Ring alongside to join, then throw the orders.','8 AM  /  NOON  /  4 PM  /  8 PM'],
  art:[null,'The Big Chalk','Find the chalk on the quad. Trace the maple leaf and sign your work.','TWENTY DOTS. ONE LEAF.'],
  photo:['portrait','Picture day','Strike your best pose in the photo booth. Take the picture home.','UNLIMITED RETAKES.'],
  sky:['starPlate','Night sky in ink','Draw a constellation. Give it a name and look north after dark.','A BRIGHT IDEA'],

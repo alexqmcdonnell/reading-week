@@ -620,9 +620,8 @@ export function hud(g){
   let brief=act?.brief||g.brief||null
   if(!focus&&!brief&&bike){
     const ring=touch?'':pad?'LB · ':'B · '
-    if(ride?.yourTurn)brief={title:'The Quiet Ride',sub:ring+'Ring to lead'}
-    else if(ride?.joined&&!ride.leading)brief={stat:min(70,Math.floor(ride.progress))+' / 70 m',sub:ride.near>15?'Catch up':'Ride together'}
-    else if(near)brief={title:'The Quiet Ride',sub:ring+'Ring to join'}
+    // Book Bikes explain themselves out loud; no banner here.
+    if(ride?.yourTurn)brief={title:'Book Bikes',sub:ring+'Ring to lead'}
   }
   // Teach the pocket bell with a response from the flock.
   let flock

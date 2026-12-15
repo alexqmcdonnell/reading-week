@@ -206,12 +206,19 @@ export function plumage(scene,count){
     const bob=swim?.013*drift:.017*moving*abs(sin(cycle))
     const waddle=swim?.04*drift:.091*moving*cos(cycle)
     const tall=(swim?.075:.288)+bob-.131*(n.sit||0)
-    pose(base,n.x,n.y+tall*size+(n.lift||0),n.z,.017*drift,-n.yaw,waddle,size)
+    const heave=min(1,(n.lift||0)*2.5)*.035*sin(time*14.5+n.phase*3+.9)
+    pose(base,n.x,n.y+tall*size+(n.lift||0)-heave,n.z,.017*drift,-n.yaw,waddle,size)
     torso.setMatrixAt(torso.count++,base)
     if(n.flare>.089)threat(n,time,cycle,moving)
     else{
-      part(left,-.068,.03,-.025,0,-flap*.88,-flap*1.88)
-      part(right,.068,.03,-.025,0,flap*.88,flap*1.88)
+      // Aloft, full wingbeats: long strokes through the horizontal, the
+      // tips sweeping slightly forward on the downstroke.
+      const air=min(1,(n.lift||0)*2.5),stroke=time*14.5+n.phase*3
+      const beat=sin(stroke),sweep=cos(stroke)
+      const wz=flap*1.88*(1-air)+(1.55+.85*beat)*air
+      const wy=flap*.88*(1-air)+(.22-.2*sweep)*air
+      part(left,-.068,.03,-.025,0,-wy,-wz)
+      part(right,.068,.03,-.025,0,wy,wz)
       const neck=-.25+.075*drift-.036*moving*sin(cycle)-n.graze*2.11+n.honk*.54
       part(face,0,.116,-.222,neck,-n.glance)
       if(n.dean)hat.setMatrixAt(hat.count++,work)

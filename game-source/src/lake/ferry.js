@@ -418,7 +418,7 @@ export function ferry(g,water){
      const act=q.seat?{label:'Stand',icon:'foot',run:()=>sit(q,null)}:
        slot?{label:'Sit',icon:'seat',run:()=>sit(q,slot)}:null
      const nearest=runner.aboard&&hypot(runner.station.u-q.u,runner.station.v-q.v)<1.33?runner.station:crew.find(a=>a.seat&&hypot(a.u-q.u,a.v-q.v)<1.83)
-     const choice=act||(nearest?{label:nearest.name,icon:'talk',run:()=>g.life?.sayAt?.(nearest.id,nearest.line)}:null)
+     const choice=act||(nearest?{label:'Talk',icon:'talk',run:()=>g.life?.sayAt?.(nearest.id,nearest.line)}:null)
      const dip={label:'Swim',icon:'wave',run:g.cancel}
      g.offer({id:'tour:ride',priority:99,...(choice||bell),secondary:canTake?wheel:choice?bell:dip})
    }else if(!g.activity&&g.time>readyAt&&(p.mode==='swim'||p.mode==='canoe')&&distance(p,b)<8.83){

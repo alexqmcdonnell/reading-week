@@ -1,5 +1,6 @@
-// The Quiet Ride, a procession of books on indefinite loan. Keep riding
-// after your stop for a lift home on the far shore of Tuck Harbour.
+// Book Bikes: Wren Library's delivery peloton. Ring alongside to join;
+// the group carries you along and you throw the orders, each book in a
+// little case with a parachute that pops just before it lands.
 import * as T from '../vendor/three.module.js'
 import {captain} from './captain.js'
 import {base} from './people.js'
@@ -49,12 +50,16 @@ function circuit(w){
 
 const names=['Aïcha Park','Wilfred Wu','Maya Clearwater','Danny Bell']
 const stories=[
- ['We start outside Wren at eight, noon, four and eight. Bring a bell.','This is the Quiet Ride. We keep our noise outside the library.'],
- ['The first bike was due back Wednesday. In 1973.','Nobody wrote down which Wednesday.'],
- ['We move the books to the harbour for some air.','The waves edit our poetry.'],
- ['My gran lent the co-op a puncture kit. Now it’s a whole parade.','She’d have wanted you to ring along.']
+ ['Book Bikes! We leave Wren at eight, noon, four and eight. Ring along any time.','Library orders, delivered by air. Well, by parachute.'],
+ ['Every case has a little parachute. Ninety-eight percent soft landings.','The other two percent were poetry. It can take it.'],
+ ['Somebody ordered a cookbook to the beach. We delivered it into a picnic.','Timing is everything. Throw a beat before you pass them.'],
+ ['My gran started this with a basket and a very good arm.','She’d have wanted you to ring along.']
 ]
-export function quietRide(g,locals,say){
+const calls=['Book run! Ring your bell and ride with us!','Orders to deliver! Ring if you’re in!','Got a throwing arm? Ring your bell and join us!']
+const orders=['Over here! That one’s mine!','Me! I ordered the atlas!','Here! Here! My book!','That’s my thriller! Over here!']
+const thanks=['Got it! Thank you!','Perfect throw!','Soft landing! Thanks!','Right in my hands!']
+const misses=['Ha! I’ll grab it!','Close enough! Thanks!','It’s fine, the parachute’s cute.']
+export function quietRide(g,locals,say,meet){
   const w=g.world,route=circuit(w),riders=[]
   let last=0,depart=0,off=false,joined=false,progress=0,done=false,apart=0,lastCall=-100
   let px=0,pz=0,bellGap=Infinity
@@ -95,14 +100,15 @@ export function quietRide(g,locals,say){
     if(w.boom&&w.boom(x,g.player.y+1,z,n.x,n.y+1,n.z,.19)<hypot(x-n.x,z-n.z)-.2)return
     if(early)begin(g.time)
     joined=true;apart=0;px=x;pz=z
-    say(n,edition?'Shhh. Seventy metres, then we turn the page.':'You’re in! Tuck in for seventy metres.',3.5,true)
+    startAutopilot()
+    say(n,'You’re in! We ride, you throw. When someone waves, let fly!',3.8,true)
     for(const r of riders)r.answer=g.time+.16+r.section*.18
   }
   function chat(n,count){
     if(n.lent)return 'If a librarian asks, it’s a renewal.'
     if(staged)return 'Books strapped in? We’re rolling in a few seconds.'
     if(off&&edition&&count%2===0)return 'Midnight Loans. We lend dreams. Due back by noon.'
-    if(off&&count%2)return 'On a bike? Ring once to join the Quiet Ride!'
+    if(off&&count%2)return 'On a bike? Ring your bell alongside us to join the book run!'
     return stories[n.section][(count-1)%2]
   }
   function ride(n,dt,t,p,close){
@@ -205,30 +211,140 @@ export function quietRide(g,locals,say){
     bellGap=(off||countdown>0)&&!g.activity?.exclusive&&!(w.insidePlayer?w.insidePlayer(p):w.indoor(p.x,p.z))?gap:Infinity
     if(!off||done||g.activity?.exclusive)return
     if(joined){
-      const dx=p.x-px,dz=p.z-pz
-      px=p.x;pz=p.z
-      const d=hypot(dx,dz)
-      if(who&&gap<18&&p.mode==='bike'&&d<.12+dt*24){
-        apart=0
-        if(dx*sin(who.yaw)-dz*cos(who.yaw)>d*.47){
-          if(progress<35&&progress+d>=35)say(who,'Halfway! Stay with us!',2.5)
-          progress+=d
-          if(progress>=70){
-            done=true
-            pack.ask(who)
-            for(const n of riders)n.answer=t+n.section*.24
-            say(who,'Seven thousand centimetres! Call that a literary mile.',4.2,true)
-            if(!g.profile?.stamps?.quiet)g.award?.('pedal',60,0,edition?'Midnight Loans':'Borrowers’ Circle','quiet')
-            else if(edition&&!g.profile.stamps['night.ride'])g.award?.('pedal',39,0,'Midnight Loans','night.ride')
-          }
-        }
-      }else if((apart+=dt)>8){joined=false;progress=0}
-    }else if(who&&gap<12.5&&t-lastCall>21&&who.chatUntil<t&&who.visible&&!(w.insidePlayer?w.insidePlayer(p):w.indoor(p.x,p.z))){
-      say(who,edition?'Midnight Loans! Ring your bike bell to join us.':'The Quiet Ride! Ring your bike bell to join us.',3.8)
+      if(p.mode!=='bike'||g.activity?.exclusive){stopAutopilot();joined=false}
+      else deliver(dt,t,p)
+    }else if(who&&gap<14&&t-lastCall>14&&who.chatUntil<t&&who.visible&&!(w.insidePlayer?w.insidePlayer(p):w.indoor(p.x,p.z))){
+      say(who,edition?'Midnight Loans! Ring your bell to join the book run!':calls[Math.floor(t)%calls.length],3.8)
       lastCall=t
     }
   }
-  return {riders,update,ring,chat,route,request,pack,kits:t=>kits(t,edition&&(off||staged),pack.kit(t)),
+  // ---- Autopilot and deliveries ----
+  let ap=null,job=null,delivered=0,tries=0,joinedAt=0,lastJob=-99
+  const caseMesh=parcel(g)
+  function lead(){
+    let best=null
+    for(const n of riders)if(!n.outing&&!n.lent&&!pack.has(n)&&n.s<n.limit-.01&&(!best||n.s+n.start<best.s+best.start))best=n
+    return best
+  }
+  function startAutopilot(){
+    const p=g.player,l=lead()
+    if(!l)return
+    ap={u:l.start+l.s-3.6,blend:0,fx:p.x,fz:p.z,fy:p.yaw}
+    job=null;delivered=0;tries=0;joinedAt=g.time;lastJob=g.time
+  }
+  function stopAutopilot(){
+    if(job?.n)release(job.n)
+    ap=null;job=null
+  }
+  function release(n){
+    if(n.outing?.kind!=='order')return
+    n.outing.kind='home'
+  }
+  function walkTo(n,x,z,v,dt){
+    const dx=x-n.x,dz=z-n.z,d=hypot(dx,dz)
+    if(d<.06){n.speed=0;return true}
+    const ds=min(d,v*dt)
+    n.x+=dx/d*ds;n.z+=dz/d*ds;n.y=w.height(n.x,n.z)
+    n.yaw=atan2(dx,-dz);n.speed=v;n.stride=(n.stride||0)+ds*4.2
+    return d<=ds+.01
+  }
+  function deliver(dt,t,p){
+    const l=lead()
+    if(!ap||!l){stopAutopilot();joined=false;return}
+    const target=l.start+l.s-3.6
+    const v=Math.max(0,l.speed)
+    ap.u+=v*dt+clamp(target-ap.u,-1,1)*dt*1.5
+    ap.blend=min(1,ap.blend+dt/1.2)
+    const a=route.at(ap.u,.62),c=route.at(ap.u+2.1,.62)
+    const k=ap.blend*ap.blend*(3-2*ap.blend)
+    p.x=ap.fx+(a.x-ap.fx)*k;p.z=ap.fz+(a.z-ap.fz)*k;p.y=w.height(p.x,p.z)
+    const turn=wrap(c.yaw-a.yaw)
+    p.yaw=wrap(ap.fy+wrap(a.yaw-ap.fy)*k)
+    p.speed=v;p.vx=sin(p.yaw)*v;p.vz=-cos(p.yaw)*v;p.grounded=true
+    p.lean=clamp(turn*.6,-.35,.35);p.turn=0
+    p.wheel=(p.wheel||0)+v*dt/.345;p.pedal=(p.pedal||0)+v*dt*.83
+    // Line up the next order somewhere along the route ahead.
+    if(!job&&delivered+tries<3&&t>joinedAt+3&&t-lastJob>3){
+      lastJob=t
+      const side=(delivered+tries)%2?-1:1
+      const u=ap.u+38,spot=route.at(u,side*3.1)
+      let best=null,bd=19
+      for(const n of locals){
+        if(n.mode!=='foot'||n.outing||n.club||n.room||n.friendID||n.chatUntil>t)continue
+        const d=hypot(n.x-spot.x,n.z-spot.z)
+        if(d<bd&&w.clear(spot.x,spot.z,.3,w.height(spot.x,spot.z))){bd=d;best=n}
+      }
+      if(best){
+        best.outing={kind:'order'}
+        job={n:best,u,spot,home:{x:best.x,z:best.z,yaw:best.yaw},state:'going',called:false}
+      }
+    }
+    if(job){
+      const n=job.n,f=job.u-ap.u
+      if(job.state==='going'){
+        if(walkTo(n,job.spot.x,job.spot.z,3.6,dt)){
+          job.state='waiting'
+          n.yaw=atan2(p.x-n.x,n.z-p.z)
+        }
+      }
+      if(job.state==='waiting'){
+        n.yaw=atan2(p.x-n.x,n.z-p.z);n.speed=0
+        if(!job.called&&f<30){job.called=true;n.gesture='wave';n.gestureUntil=t+3;say(n,orders[n.index%orders.length],2.6,true)}
+        if(f<-2.5){
+          job.state='done';tries++
+          say(n,'Aw, my book!',2,true)
+          job.until=t+1.5
+        }
+      }
+      if(job.state==='flying'){
+        const q=(t-job.at)/1.05
+        if(caseMesh.fly(q,job))return
+        job.state='done';job.until=t+2.2
+        if(job.good){
+          delivered++
+          n.gesture='cheer';n.gestureUntil=t+1.8
+          say(n,thanks[(n.index+delivered)%thanks.length],2.3,true)
+          g.sound?.('catch',n.x,n.z,.8)
+        }else{
+          tries++
+          say(n,misses[(n.index+tries)%misses.length],2.3,true)
+        }
+      }
+      if(job.state==='done'&&t>job.until){
+        caseMesh.hide()
+        job.state='home'
+      }
+      if(job.state==='home'){
+        if(walkTo(n,job.home.x,job.home.z,1.5,dt)||t>job.until+20){
+          n.yaw=job.home.yaw;n.speed=0;n.outing=null;job=null
+        }
+      }
+    }
+    if(!job&&delivered+tries>=3){
+      // The round's done: the group rolls to a stop and you meet properly.
+      done=true;stopAutopilot()
+      for(const n of riders)n.chatUntil=t+6.5
+      const friend=riders.find(r=>!r.outing&&!r.lent&&hypot(r.x-p.x,r.z-p.z)<30&&!meet.known?.(r))||l
+      const praise=delivered===3?'Three for three! What an arm.':delivered?'Not bad for your first run!':'Hey, the parachutes worked!'
+      if(!meet(friend,'Book Bikes · Wren Library',praise))say(friend,praise+' Ride with us again!',3,true)
+      if(!g.profile?.stamps?.quiet)g.award?.('pedal',60,0,'Book Bikes','quiet')
+    }
+  }
+  function offer(){
+    if(!job||job.state!=='waiting'||!ap)return
+    const f=job.u-ap.u
+    if(f>14||f<-2.5)return
+    g.offer({id:'book-throw',label:'Throw',icon:'letter',priority:60,run(){
+      const p=g.player,good=f>2.6&&f<8.8
+      job.state='flying';job.at=g.time;job.good=good
+      const miss=good?0:clamp((f-5.5)*.7,-4,4)
+      const a=route.at(job.u-miss,0)
+      job.from={x:p.x,y:p.y+1.45,z:p.z}
+      job.to=good?{x:job.n.x,y:job.n.y+1.15,z:job.n.z}:{x:(a.x+job.spot.x)/2,y:w.height(a.x,a.z),z:(a.z+job.spot.z)/2}
+      g.sound?.('toss',p.x,p.z,.8)
+    }})
+  }
+  return {offer,get autopilot(){return !!ap},riders,update,ring,chat,route,request,pack,kits:t=>kits(t,edition&&(off||staged),pack.kit(t)),
     get yourTurn(){return pack.yourTurn},
     get leading(){return pack.leading},
     get queued(){return countdown},
@@ -363,4 +479,45 @@ function books(g,riders){
     }
     pos.needsUpdate=true
   }
+}
+
+// A small claret case with brass corners and a gold silk parachute that
+// blooms just before touchdown.
+function parcel(g){
+  const root=new T.Group(),box=new T.Group()
+  const claret=new T.MeshStandardMaterial({color:0x871539,roughness:.6})
+  const brass=new T.MeshStandardMaterial({color:0xeca541,roughness:.4,metalness:.3})
+  box.add(new T.Mesh(new T.BoxGeometry(.28,.09,.2),claret))
+  const strap=new T.Mesh(new T.BoxGeometry(.29,.1,.03),brass);box.add(strap)
+  const silk=new T.Mesh(new T.SphereGeometry(.42,14,6,0,Math.PI*2,0,Math.PI/2),new T.MeshStandardMaterial({color:0xffc33e,side:T.DoubleSide,roughness:.8}))
+  silk.scale.y=.6
+  const lines=new T.Group()
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2+Math.PI/4
+    const l=new T.Mesh(new T.CylinderGeometry(.004,.004,.5,3),brass)
+    l.position.set(Math.cos(a)*.17,.27,Math.sin(a)*.17);l.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6)
+    lines.add(l)
+  }
+  const chute=new T.Group();silk.position.y=.5;chute.add(silk,lines)
+  root.add(box,chute);root.visible=false
+  g.scene?.add(root)
+  const ease=t=>t*t*(3-2*t)
+  function fly(q,job){
+    if(q>=1.25){return false}
+    const {from,to}=job
+    root.visible=true
+    const t=min(1,q)
+    // Most of the travel in an arc, then a slow last drop under silk.
+    const along=min(1,t/.78),drop=t<.78?0:(t-.78)/.22
+    const x=from.x+(to.x-from.x)*ease(along),z=from.z+(to.z-from.z)*ease(along)
+    const top=max(from.y,to.y)+2.4
+    const y=t<.78?from.y+(top-from.y)*sin(along*Math.PI*.5)*(1-.15*along):top+(to.y-top)*ease(drop)
+    root.position.set(x,q>=1?to.y:y,z)
+    const open=clamp((t-.62)/.12,0,1)
+    chute.scale.setScalar(max(.001,open*(1+.08*sin(q*20)*(1-drop))))
+    box.rotation.set(t<.7?q*9:0,t<.7?q*5:0,0)
+    root.rotation.y=q*1.3
+    return true
+  }
+  return {fly,hide(){root.visible=false}}
 }

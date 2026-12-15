@@ -137,9 +137,16 @@ function cycle(g,p,q,dt){
   const effort=clip(q.z)*q.boost,back=clip(-q.z)
   if(grounded){
     const slopeForce=-10.7*q.grade/sqrt(1+q.grade*q.grade)
-    const top=(indoor?7.2:q.sprint?18:13.8)*q.boost
+    // Momentum: a few seconds of steady pedalling lets the bike carry
+    // more speed. Getting going feels the same; it's the top end that grows,
+    // and more so downhill.
+    q.flow??=0
+    if(effort>.3&&r>3&&!indoor)q.flow=min(1,q.flow+dt/4.5)
+    else q.flow=max(0,q.flow-dt/(braking>.1?.7:3.5))
+    const downhill=clip(-q.grade*5)
+    const top=(indoor?7.2:(q.sprint?18:13.8)+5*q.flow+6*downhill*(.4+.6*q.flow))*q.boost
     const push=effort*(q.sprint?11.4:9.7)*(1-.53*pulse(3,top,r))
-    const loss=(.50+.042*r+.0178*r*r)*(sand?2.65:turf?1.65:p.surface==='dirt'?1.19:1)
+    const loss=(.50+.042*r+.0178*(1-.32*q.flow)*r*r)*(sand?2.65:turf?1.65:p.surface==='dirt'?1.19:1)
     const scrub=.0027*r*r*abs(q.steer)+skid*(1+.024*r*r)+p.wade*8
     // Opposing input stops then eases into a walking-speed backpedal.
     // When stationary the rider can put a foot down to hold the bike.

@@ -257,10 +257,10 @@ export function crew(g,site,q){
         const desk=g.north?.orbit?.site
         if(desk)g.navigate({...desk,name:'Star Club'})
       }}:board?flight:null
-      g.offer({id:'meet-'+who.id,label:who.name.split(' ')[0],icon:'talk',
+      g.offer({id:'meet-'+who.id,label:'Talk',icon:'talk',
         x:who.x,z:who.z,y:who.y+1.64,r:3.13,priority:recent||closest<1.57?45:22,
         run:()=>talk(who),secondary:alter})
-      if(board&&closest>=1.57&&!recent)g.offer({...flight,id:'sos-field',priority:47,secondary:open||{label:who.name.split(' ')[0],icon:'talk',run:()=>talk(who)}})
+      if(board&&closest>=1.57&&!recent)g.offer({...flight,id:'sos-field',priority:47,secondary:open||{label:'Talk',icon:'talk',run:()=>talk(who)}})
    }
  }
  settle(0)

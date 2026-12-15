@@ -178,7 +178,7 @@ export function orchardClub(g,course,park){
      const {n,row,k}=r
      if(!n.visible||gap(p,n)>3.681||abs(p.y-n.y)>1.82)continue
      const next=g.profile.stamps['sport.'+row.id]?row.next:row
-     g.offer({id:'cider-'+n.id,label:n.name.split(' ')[0],icon:'talk',priority:15,x:n.x,y:n.y+1.27,z:n.z,r:3.737,
+     g.offer({id:'cider-'+n.id,label:'Talk',icon:'talk',priority:15,x:n.x,y:n.y+1.27,z:n.z,r:3.737,
        run(){
          const play=g.profile.records['sport.'+row.id]
          const line=play&&r.count%3===0?play===1?'We’re still talking about your ace!':'I’ve got your best on file. '+play+' throws!':advice[k][r.count%2]

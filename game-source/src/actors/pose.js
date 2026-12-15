@@ -233,6 +233,8 @@ export function pose(rig,v,p,dt,time){
    const want=p.grounded!==false&&speed<.45&&transfer>.98&&!air&&!(p.manual>.01)&&!(p.whip>.01)?1:0
    p.footDown=(p.footDown||0)+(want-(p.footDown||0))*(1-Math.exp(-dt*(want?4.5:9)))
  }else p.footDown=0
+ if(cycle)p.glideK=(p.glideK||0)+((p.glideOff?1:0)-(p.glideK||0))*(1-Math.exp(-dt*7))
+ else p.glideK=0
  if(cycle||boat)cycleTilt(rig.root,p)
  else{
    rig.root.position.set(p.x||0,p.y||0,p.z||0)
@@ -309,6 +311,14 @@ export function pose(rig,v,p,dt,time){
    yaw+=pedalDown*(.046*load+.069*sprint)
    headRoll+=pressure*.046*load
    headPitch+=.108*sprint-.085*leanBack+.018*load*pedalDown
+   // The secret dismount: both legs on the left, standing on one pedal.
+   const gl=smooth(clamp(p.glideK||0))
+   if(gl>.001){
+     x-=.19*gl;y+=.15*gl;z-=.03*gl
+     roll+=.1*gl;yaw+=.32*gl
+     tilt=mix(tilt,-.22,gl)
+     headYaw-=.25*gl
+   }
    if(p.rivalry!=null){
      // The race solver supplies the passing side. Lead the turn with the
      // eyes and neck, let the shoulders follow without leaving the bars.
@@ -577,6 +587,13 @@ export function pose(rig,v,p,dt,time){
      }
      shoe.rotation.set(angle,0,0)
      legX=s*.106
+     const glide=smooth(clamp(p.glideK||0))
+     if(glide>.001){
+       restFoot.set(s<0?-.11:-.26,s<0?.3:.44,s<0?.05:-.1)
+       shoe.position.lerp(restFoot,glide)
+       shoe.rotation.x*=1-glide
+       legX=mix(legX,s<0?-.1:-.14,glide)
+     }
      const down=s<0?smooth(clamp(p.footDown||0)):0
      if(down>.001){
        restFoot.set(-.335,.04+.05*sin(PI*down)*(1-down),-.06)

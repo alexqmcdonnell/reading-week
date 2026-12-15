@@ -39,7 +39,7 @@ export const clubs={
 }
 const outside={
  disc:['disc','sport','Orchard disc golf'],
- rack:['bike','pedal','Borrow a bike'],plaza:['bell','social','The Quiet Ride & geese'],race:['flag','pedal','Bike race'],
+ rack:['bike','pedal','Borrow a bike'],plaza:['bell','social','Book Bikes & geese'],race:['flag','pedal','Bike race'],
  notice:['book','social','Campus paper'],chalk:['art','art','Sidewalk chalk'],ramp:['jump','jump','Jump ramp'],garden:['leaf','wild','Guide the pollinators'],
  canoe:['paddle','paddle','Borrow a canoe'],fish:['fish','wild','Catch and release'],plunge:['wave','paddle','Take a dip'],ferry:['wave','paddle','Ride a ferry'],
  picnic:['food','kitchen','Picnic spot'],ropes:['leaf','wild','Ropes course'],skip:['disc','sport','Skip a stone'],hoops:['ball','sport','Shoot hoops'],
@@ -50,7 +50,7 @@ const outside={
 const specials={
  outcrop:['gem','wild','Polish a geode'],
  pub:['disc','sport','Cider & crokinole'],dive:['disc','sport','Cider & crokinole'],
- bell:['bell','sky','Ride the lift & ring the bell'],archives:['book','pedal','Quiet Ride · 8, noon, 4 and 8'],union:['pack','photo','Pins & photo booth'],
+ bell:['bell','sky','Ride the lift & ring the bell'],archives:['book','pedal','Book Bikes · 8, noon, 4 and 8'],union:['pack','photo','Pins & photo booth'],
  mugs:['cup','kitchen','Coffee shop & deliveries'],fm:['note','music','Student radio'],pavilion:['note','music','Boardwalk Chorus'], 
  stage:['art','art','Shadow theatre'],bike:['bike','pedal','Cycle co-op'],stars:['stars','sky','Night telescope'],astro:['stars','sky','Draw a constellation'],
  boathouse:['paddle','paddle','Canoe dock'],arena:['ball','sport','Floor hockey'],lighthouse:['sun','sky','The old lantern'],
