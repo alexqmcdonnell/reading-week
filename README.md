@@ -5,7 +5,7 @@ A browser game (WebGL 2) plus an independent Steam-style store preview page.
 **Play:** https://alexqmcdonnell.github.io/reading-week/
 **Store page:** https://alexqmcdonnell.github.io/reading-week/store/
 
-Imported from `Reading-Week-Full-Project.zip` (game build 7, 14 Dec 2026). The commit tagged `import-build-7` is that zip exactly; from there on, this repo is the source of truth.
+Imported from `Reading-Week-Full-Project.zip` (game build 7, 14 Dec 2026). Commit `c3e450f` is that zip exactly; from there on, this repo is the source of truth.
 
 ## Layout
 
