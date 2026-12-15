@@ -7,3 +7,4 @@
 - Test locally before pushing: `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`, then load `/game/` (cold start and reload) and `/store/`.
 - Deploy = push to `main`. The Pages workflow publishes `site/` to `gh-pages`. Don't push to `gh-pages` directly except to repair it.
 - The `*.sha256` manifests describe the original import (commit `c3e450f`), not the current tree.
+- When a change is done and shipped, the only user-facing message is a 1–2 sentence description of the change plus the live game link (https://alexqmcdonnell.github.io/reading-week/game/). No other user-facing messages except critical blocking decisions or actions needed.
