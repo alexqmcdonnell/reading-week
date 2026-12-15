@@ -207,7 +207,7 @@ export function friends(g){
       if((firstTime||again)&&!n.club)return q.info.intro
       // With a bicycle or a guitar the first exchange keeps its ordinary
       // action. Asking again is an invitation to spend the day together.
-      if(!again&&n.canBorrow&&p.mode==='foot'&&firstTime)return 'Quiet Ride. Borrow a bike or ask again for company!'
+      if(!again&&n.canBorrow&&p.mode==='foot'&&firstTime)return 'Book Bikes. Borrow a bike or ask again for company!'
       return line
     }
     const a=favour(q)

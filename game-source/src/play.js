@@ -315,6 +315,7 @@ export function *equip(g,book){
  g.sport=sport(g);g.systems.push(g.sport);yield 0.887
  g.signs=directions(g);g.systems.push(g.signs)
  g.placeCue=placeCue(g);g.systems.push(g.placeCue)
+ g.systems.push({offer:()=>g.life?.offer?.()})
  g.footprints=footprints(g);g.systems.push(g.footprints)
  g.chimes=chimes(g);g.systems.push(g.chimes)
  g.ensemble=ripple(g);g.systems.push(g.ensemble)

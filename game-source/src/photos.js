@@ -132,7 +132,7 @@ function exposure(g,pose,station){
    }
    const k=n.mode==='goose'?'goose':n.mode==='dog'?'dog':n.club?'bike':''
    if(!k)continue
-   consider(n.x,n.y+(k==='bike'?1.42:.52),n.z,k,k==='bike'?'The Quiet Ride':k==='goose'?'The Dean’s Office':'Tuesday',k==='bike'?21:14,32,2)
+   consider(n.x,n.y+(k==='bike'?1.42:.52),n.z,k,k==='bike'?'Book Bikes':k==='goose'?'The Dean’s Office':'Tuesday',k==='bike'?21:14,32,2)
  }
  if(b)for(const s of b.stations||[]){
   const a=s.target

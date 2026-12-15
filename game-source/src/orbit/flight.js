@@ -94,11 +94,15 @@ export function flyer(g,q,home){
      phase='rise'
      k=0
      cast('loonLift')
+     // Ignition: a ring of dust off the pad and a burst of sparks.
+     g.fx?.('ring',q.x,q.y-.2,q.z);g.fx?.('spark',q.x,q.y,q.z);g.fx?.('stars',q.x,q.y+.3,q.z)
    }
  }
  function rise(dt){
    const u=clamp(k/riseTime)
-   const a=launchArc*u*u
+   // Straight up off the pad first, then tip over into the arc.
+   const go=smooth(.16,1,u)
+   const a=launchArc*go*go
    const a1=-zero-a
    const bank=clip(g.input.x||0)
    const lift=clip(g.input.z||0)
@@ -111,9 +115,11 @@ export function flyer(g,q,home){
    q.pitch=(1.023+.14*charge)*crest+tilt(a)*.58*sail
    q.bank=damp(q.bank,sail*.1-bank*.34,dt)
    q.yaw=angle(a1+bank*.131*crest)
+   q.y+=14*smooth(0,.22,u)*(1-smooth(.35,.8,u))
+   q.pitch=max(q.pitch,1.45*smooth(0,.07,u)*(1-smooth(.14,.46,u)))
    q.speed=42*u+38*crest
    q.hello=1-smooth(.1,.41,u)
-   q.thrust=clamp(.46+3*u)-.24*sail
+   q.thrust=max(clamp(.46+3*u)-.24*sail,1.25-.6*smooth(.18,.55,u))
    q.windup=1-smooth(0,.248,u)
    if(k>=riseTime){
      phase='orbit'

@@ -37,7 +37,7 @@ const friends=[
  ['ezra','aicha','A late edition','photo','share',
    'Aïcha. I think this is the book you lent my granddad.',
    'Your granddad folded a corner. I’ve been waiting to speak to him.',
-   'Ezra! The library’s still waiting for your picture of the Quiet Ride.',
+   'Ezra! The library’s still waiting for your picture of Book Bikes.',
    'I’m getting there. You lot pedal at the speed of news.',
    'Save a copy for the library.'],
  ['ezra','maddie','The usual suspect','cheese','offer',

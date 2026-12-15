@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 11
+Browser edition · 15 December 2026 · game build 12
+
+Build 12: the library riders are now Book Bikes, a delivery peloton. Ring alongside to join; the group carries you and you throw each order (in a parachute case) to the student waving for it. Meeting someone officially is a celebration with their face and where you met. Take a corner too fast and you'll spill; the nearest passer-by runs over to check on you, and that's how you meet. The Sandwich Orbit Society blasts straight up off the pad and has its own synthesised theme.
 
 Build 11: meeting people. First you just chat; the next time you trade names (the very first person asks yours). After that they may remember you, and you try to remember them: right on, close or a friendly correction. Talk buttons no longer show names. Doorways have a crease that hops you off your bike once; tap Dismount to hop off quickly, or hold it to coast on one pedal and let go to step off. Steady pedalling builds more top speed, especially downhill. Geese beat their wings in flight.
 

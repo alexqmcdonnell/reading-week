@@ -802,3 +802,12 @@ kbd{display:inline-flex;min-width:1.63em;padding:.26em .4em;align-items:center;j
 #nameCard input:focus{outline:3px solid var(--gold);outline-offset:1px}
 #nameCard button{font:700 16px/1 Labels,var(--body);border:0;border-radius:10px;padding:0 16px;min-height:44px;background:var(--spruce);color:var(--paper);cursor:pointer}
 #nameCard .skip{justify-self:start;background:none;color:#13303099;padding:0 4px;min-height:32px}
+
+#metCard{position:fixed;left:50%;top:max(9vh,64px);z-index:55;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 14px 34px #0a30325c;transform:translate(-50%,-30px) scale(.9) rotate(-2deg);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .35s}
+#metCard.on{opacity:1;transform:translate(-50%,0) scale(1) rotate(-1deg)}
+#metCard canvas{width:76px;height:76px;border-radius:50%;border:4px solid var(--gold);background:#f6ba47}
+#metCard div{display:grid;gap:2px;font:600 15px/1.2 Labels,var(--body)}
+#metCard small{font-size:13px;color:#13303099}
+#metCard b{font:400 26px/1.05 var(--title);color:var(--spruce)}
+#metCard span{font-size:14px;color:#133030c0}
+@media (prefers-reduced-motion:reduce){#metCard{transition:opacity .3s;transform:translate(-50%,0)}}

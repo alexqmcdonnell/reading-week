@@ -3502,7 +3502,7 @@ export function radio(g){
     const composing=g.activity?.id==='soundpress'||g.activity?.id==='duet76'||replay
     const pressing=g.broadcast?.cuts?.playing
     const nearby=pressing&&(pressing.x==null||hypot(pressing.x-p.x,pressing.z-p.z)<12)
-    const duck=min(1-.98*dive.wet,composing||nearby?.017:1,1-.976*flight.beside,g.activity?.id==='boardwalk'?.047:piece.line?.12:m.duckUntil>t?.159:1)
+    const duck=min(g.orbit?.riding?.03:1,1-.98*dive.wet,composing||nearby?.017:1,1-.976*flight.beside,g.activity?.id==='boardwalk'?.047:piece.line?.12:m.duckUntil>t?.159:1)
     const hush=venue||m.manual||going||phones?1:1-.973*ramp(17,41,m.idle)
     const gate=disc?(hero?.level||0)*1.43*listen:home||room?0:open*duck*hush
     const earful=!!line&&!home

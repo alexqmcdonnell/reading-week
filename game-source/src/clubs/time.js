@@ -4,7 +4,7 @@ import {sceneKit,choice,labels,disc,wire,ink,gold,brick,sky,oat,wood} from './se
 import {clocks} from '../guide.js'
 const {min,max,sin,cos,PI,exp,ceil,atan,abs}=Math
 const stations=[
- {name:'Sunrise',hour:6.7,icon:'sun'}, {name:'The Quiet Ride',hour:7.91,icon:'bike'},
+ {name:'Sunrise',hour:6.7,icon:'sun'}, {name:'Book Bikes',hour:7.91,icon:'bike'},
  {name:'Golden hour',hour:17.1,icon:'camera'}, {name:'Night sky',hour:22,icon:'stars'}
 ]
 // The clock is run by a fan of three linked keys, so changing one may

@@ -412,6 +412,7 @@ export function controllers(g,canvas,ui){
      input.callHeld=live.has('call')||down('KeyG')||b(5)
      // Coasting on one pedal: no pedalling, and only a little steering.
      if(g.player.glideOff){input.z=0;input.x*=.55}
+     if(g.life?.autopilot){input.x=0;input.z=0}
      padTime=b(15)&&(padTime||rise(15))&&!g.menu&&ui.running()
      if(g.clockHeld||down('KeyT')||padTime)g.fastTime=(g.fastTime||0)+dt
      else g.fastTime=0

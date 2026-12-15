@@ -6,6 +6,7 @@ import {chase} from './orbit/camera.js'
 import {T,vec,angle,abs,mix,hypot,sin,cos,PI} from './orbit/paint.js'
 import {resetMotion} from './motion.js'
 import {follow} from './pursuit.js'
+import {orbitTheme} from './orbit/theme.js'
 
 export function orbit(g){
  const p=g.player,w=g.world,c=g.camera,v=g.view
@@ -132,7 +133,9 @@ export function orbit(g){
    if(w.boom(eye.x,eye.y,eye.z,x,y+.75,z,.021)<d-1.67)return
    return high?{id:'sosFlight',name:'Flying lunch',pts:48,x,y,z}:{id:'sosClub',name:'Sandwich Orbit Society',pts:28,x,y,z}
  }
+ const theme=orbitTheme(g)
  function update(dt){
+   theme.update()
    company.update(dt)
    if(saved&&flight.seated>=.98)g.hero.root.rotation.copy(slope)
    const eye=c.position

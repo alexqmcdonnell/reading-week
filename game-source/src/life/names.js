@@ -61,6 +61,36 @@ export function ask(g,question,placeholder=''){
   })
 }
 
+// Meeting someone officially is a little celebration: their face, their
+// name and where you met, pinned up for a moment like a new yearbook page.
+let portraits=null
+function celebrate(g,n,where){
+  const doc=globalThis.document
+  if(!doc)return
+  let el=doc.getElementById('metCard')
+  if(!el){
+    el=doc.createElement('div');el.id='metCard';el.setAttribute('aria-live','polite')
+    el.innerHTML='<canvas width="160" height="160"></canvas><div><small>You met</small><b></b><span></span></div>'
+    doc.body.appendChild(el)
+  }
+  const c=el.querySelector('canvas'),ctx=c.getContext('2d')
+  ctx.fillStyle='#f6ba47';ctx.fillRect(0,0,160,160)
+  try{
+    if(g.renderer?.getRenderTarget&&Number.isFinite(n.seed)){
+      portraits??=import('../actors/portrait-ui.js')
+      portraits.then(({createPortrait})=>{
+        const studio=createPortrait(g.renderer,n.seed)
+        try{studio.draw(c,{slot:n.slot,role:n.role,stitch:n.stitch},'face')}finally{studio.dispose()}
+      }).catch(()=>{})
+    }
+  }catch{}
+  el.querySelector('b').textContent=n.name
+  el.querySelector('span').textContent=where
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on')
+  g.sound?.('unlock')
+  clearTimeout(el.timer);el.timer=setTimeout(()=>el.classList.remove('on'),4600)
+}
+
 export function names(g,profile,say){
   const store=profile.names&&typeof profile.names==='object'?profile.names:(profile.names={you:'',people:{}})
   store.people??={}
@@ -85,7 +115,28 @@ export function names(g,profile,say){
     hold(n,3)
     say(n,'Nice to meet you, '+store.you+'!',3,true)
     r.rapport=(r.rapport||0)+1
+    celebrate(g,n,r.where||place(n))
     g.save?.()
+  }
+  function place(n){
+    const w=g.world,room=w.indoor?.(n.x,n.z)
+    return (n.role&&n.role!=='student'?n.role+' · ':'')+(room?.name||w.district?.(n.x,n.z)||'Bellwether')
+  }
+  // An official meeting after doing something together. Returns false if
+  // you'd already been introduced.
+  function meet(n,where,opening){
+    if(!n?.id||!first(n))return false
+    const r=rec(n)
+    if(r.intro){
+      r.rapport=(r.rapport||0)+1
+      hold(n,3);say(n,opening||('Good riding, '+(store.you||'friend')+'!'),3,true)
+      return false
+    }
+    r.where=where||place(n)
+    hold(n,4)
+    say(n,(opening?opening+' ':'')+'I’m '+first(n)+', by the way.',3.6,true)
+    later(1.7,()=>introduce(n,r))
+    return true
   }
   async function recall(n,r){
     r.quiz=today()
@@ -132,5 +183,5 @@ export function names(g,profile,say){
     if(r?.intro&&store.you&&(r.rapport||0)>=2)return 'Hey, '+store.you+'!'
     return r?.intro?'Oh, hey!':['Hey, don’t I know you?','Hi again!','Oh, hello!'][(n.index??0)%3]
   }
-  return {turn,familiar,get you(){return store.you},rapport:n=>store.people[n.id]?.rapport||0}
+  return {turn,familiar,meet,introduced:n=>!!store.people[n.id]?.intro,get you(){return store.you},rapport:n=>store.people[n.id]?.rapport||0}
 }

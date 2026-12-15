@@ -326,7 +326,7 @@ export function bicycles(g){
    g.sound('return')
    return true
  }
- let doors=null,inCrease=true,hop=null
+ let doors=null,inCrease=true,hop=null,strain=0
  function crease(){
    if(!doors){
      doors=[]
@@ -378,6 +378,12 @@ export function bicycles(g){
      if(c&&!inCrease&&p.grounded&&p.mount>.75&&!pendingPark&&!hop&&!g.activity&&!g.menu&&!g.nav?.racing)park()
      inCrease=!!c
    }else inCrease=true
+   // Too fast into too tight a turn: a spill.
+   if(p.mode==='bike'&&p.grounded&&!g.activity&&!g.life?.autopilot&&!g.nav?.racing){
+     const side=abs((p.turn||0)*(p.speed||0))
+     strain=side>21&&p.speed>11?strain+dt:max(0,strain-dt*2)
+     if(strain>.25){strain=0;g.life?.bail?.()}
+   }else strain=0
    // Tap to hop off. Hold to swing both legs to one side and coast on the
    // pedal, steering a little; let go to step off.
    if(hop){
