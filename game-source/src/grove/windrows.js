@@ -4,7 +4,6 @@
 // never builds up a heap of old leaves in memory.
 import {sweetheart} from './sweetheart.js'
 import {random} from './leafprint.js'
-import {stretch,thinning} from './thinning.js'
 const {sin,cos,hypot,PI,min,max,floor,sqrt,abs}=Math
 const turn=PI*2
 const stride=12
@@ -97,9 +96,8 @@ export function windrows(g,leafBatch){
   const w=g.world,archive=new Set()
   const book=sweetheart(g,leafBatch)
   const lite=g.quality===0,rows=dunes()
-  // Ground leaves thin out with distance rather than growing in.
-  const far=(lite?23.5:36)*stretch
-  const limit=max(far,lite?36:56),range=far*far,air=limit*limit
+  const far=lite?23.5:36
+  const limit=lite?36:56,range=far*far,air=limit*limit
   function visit(t,cam){
     const radius=limit+t.radius
     const d=(cam.x-t.x)**2+(cam.z-t.z)**2
@@ -118,8 +116,7 @@ export function windrows(g,leafBatch){
       const x=leaves[i],y=leaves[i+1],z=leaves[i+2]
       const dist=(cam.x-x)**2+(cam.y-y)**2+(cam.z-z)**2
       if(dist>=r2)continue
-      const size=leaves[i+8]*(flight?min(1,(r2-dist)*2.67/r2):thinning(dist,far,x,z))
-      if(size<=0)continue
+      const size=leaves[i+8]*min(1,(r2-dist)*2.67/r2)
       leafBatch.write(x,y,z,leaves[i+3],leaves[i+4],leaves[i+5],leaves[i+6],leaves[i+7],
         size,leaves[i+9],leaves[i+10],leaves[i+11])
     }

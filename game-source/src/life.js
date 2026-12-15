@@ -76,68 +76,6 @@ export function life(g){
     return true
   }
   const nameBook=names(g,profile,say)
-  // A spill. Too fast into too tight a turn and the bike goes one way and
-  // you go the other. The nearest passer-by runs over to check on you,
-  // and that's how you meet. With nobody about, you just get back up.
-  let spill=null
-  function bail(){
-    const p=g.player
-    if(spill||p.mode!=='bike')return false
-    const yaw=p.yaw,speed=p.speed
-    g.dismount?.(p)
-    if(g.loan){g.loan.lean=(p.lean||0)<0?-1.38:1.38;g.loan.speed=0}
-    p.vx=sin(yaw)*min(5,speed*.45);p.vz=-cos(yaw)*min(5,speed*.45);p.speed=hypot(p.vx,p.vz)
-    p.landHold=9;p.touchdown=1
-    g.sound('skid',p.x,p.z,.9);g.sound('land',p.x,p.z,1)
-    let helper=null,best=22
-    for(const n of locals){
-      if(n.mode!=='foot'||n.outing||n.club||n.room||n.friendID||!n.visible||n.chatUntil>g.time||abs(n.y-p.y)>2.5)continue
-      const d=gap(n,p)
-      if(d<best&&open(p,n)){best=d;helper=n}
-    }
-    spill={t:g.time,helper,home:helper&&{x:helper.x,z:helper.z,yaw:helper.yaw},phase:helper?'run':'up'}
-    if(helper){helper.outing={kind:'spill'};helper.interestUntil=g.time+20}
-    return true
-  }
-  function spilled(dt){
-    if(!spill)return
-    const p=g.player,s=spill,n=s.helper,t=g.time-s.t
-    if(t<1.2)p.touchdown=max(p.touchdown,1-t*.5)
-    if(s.phase==='up'){
-      if(t>1.6){p.landHold=0;spill=null}
-      return
-    }
-    const step=(x,z,v)=>{
-      const dx=x-n.x,dz=z-n.z,d=hypot(dx,dz)
-      if(d<.05){n.speed=0;return true}
-      const ds=min(d,v*dt)
-      n.x+=dx/d*ds;n.z+=dz/d*ds;n.y=w.height(n.x,n.z)
-      n.yaw=atan2(dx,-dz);n.speed=v;n.stride=(n.stride||0)+ds*4.2
-      return d<=ds+.01
-    }
-    if(s.phase==='run'){
-      const a=atan2(n.x-p.x,p.z-n.z)
-      if(step(p.x+sin(a)*1.1,p.z-cos(a)*1.1,4.3)||t>7){
-        s.phase='talk';s.at=g.time
-        n.yaw=atan2(p.x-n.x,n.z-p.z);n.speed=0
-        say(n,['Whoa! Are you okay?','Oof! You alright?','That was a big one! You okay?'][n.index%3],2.4,true)
-        gesture(n,'offer',2)
-      }
-    }else if(s.phase==='talk'){
-      const k=g.time-s.at
-      if(k>1.6&&!s.up){s.up=true;p.landHold=0;n.chatUntil=g.time+6}
-      if(k>2.4&&!s.met){
-        s.met=true
-        if(!nameBook.meet(n,(n.role&&n.role!=='student'?n.role+' · ':'')+'Picked you up after a spill','Nothing broken? Good.'))
-          say(n,'Easy on those corners, '+(nameBook.you||'friend')+'!',2.6,true)
-      }
-      if(k>7&&!g.typing)s.phase='back'
-    }else if(s.phase==='back'){
-      if(step(s.home.x,s.home.z,1.4)||g.time-s.at>20){
-        n.yaw=s.home.yaw;n.speed=0;n.outing=null;spill=null
-      }
-    }
-  }
   const overtake=passing(g,open)
   const hello=rolling(g,book,open)
   // Let an accepted invitation clear the view of a drawing, pitch or
@@ -785,7 +723,6 @@ export function life(g){
     four?.update(dt)
     descend(dt,close)
     ride.update(dt,close)
-    spilled(dt)
     close.length=0
     const tableHost=g.activity?.tableHost
     agents.begin(eye)
@@ -880,5 +817,5 @@ export function life(g){
       if(b.until<t||!b.actor.visible||gap(p,b.actor)>19)bubbles.splice(i,1)
     }
   }
-  return {bail,offer:()=>ride.offer?.(),get autopilot(){return ride.autopilot},visitors:[],reunion,update,ring,four,join,alongside:hello.alongside,get ringUsedAt(){return ringUsedAt},known:book.known,say,signed,remember:book.note,graduation:ceremony,nearby:close,locals,geese,rookery:flock.rookery,near,talk,borrow,react,bubbles,slots:w.lifeSlots,dedication,sayAt,peal,ride,pal,dogs}
+  return {offer:()=>ride.offer?.(),get autopilot(){return ride.autopilot},visitors:[],reunion,update,ring,four,join,alongside:hello.alongside,get ringUsedAt(){return ringUsedAt},known:book.known,say,signed,remember:book.note,graduation:ceremony,nearby:close,locals,geese,rookery:flock.rookery,near,talk,borrow,react,bubbles,slots:w.lifeSlots,dedication,sayAt,peal,ride,pal,dogs}
 }

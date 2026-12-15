@@ -1237,6 +1237,13 @@ export function radio(g){
         }
         break
       case 'skid':cue('chatter',.209,1.05*vary(.11));break
+      case 'thud':
+        // A real fall: the usual footfall under a deep, slowed body blow.
+        if(p.mode==='bike'){cue('joint1',.42,.7*vary(),0,.067);cue('derailleur',.16,.8,.06)}
+        else step(true)
+        cue('landgravel',.34+.14*amp,.6*vary(.05),0,-.05)
+        cue('landwood',.26+.12*amp,.5*vary(.05),.018,.05)
+        break
       case 'bump':cue(p.mode==='bike'?take('joint'):take('stride'),.27,.79*vary());break
       case 'bell':{
         const mine=pos.d<.56
@@ -2633,8 +2640,9 @@ export function radio(g){
     const q=g.glider
     const active=p!==airPlayer&&!!(q?.active||p.gliding)
     // Falling from a height: a rush of air that swells as you drop.
+    // Starts past the speed of any ordinary jump, so only real drops whoosh.
     const falling=p!==airPlayer&&!active&&!g.menu&&p.grounded===false&&p.mode!=='swim'&&!g.loonlight?.riding&&!g.orbit?.riding?
-      clamp((-(p.vy||0)-4)/10):0
+      clamp((-(p.vy||0)-9)/9):0
     layer('fallRush',.34*falling**1.5,.88+.3*falling,0,true,falling>0?.3:.09,'headwind')
     const wing=active?clamp(q?.phase??1):0
     const lift=active?clamp(q?.lift||0):0

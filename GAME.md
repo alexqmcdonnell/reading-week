@@ -1,8 +1,10 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 13
+Browser edition · 15 December 2026 · game build 14
 
-Build 13: plants no longer grow out of the ground as you approach. Grass, flowers, flower beds and fallen leaves are full size nearby and thin out gently with distance, reaching further than before. The Loonlight sign on Horseshoe Pier reads the right way round from the town side. Smoother edges on the low quality setting, sharper roads and paths at a glance, smaller fonts and game script, no sound download when sound is off, and the Sandwich Orbit theme rests the audio when it finishes.
+Build 14: plants grow in as you approach again, as they did before. Bike spills are gone: ride, jump, turn and carve freely. Ordinary jumps land cleanly; only a real fall (about four metres or more) lands with a heavy thud, its own sound, a crouch and a camera dip, and the falling whoosh is kept for real drops. Holding Dismount swings the off leg up over the bike instead of through it. Book Bikes is quicker and built on timing: six orders a round, a gold ring marks each customer and an approach ring closes on it, throw when they meet (Perfect / Good / Too early / Too late), with the order count and cue on screen.
+
+Build 13: the Loonlight sign on Horseshoe Pier reads the right way round from the town side. Smoother edges on the low quality setting, sharper roads and paths at a glance, smaller fonts and game script, no sound download when sound is off, and the Sandwich Orbit theme rests the audio when it finishes.
 
 Build 12: the library riders are now Book Bikes, a delivery peloton. Ring alongside to join; the group carries you and you throw each order (in a parachute case) to the student waving for it. Meeting someone officially is a celebration with their face and where you met. Take a corner too fast and you'll spill; the nearest passer-by runs over to check on you, and that's how you meet. The Sandwich Orbit Society blasts straight up off the pad and has its own synthesised theme.
 

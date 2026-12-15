@@ -428,6 +428,13 @@ export function pose(rig,v,p,dt,time){
    const tall=hipHeight(left,right,x,z,rot)
    y=mix(y,tall+.00071*breath-.132*landing-.029*jump,planted)
  }
+ // After a real fall the knees fold deep and the chest drops over them,
+ // held a moment before standing back up.
+ if(!cycle&&!swim&&!boat&&(p.slam||0)>.01){
+   const k=smooth(clamp(p.slam*1.6))
+   y-=.3*k;tilt-=.46*k;z+=.05*k
+   headPitch-=.22*k
+ }
  if(jumpPose){
    const {foot,fan,crest,down,up,weight,dip}=jumpPose
    y+=air*(.034*up-.068*crest)-.053*dip
@@ -591,6 +598,15 @@ export function pose(rig,v,p,dt,time){
      if(glide>.001){
        restFoot.set(s<0?-.11:-.26,s<0?.3:.44,s<0?.05:-.1)
        shoe.position.lerp(restFoot,glide)
+       if(s>0){
+         // The off leg swings up and back over the saddle, as it does
+         // when getting on, instead of passing through the frame.
+         const high=sin(glide*PI),pass=pulse(glide,.18,.34,.66,.82)
+         shoe.position.y+=.519*high
+         shoe.position.z-=.11*high
+         shoe.position.y=mix(shoe.position.y,.782,pass)
+         shoe.position.z=mix(shoe.position.z,-.076,pass)
+       }
        shoe.rotation.x*=1-glide
        legX=mix(legX,s<0?-.1:-.14,glide)
      }

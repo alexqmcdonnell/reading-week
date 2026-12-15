@@ -16,6 +16,9 @@ const states=new WeakMap()
 const WHEEL=.345, BASE=1.112
 const gear=(g,k)=>clip((g.mods?.[k]||1)*(g.flavour?.[k]||1),.65,1.45)
 const FX=(g,p,id,k=1)=>g.sound?.(id,p.x,p.z,clip(k))
+// Metres fallen from the top of a flight before a landing counts as big.
+// Well above any jump on flat ground, even with spring-heeled boots.
+const BIG_DROP=4
 const deck=(w,p,x,z)=>w.deck?.(x,z,p.y)??w.height(x,z)
 const floorAt=(g,x,z)=>g.glider?.flying?g.glider.ground(g.player,x,z):
   ledgeFloor(g.world,g.player,x,z,deck(g.world,g.player,x,z))
@@ -361,7 +364,7 @@ function vertical(g,p,q,dt,h,h0){
       p.grounded=false;q.grace=.093
     }else{
       q.up=blend(previous,clip(step/dt,-9,8.5),31,dt)
-      p.y=h;p.vy=0;p.air=0
+      p.y=h;p.vy=0;p.air=0;q.peak=null
       q.land+=dt
     }
   }
@@ -370,6 +373,8 @@ function vertical(g,p,q,dt,h,h0){
     const grav=gravity*(!bike&&q.held&&abs(p.vy)<1.15 ? .70:1)
     p.y+=dt*(p.vy-.5*dt*grav);p.vy-=dt*grav
     p.air+=dt
+    // The highest point of this flight, for judging a real fall.
+    q.peak=max(q.peak??p.y,p.y)
     // Keep a knitted cap clear of a ceiling beam, even with jump gear.
     // The outdoor sky and the higher lecture halls need no such limit.
     if(p.y-h>1.14&&!g.glider?.flying){
@@ -401,16 +406,22 @@ function vertical(g,p,q,dt,h,h0){
         FX(g,p,h<-.05?'splash':'land',.22+.78*impact)
         p.jolt=max(p.jolt,impact)
         p.touchdown=impact
-        // A real drop: knees take it, a puff of dust, a beat to recover.
-        if(p.air>.5&&impact>.6&&h>=-.05&&!p.gliding){
-          const hard=clip((impact-.6)/.4)
-          p.touchdown=min(1,impact*1.3)
-          if(!bike){
-            p.landHold=.16+.26*hard
-            p.vx*=.3;p.vz*=.3;p.speed*=.3
-          }
-          g.fx?.('ring',p.x,p.y+.06,p.z)
+      }
+      // A real fall, from a roof or a cliff, not an ordinary jump: a heavy
+      // thud, a deep crouch and a beat to recover.
+      // Every jump and kerb hop keeps the plain landing above.
+      const drop=(q.peak??p.y)-h
+      q.peak=null
+      if(drop>BIG_DROP&&h>=-.05&&!p.gliding){
+        const hard=clip((drop-BIG_DROP)/6)
+        p.touchdown=1;p.slam=1
+        p.jolt=max(p.jolt,1)
+        FX(g,p,'thud',.62+.38*hard)
+        if(!bike){
+          p.landHold=.3+.25*hard
+          p.vx*=.2;p.vz*=.2;p.speed*=.2
         }
+        g.fx?.('ring',p.x,p.y+.06,p.z)
       }
       // Measure across the gap between the actual substeps of takeoff
       // and touchdown. The artist's jump caption should agree on a phone
@@ -513,7 +524,7 @@ function pullUp(g,p,q,dt){
 function tick(g,p,q,dt){
   const w=g.world
   for(const k of timers)if(q[k]>0)q[k]-=dt
-  p.takeoff*=exp(-10*dt);p.touchdown*=exp(-14*dt);p.carry*=exp(-4.92*dt)
+  p.takeoff*=exp(-10*dt);p.touchdown*=exp(-14*dt);p.slam=(p.slam||0)*exp(-3.2*dt);p.carry*=exp(-4.92*dt)
   if(q.haul){pullUp(g,p,q,dt);return}
   g.glider?.tick?.(q,dt)
   const h=floorAt(g,p.x,p.z)

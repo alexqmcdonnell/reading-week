@@ -620,8 +620,9 @@ export function hud(g){
   let brief=act?.brief||g.brief||null
   if(!focus&&!brief&&bike){
     const ring=touch?'':pad?'LB · ':'B · '
-    // Book Bikes explain themselves out loud; no banner here.
+    // Book Bikes: the order count and a live throw cue while riding along.
     if(ride?.yourTurn)brief={title:'Book Bikes',sub:ring+'Ring to lead'}
+    else if(ride?.joined)brief={stat:ride.delivered+' / '+ride.total,sub:ride.cue||'Throw when the rings meet'}
   }
   // Teach the pocket bell with a response from the flock.
   let flock

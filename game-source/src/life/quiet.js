@@ -101,7 +101,7 @@ export function quietRide(g,locals,say,meet){
     if(early)begin(g.time)
     joined=true;apart=0;px=x;pz=z
     startAutopilot()
-    say(n,'You’re in! We ride, you throw. When someone waves, let fly!',3.8,true)
+    say(n,'You’re in! Throw when the rings meet!',3.4,true)
     for(const r of riders)r.answer=g.time+.16+r.section*.18
   }
   function chat(n,count){
@@ -116,7 +116,7 @@ export function quietRide(g,locals,say,meet){
     let goal=0
     const prev=n.section?riders[n.section-1]:null
     if(distance>0&&n.chatUntil<t&&t>depart+n.section*.18){
-      const base=n.lent?1.72:6.12
+      const base=n.lent?1.72:joined&&!done?8.1:6.12
       const pace=n.lent?base:base+clamp(((t-depart)*base-n.s%route.len-4)*.25,0,2.6)
       goal=min(pace,Math.sqrt(6.2*distance))
       if(!n.lent&&prev&&!prev.outing&&!prev.lent&&!pack.has(prev)&&prev.limit===n.limit)goal=min(goal,max(0,(prev.s-n.s+.8)*5.2))
@@ -219,8 +219,13 @@ export function quietRide(g,locals,say,meet){
     }
   }
   // ---- Autopilot and deliveries ----
-  let ap=null,job=null,delivered=0,tries=0,joinedAt=0,lastJob=-99
-  const caseMesh=parcel(g)
+  let ap=null,job=null,delivered=0,tries=0,joinedAt=0,lastJob=-99,perfects=0,cue=''
+  const homing=[]
+  const caseMesh=parcel(g),rings=timing(g)
+  // Six orders a round. Each throw is judged by time to the sweet spot,
+  // shown as an approach ring closing onto the customer's ring.
+  const TOTAL=6,SWEET=5.5,PERFECT=.12,GOOD=.4,LEAD=2.2
+  const until=f=>(f-SWEET)/max(2,ap?.v||6)
   function lead(){
     let best=null
     for(const n of riders)if(!n.outing&&!n.lent&&!pack.has(n)&&n.s<n.limit-.01&&(!best||n.s+n.start<best.s+best.start))best=n
@@ -230,11 +235,13 @@ export function quietRide(g,locals,say,meet){
     const p=g.player,l=lead()
     if(!l)return
     ap={u:l.start+l.s-3.6,blend:0,fx:p.x,fz:p.z,fy:p.yaw}
-    job=null;delivered=0;tries=0;joinedAt=g.time;lastJob=g.time
+    job=null;delivered=0;tries=0;perfects=0;cue='';joinedAt=g.time;lastJob=g.time
   }
   function stopAutopilot(){
     if(job?.n)release(job.n)
-    ap=null;job=null
+    for(const h of homing)h.n.outing=null
+    homing.length=0
+    ap=null;job=null;rings.hide();cue=''
   }
   function release(n){
     if(n.outing?.kind!=='order')return
@@ -253,6 +260,7 @@ export function quietRide(g,locals,say,meet){
     if(!ap||!l){stopAutopilot();joined=false;return}
     const target=l.start+l.s-3.6
     const v=Math.max(0,l.speed)
+    ap.v=v
     ap.u+=v*dt+clamp(target-ap.u,-1,1)*dt*1.5
     ap.blend=min(1,ap.blend+dt/1.2)
     const a=route.at(ap.u,.62),c=route.at(ap.u+2.1,.62)
@@ -264,11 +272,11 @@ export function quietRide(g,locals,say,meet){
     p.lean=clamp(turn*.6,-.35,.35);p.turn=0
     p.wheel=(p.wheel||0)+v*dt/.345;p.pedal=(p.pedal||0)+v*dt*.83
     // Line up the next order somewhere along the route ahead.
-    if(!job&&delivered+tries<3&&t>joinedAt+3&&t-lastJob>3){
+    if(!job&&delivered+tries<TOTAL&&t>joinedAt+1.6&&t-lastJob>1.1){
       lastJob=t
       const side=(delivered+tries)%2?-1:1
-      const u=ap.u+38,spot=route.at(u,side*3.1)
-      let best=null,bd=19
+      const u=ap.u+max(30,v*4.4),spot=route.at(u,side*3.1)
+      let best=null,bd=15
       for(const n of locals){
         if(n.mode!=='foot'||n.outing||n.club||n.room||n.friendID||n.chatUntil>t)continue
         const d=hypot(n.x-spot.x,n.z-spot.z)
@@ -279,10 +287,21 @@ export function quietRide(g,locals,say,meet){
         job={n:best,u,spot,home:{x:best.x,z:best.z,yaw:best.yaw},state:'going',called:false}
       }
     }
+    for(let i=homing.length-1;i>=0;i--){
+      const h=homing[i]
+      if(walkTo(h.n,h.home.x,h.home.z,1.5,dt)||t>h.until){
+        h.n.yaw=h.home.yaw;h.n.speed=0;h.n.outing=null;homing.splice(i,1)
+      }
+    }
     if(job){
       const n=job.n,f=job.u-ap.u
+      const tt=until(f),live=job.state==='going'||job.state==='waiting'
+      if(live&&tt<LEAD){
+        rings.show(job.spot.x,w.height(job.spot.x,job.spot.z),job.spot.z,tt/LEAD)
+        cue=tt>GOOD?'Get ready…':'Throw!'
+      }else if(live)cue='Order ahead'
       if(job.state==='going'){
-        if(walkTo(n,job.spot.x,job.spot.z,3.6,dt)){
+        if(walkTo(n,job.spot.x,job.spot.z,4.8,dt)){
           job.state='waiting'
           n.yaw=atan2(p.x-n.x,n.z-p.z)
         }
@@ -290,54 +309,54 @@ export function quietRide(g,locals,say,meet){
       if(job.state==='waiting'){
         n.yaw=atan2(p.x-n.x,n.z-p.z);n.speed=0
         if(!job.called&&f<30){job.called=true;n.gesture='wave';n.gestureUntil=t+3;say(n,orders[n.index%orders.length],2.6,true)}
-        if(f<-2.5){
-          job.state='done';tries++
-          say(n,'Aw, my book!',2,true)
-          job.until=t+1.5
-        }
+      }
+      if(live&&tt<-GOOD-.05){
+        job.state='done';tries++;rings.hide();cue='Missed'
+        say(n,'Aw, my book!',2,true)
+        job.until=t+.9;lastJob=t
       }
       if(job.state==='flying'){
         const q=(t-job.at)/1.05
         if(caseMesh.fly(q,job))return
-        job.state='done';job.until=t+2.2
+        job.state='done';job.until=t+1.2;lastJob=t
         if(job.good){
           delivered++
           n.gesture='cheer';n.gestureUntil=t+1.8
-          say(n,thanks[(n.index+delivered)%thanks.length],2.3,true)
+          say(n,job.perfect?'Perfect! Right in my hands!':thanks[(n.index+delivered)%thanks.length],2.1,true)
           g.sound?.('catch',n.x,n.z,.8)
+          if(job.perfect){perfects++;g.sound?.('stamp',n.x,n.z,.7);g.fx?.('stars',n.x,n.y+1.4,n.z)}
         }else{
           tries++
           say(n,misses[(n.index+tries)%misses.length],2.3,true)
         }
       }
       if(job.state==='done'&&t>job.until){
-        caseMesh.hide()
-        job.state='home'
-      }
-      if(job.state==='home'){
-        if(walkTo(n,job.home.x,job.home.z,1.5,dt)||t>job.until+20){
-          n.yaw=job.home.yaw;n.speed=0;n.outing=null;job=null
-        }
+        // Free the slot for the next order while this customer strolls home.
+        caseMesh.hide();rings.hide()
+        homing.push({n,home:job.home,until:t+20})
+        job=null
       }
     }
-    if(!job&&delivered+tries>=3){
+    if(!job&&delivered+tries>=TOTAL){
       // The round's done: the group rolls to a stop and you meet properly.
       done=true;stopAutopilot()
       for(const n of riders)n.chatUntil=t+6.5
       const friend=riders.find(r=>!r.outing&&!r.lent&&hypot(r.x-p.x,r.z-p.z)<30&&!meet.known?.(r))||l
-      const praise=delivered===3?'Three for three! What an arm.':delivered?'Not bad for your first run!':'Hey, the parachutes worked!'
+      const praise=perfects===TOTAL?'Six perfect throws! Legendary.':delivered===TOTAL?'Six for six! What an arm.':delivered>=4?delivered+' of '+TOTAL+'! Great run.':delivered?'Not bad! Ride with us again.':'Hey, the parachutes worked!'
       if(!meet(friend,'Book Bikes · Wren Library',praise))say(friend,praise+' Ride with us again!',3,true)
       if(!g.profile?.stamps?.quiet)g.award?.('pedal',60,0,'Book Bikes','quiet')
     }
   }
   function offer(){
-    if(!job||job.state!=='waiting'||!ap)return
-    const f=job.u-ap.u
-    if(f>14||f<-2.5)return
+    if(!job||!ap||job.state!=='going'&&job.state!=='waiting')return
+    const f=job.u-ap.u,tt=until(f)
+    if(tt>LEAD||tt<-GOOD)return
     g.offer({id:'book-throw',label:'Throw',icon:'letter',priority:60,run(){
-      const p=g.player,good=f>2.6&&f<8.8
-      job.state='flying';job.at=g.time;job.good=good
-      const miss=good?0:clamp((f-5.5)*.7,-4,4)
+      const p=g.player,off=abs(tt),good=off<=GOOD
+      job.state='flying';job.at=g.time;job.good=good;job.perfect=off<=PERFECT
+      rings.flash(good?job.perfect?2:1:0)
+      cue=job.perfect?'Perfect!':good?'Good!':tt>0?'Too early':'Too late'
+      const miss=good?0:clamp((f-SWEET)*.7,-4,4)
       const a=route.at(job.u-miss,0)
       job.from={x:p.x,y:p.y+1.45,z:p.z}
       job.to=good?{x:job.n.x,y:job.n.y+1.15,z:job.n.z}:{x:(a.x+job.spot.x)/2,y:w.height(a.x,a.z),z:(a.z+job.spot.z)/2}
@@ -352,6 +371,9 @@ export function quietRide(g,locals,say,meet){
     get midnight(){return edition&&(off||staged)},
     get joined(){return joined&&!done&&off},
     get progress(){return progress},
+    get delivered(){return delivered},
+    get total(){return TOTAL},
+    get cue(){return cue},
     get done(){return done},
     get near(){return bellGap}}
 }
@@ -520,4 +542,34 @@ function parcel(g){
     return true
   }
   return {fly,hide(){root.visible=false}}
+}
+
+// The timing target: a gold ring at the customer's feet and an approach
+// ring that closes onto it. Throw as they meet.
+function timing(g){
+  const root=new T.Group()
+  const mat=c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false,toneMapped:false,side:T.DoubleSide})
+  const target=new T.Mesh(new T.RingGeometry(.62,.78,40).rotateX(-Math.PI/2),mat(0xffc33e))
+  const approach=new T.Mesh(new T.RingGeometry(.7,.8,40).rotateX(-Math.PI/2),mat(0xfff4df))
+  root.add(target,approach);root.visible=false;root.renderOrder=60
+  target.renderOrder=approach.renderOrder=60
+  g.scene?.add(root)
+  let flashUntil=-1,flashKind=0
+  return {
+    show(x,y,z,k){
+      root.visible=true;root.position.set(x,y+.06,z)
+      const s=1+2.4*max(0,k)
+      approach.scale.set(s,1,s)
+      approach.material.opacity=.35+.6*(1-clamp(k,0,1))
+      const t=g.time||0
+      if(t<flashUntil){
+        target.material.color.setHex(flashKind===2?0x7cf29a:flashKind===1?0xd8f27c:0xff6b5b)
+      }else target.material.color.setHex(abs(k)<.18?0xfff4df:0xffc33e)
+    },
+    flash(kind){
+      flashKind=kind;flashUntil=(g.time||0)+.6;approach.visible=false
+      target.material.color.setHex(kind===2?0x7cf29a:kind===1?0xd8f27c:0xff6b5b)
+    },
+    hide(){root.visible=false;approach.visible=true}
+  }
 }
