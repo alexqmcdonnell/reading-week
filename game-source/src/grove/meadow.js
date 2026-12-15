@@ -6,6 +6,8 @@ import {gardenTexture} from './wildflowers.js'
 import {impression} from './press.js'
 import {windrows} from './windrows.js'
 import {tend} from './glasshouse.js'
+import {plantBatches} from './flora/index.js'
+import {air} from './flora/shader.js'
 const {sin,cos,PI,min,max,abs,sqrt,floor,hypot}=Math
 const tau=PI*2
 const V=(x,y,z)=>new T.Vector3(x,y,z)
@@ -32,14 +34,6 @@ function weed(){
   }
   return out.finish()
 }
-const air=`
-  float wind(vec3 p){
-    float w=.61*sin(2.7*time+.39*p.x-.25*p.z)
-          +.18*sin(3.5*time+.61*p.z+1.22*p.x)
-          +.21*sin(1.84*time-.52*p.x);
-    return w*(.73+cloud*.86);
-  }
-`
 const stemsVertex=vertexIO+air+`
   uniform vec3 lastBell;
   uniform vec3 meadowReach;
@@ -485,7 +479,10 @@ export function meadow(g,sky,planting){
   const wake={value:Array.from({length:8},()=>new T.Vector4(0,0,-99,0))}
   let wakeAt=0,wakeX=0,wakeZ=0
   const U={...sky.U,lastBell,meadowReach,wake}
-  const flora=new Batch(g,weed(),shader(U,atlas,stemsVertex,stemsFrag,brush),4096,null,'Lakeside meadow')
+  // Species are modelled one by one. Any that has no model yet is still
+  // drawn from the painted atlas on the crossed cards.
+  const cards=new Batch(g,weed(),shader(U,atlas,stemsVertex,stemsFrag,brush),4096,null,'Lakeside meadow')
+  const flora=plantBatches(g,U,brush,cards)
   const leaves=new Batch(g,diecut(),shader(U,atlas,leafVertex,leafFrag,brush),4096,null,'Maple litter')
   const duff=windrows(g,leaves)
   const contact=shade(g,U)
@@ -602,7 +599,7 @@ export function meadow(g,sky,planting){
         const size=1
         const R=data[i+4],G=data[i+5],B=data[i+6],dark=data[i+7]
         const u=data[i+8],v=data[i+9],h=data[i+10]
-        flora.write(x,y,z,k,R,G,B,dark,u,v,h,size)
+        flora.write(x,y,z,k,R,G,B,dark,u,v,h,size,a)
         const reach=k<4?(lite?88:162):(lite?261:654)
         if(a<reach&&h>.142){
           const diameter=sqrt(u*u+v*v)
@@ -624,11 +621,11 @@ export function meadow(g,sky,planting){
       if(size<=0)continue
       const a=bed.sprays
       const key=bed.key?2:0
-      for(let k=0;k<a.length;k+=8)flora.write(a[k],a[k+1],a[k+2],a[k+3],-a[k+4]-key,0,0,.86,a[k+5],a[k+6],a[k+7],size)
+      for(let k=0;k<a.length;k+=8)flora.write(a[k],a[k+1],a[k+2],a[k+3],-a[k+4]-key,0,0,.86,a[k+5],a[k+6],a[k+7],size,q)
     }
     contactCount=contact.count
     duff(close,frustum,dirty)
     flora.apply()
   }
-  return {update,rustle,atlas,shiver:duff.shiver,nectar,gap,contact}
+  return {update,rustle,atlas,shiver:duff.shiver,nectar,gap,contact,flora}
 }

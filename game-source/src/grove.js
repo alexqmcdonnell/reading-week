@@ -256,5 +256,5 @@ export function grove(g){
     groundShade()
   }
   update(0)
-  return {...planting,stones:ledges.stones,update,rustle:lawn.rustle,shiver:lawn.shiver,wildlife:wild,startle:wild.startle}
+  return {...planting,stones:ledges.stones,update,rustle:lawn.rustle,shiver:lawn.shiver,wildlife:wild,startle:wild.startle,flora:lawn.flora}
 }
