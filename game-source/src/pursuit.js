@@ -149,7 +149,7 @@ export function follow(g,dt,snap=false){
   // Let the rider compress on landing before the camera settles. A small
   // amount of vertical freedom is comfortable over kerbs and rolling roots.
   const jump=p.grounded===false&&(bike||p.mode==='foot')
-  const desired=p.y+pose-.231*(p.touchdown||0)-.38*(p.slam||0)-.087*tuck
+  const desired=p.y+pose-.231*(p.touchdown||0)-.24*(p.slam||0)-.087*tuck
   q.pivot=blend(q.pivot,desired,jump?12:17,dt)
   q.pivot=max(swim||boat ? .35:p.y+pose-.69,min(q.pivot,p.y+pose+.74))
   q.pivot=min(q.pivot,ceiling-.12)

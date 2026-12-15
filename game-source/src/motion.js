@@ -147,9 +147,13 @@ function cycle(g,p,q,dt){
     if(effort>.3&&r>3&&!indoor)q.flow=min(1,q.flow+dt/4.5)
     else q.flow=max(0,q.flow-dt/(braking>.1?.7:3.5))
     const downhill=clip(-q.grade*5)
-    const top=(indoor?7.2:(q.sprint?18:13.8)+5*q.flow+6*downhill*(.4+.6*q.flow))*q.boost
+    // Paths are the fast lines. Grass, sand and dirt cap the cruising
+    // speed a little lower, but a downhill still lets anything run.
+    const ground=sand?.74:turf?.84:p.surface==='dirt'?.93:1
+    const top=(indoor?7.2:((q.sprint?18:13.8)+5*q.flow)*ground+6.5*downhill*(.4+.6*q.flow))*q.boost
     const push=effort*(q.sprint?11.4:9.7)*(1-.53*pulse(3,top,r))
-    const loss=(.50+.042*r+.0178*(1-.32*q.flow)*r*r)*(sand?2.65:turf?1.65:p.surface==='dirt'?1.19:1)
+    // Tucked on a descent the air lets go: gravity carries you to full pace.
+    const loss=(.50+.042*r+.0178*(1-.32*q.flow)*r*r)*(sand?2.65:turf?1.65:p.surface==='dirt'?1.19:1)*(1-.62*downhill)
     const scrub=.0027*r*r*abs(q.steer)+skid*(1+.024*r*r)+p.wade*8
     // Opposing input stops then eases into a walking-speed backpedal.
     // When stationary the rider can put a foot down to hold the bike.
@@ -407,21 +411,16 @@ function vertical(g,p,q,dt,h,h0){
         p.jolt=max(p.jolt,impact)
         p.touchdown=impact
       }
-      // A real fall, from a roof or a cliff, not an ordinary jump: a heavy
-      // thud, a deep crouch and a beat to recover.
-      // Every jump and kerb hop keeps the plain landing above.
+      // A big drop, from a roof or a cliff, not an ordinary jump: a heavy
+      // thud you hear and feel through the camera. You keep your feet and
+      // keep moving; nothing ever knocks you down.
       const drop=(q.peak??p.y)-h
       q.peak=null
       if(drop>BIG_DROP&&h>=-.05&&!p.gliding){
         const hard=clip((drop-BIG_DROP)/6)
-        p.touchdown=1;p.slam=1
+        p.touchdown=1;p.slam=.6+.4*hard
         p.jolt=max(p.jolt,1)
         FX(g,p,'thud',.62+.38*hard)
-        if(!bike){
-          p.landHold=.3+.25*hard
-          p.vx*=.2;p.vz*=.2;p.speed*=.2
-        }
-        g.fx?.('ring',p.x,p.y+.06,p.z)
       }
       // Measure across the gap between the actual substeps of takeoff
       // and touchdown. The artist's jump caption should agree on a phone
@@ -640,9 +639,7 @@ export function movePlayer(g,dt){
       }
     }
   }
-  // Recovering from a big landing: hold still a moment before moving on.
-  const held=p.landHold>0?(p.landHold-=dt,0):1
-  const x=q.x=clip((input.x||0)*held,-1,1),z=q.z=clip((input.z||0)*held,-1,1)
+  const x=q.x=clip(input.x||0,-1,1),z=q.z=clip(input.z||0,-1,1)
   q.mag=clip(hypot(x,z))
   if(q.mag<.016)q.mag=q.x=q.z=0
   q.brake=clip(+(input.brake||0))

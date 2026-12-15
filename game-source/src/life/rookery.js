@@ -47,12 +47,12 @@ function guardian(g,f,n,dt){
    // Telegraph with a sidestep, then close the last metre bill first.
    // After a successful snatch the guardian backs up with the basket.
    const hauling=t-f.took<1.65
-   const charging=f.angry&&f.hit<f.start&&f.range<4.5
+   const charging=f.angry&&t-f.hit>.8&&f.range<8.4
    const press=charging?smooth(.10,.34,strut):0
    const lunge=f.angry?clamp(1.441/max(1.021,f.range-.88),.168,1.373)*(1-press):0
    const azimuth=aiming?f.facing+f.flank*lunge*(1-.241*cycle):normal
    const retreat=f.retrace.length&&!f.angry&&!hauling
-   const target=f.angry&&f.hit<f.start?reach(w,f,azimuth,clamp(f.range-(.516+.693*cycle)*(1-.74*press),1.12,7.412)):1.571+.238*sin(T*.971)
+   const target=f.angry&&t-f.hit>.8?reach(w,f,azimuth,clamp(f.range-(.516+.693*cycle)*(1-.74*press),1.12,8.6)):1.571+.238*sin(T*.971)
    let x=f.x+sin(azimuth)*target,z=f.z-cos(azimuth)*target
    if(hauling){x=f.stash.x;z=f.stash.z}
    if(retreat){
@@ -141,15 +141,16 @@ export function nesting(g,birds,ordinary,call,say){
  }
  function defend(f){
     const p=g.player,n=f.leader,t=g.time
-    if(f.hit>=f.start||!p.grounded||g.activity||g.photos?.camera||p.climb||p.dismount||p.rollingTap)return
+    // Bonk after bonk, a beat apart, until the visitor is off the patch.
+    if(t-f.hit<1.15||!p.grounded||g.activity||g.photos?.camera||p.climb||p.dismount||p.rollingTap)return
     const riding=p.mode==='bike',age=t-f.start
     // A quick pass can escape the sentry. Cutting straight through
     // the clutch also puts the rider in reach of the sitting parent.
     const guard=distance(n,p)<(riding?1.56:1.22)?n:f.birds[1]
-    if(guard===n?(age<(riding?.10:.28)||f.range>4.12):f.range>(riding?1.32:.85))return
+    if(guard===n?(age<(riding?.10:.28)||f.range>8.2):f.range>(riding?1.32:.85))return
     if(abs(p.y-guard.y)>.79||!lineOfSight(w,guard,p))return
     const away=f.range>.47?bearing(f,p):f.angle
-    if(riding){
+    if(riding&&f.took<f.start){
       const x=f.x+sin(away)*1.5,z=f.z-cos(away)*1.5
       f.stash={x,y:w.height(x,z),z}
       if(!g.bikes?.confiscate?.(f,n))return
@@ -235,12 +236,13 @@ export function nesting(g,birds,ordinary,call,say){
       if(enter&&!f.crossing&&!f.angry&&t>f.truce&&t>f.last+3.821&&!parade)begin(f)
       if(f.outing&&(t>f.truce-4.19||!attending||d>9.38||h>1.41||mounted||f.angry))f.outing=false
       if(f.angry){
-          if(!attending||t-f.start>10.67)off(f,busy||d>26?'quiet':'retire')
+          // No time limit: they keep at it until you've properly left.
+          if(!attending||d>9.4)off(f,busy||d>26?'quiet':'retire')
           else{
             cue.weight=.39+.61*smooth(12,2.8,d)
             if(t>f.next){
               call(f.birds[(f.call++%3===1)?1:0],.74+.33*cue.weight)
-              f.next=t+[1.31,.292,.796,.609,.383,1.616][f.call%6]
+              f.next=t+[.62,.24,.46,.38,.27,.84][f.call%6]
             }
             if(t>f.wings){g.sound('wings',f.leader.x,f.leader.z,.56);f.wings=t+1.63}
           }

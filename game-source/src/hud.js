@@ -666,7 +666,7 @@ export function hud(g){
     markup(button,(capOnly?'':'<i>'+symbol+'</i>')+text+key(g,k))
   }
   action.classList.toggle('urgent',foot&&g.nav?.outing==='pedal'&&!borrow&&!focus)
-  chime.classList.toggle('urgent',o?.id==='deep-bell'||!!near||!!g.casting?.ready||!!flock&&!pr.life?.parade&&flock.guide<=g.time&&g.time-flock.bell>.36)
+  chime.classList.toggle('urgent',o?.bellKey||o?.id==='deep-bell'||!!near||!!g.casting?.ready||!!flock&&!pr.life?.parade&&flock.guide<=g.time&&g.time-flock.bell>.36)
   if(g.bellTap&&lastBell!==g.bellTap){
    lastBell=g.bellTap
    chime.classList.toggle('sounding',true)
@@ -697,7 +697,7 @@ export function hud(g){
   visible(intro,show)
   if(show)markup(intro,kb(pad?'L':'WASD')+' Move '+kb(pad?'X':'Space')+' Jump')
   const floating=layoutPrompts(f,o)
-  context('primary',o,!pad&&o?.returnKey?'↵':'E',floating.primary)
+  context('primary',o,o?.bellKey?'B':!pad&&o?.returnKey?'↵':'E',floating.primary)
   context('secondary',s,'F',floating.secondary)
   labels(o,focus,table||leaf,floating)
  }

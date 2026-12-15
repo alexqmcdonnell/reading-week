@@ -12,6 +12,7 @@ import {races,prepare,project,ribbon,meetings} from './derby/course.js'
 import {carbon,school} from './derby/lesson.js'
 import {placard} from './derby/marks.js'
 import {finish} from './derby/finish.js'
+import {raceTheme} from './derby/theme.js'
 export {races}
 import {clubFlag} from './commons/flag.js'
 const {PI,sin,cos,atan2,max,min,hypot,abs,floor,round}=Math
@@ -262,6 +263,7 @@ export function derby(g){
  })
  const apparatus=art(g,starts,tracks),students=crew(g)
  const grid=startingLine(g),board=loanSign(g,approach,angle)
+ const theme=raceTheme(g)
  let active=null,after=0,prior=null,cooldown=null,reveal=0,ready=0
  let photo=null,theatre
  const still=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
@@ -415,6 +417,9 @@ export function derby(g){
  }
  function before(dt){
   grid.before()
+  theme.update()
+  // Ring your bell on a start line to set off.
+  if(!active&&g.input.bell)ringStart()
   if(!active)return
   const q=active
   if(q.go){
@@ -528,9 +533,15 @@ export function derby(g){
    for(const n of students.candidates){
      if(n.done||((onLine&&d>20)?n.position/n.course.len>scale:gap(n.state,end)<d))place++
    }
-   q.rank=place
+   q.rank=place;q.left=d
    q.brief.title=a.to
    q.brief.stat=['','1st','2nd','3rd','4th'][place]+' · '+Math.ceil(d)+' m'
+ }
+ function ringStart(){
+  if(g.activity||g.time<after||!['foot','bike'].includes(p.mode)||!p.grounded||g.menu)return
+  let best=null,bd=6
+  for(const station of starts){const d=gap(p,station.start);if(d<bd){bd=d;best=station}}
+  if(best)launch(routeAt(best))
  }
  function offer(){
   if(active||g.activity||g.time<after||!['foot','bike'].includes(p.mode)||!p.grounded)return
@@ -544,7 +555,7 @@ export function derby(g){
      pr.preferences['route.'+a.station]=r===station?0:1
      launch(r)
    }
-   g.offer({id:a.station,label:'Race to '+a.to,icon:'flag',priority:22,x:s.x,z:s.z,r:6,run:()=>pick(a),
+   g.offer({id:a.station,label:'Ring to race to '+a.to,icon:'bell',bellKey:true,priority:22,x:s.x,z:s.z,r:6,run:()=>pick(a),
      secondary:{label:other.to,icon:'flag',run:()=>pick(other)}})
   }
  }

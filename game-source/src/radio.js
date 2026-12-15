@@ -3461,20 +3461,9 @@ export function radio(g){
     const hero=disc?location('home',home.x,home.z,p,true):null
     if(bus.hifi)aim(bus.hifi.pan,hero?.pan||0,t,.083)
     aim(bus.home.gain,home&&!disc?vol.music*listen:0,t,.066)
-    // Warm the compressed file on the start line. On the first green
-    // frame keep a running performance if it still covers a whole race.
+    // A race has its own synthesised song (derby/theme.js); the record
+    // ducks under it and nothing new starts until the line.
     const race=g.race?.active,going=race?.go===true&&vol.music>0
-    if(race&&!going&&vol.music>0)bytes('travel.mp3')
-    if(going&&!m.racing){
-      const remaining=m.playing?m.playing.buffer.duration-(t-m.start)-m.cue:0
-      if(m.name!=='travel'||(!m.load&&remaining<74)){
-        const fading=!!m.playing
-        m.manual=false
-        changeRecord('travel')
-        m.manual=false
-        m.nextAt=t+(fading?.46:0)
-      }
-    }
     m.racing=going
     branta(t)
     m.drift+=((riding?1:0)-m.drift)*(1-exp(-dt*.81))
@@ -3487,7 +3476,7 @@ export function radio(g){
       // A DJ, record-shop visitor or racer gets it on demand.
       const wander=!g.activity&&!inside&&!g.menu&&p.mode!=='swim'&&
         abs(p.speed||0)>.86&&t>m.duckUntil&&!flight.playing
-      const auto=(!m.records||wander)&&!home&&!room||going||m.manual
+      const auto=(!m.records||wander)&&!home&&!room&&!going||m.manual
       if(t>=m.nextAt&&auto||venue&&!m.manual)startSong(m.name)
     }
     lantern(p,dt)
@@ -3512,7 +3501,7 @@ export function radio(g){
     const composing=g.activity?.id==='soundpress'||g.activity?.id==='duet76'||replay
     const pressing=g.broadcast?.cuts?.playing
     const nearby=pressing&&(pressing.x==null||hypot(pressing.x-p.x,pressing.z-p.z)<12)
-    const duck=min(g.orbit?.riding?.03:1,1-.98*dive.wet,composing||nearby?.017:1,1-.976*flight.beside,g.activity?.id==='boardwalk'?.047:piece.line?.12:m.duckUntil>t?.159:1)
+    const duck=min(g.orbit?.riding||going?.03:1,1-.98*dive.wet,composing||nearby?.017:1,1-.976*flight.beside,g.activity?.id==='boardwalk'?.047:piece.line?.12:m.duckUntil>t?.159:1)
     const hush=venue||m.manual||going||phones?1:1-.973*ramp(17,41,m.idle)
     const gate=disc?(hero?.level||0)*1.43*listen:home||room?0:open*duck*hush
     const earful=!!line&&!home

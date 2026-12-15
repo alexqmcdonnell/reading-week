@@ -42,6 +42,9 @@ const air=`
 `
 const stemsVertex=vertexIO+air+`
   uniform vec3 lastBell;
+  uniform vec3 meadowReach;
+  uniform vec4 wake[8];
+  varying float fadeOut;
   void main(){
     float col=mod(sprout.w,4.0);
     float row=floor(sprout.w*.25);
@@ -79,9 +82,26 @@ const stemsVertex=vertexIO+air+`
       }
     }
     pos.xz+=breeze*(wild>.5?.127:.166)*branch.z*sway;
+    // Where the player has just walked or ridden, stems spring back
+    // with a short damped sway rather than snapping upright.
+    for(int i=0;i<8;i++){
+      vec4 s=wake[i];
+      float age=time-s.z;
+      if(age<0.||age>1.6)continue;
+      vec2 off=p.xz-s.xy;
+      float r=length(off);
+      float touch=1.-smoothstep(.35,1.5,r);
+      if(touch<=0.)continue;
+      float wob=sin(age*11.)*exp(-age*3.4)*touch*s.w;
+      pos.xz+=.2*wob*lift*branch.z*off/max(.25,r);
+    }
     pos.xz+=d*(.63+.69*downdraft)*lift*shove;
     pos.y*=1.-.52*shove;
     worldPt=p+pos;
+    // Plants are always full size. At the edge of the draw distance they
+    // dissolve in, too far away to catch the eye.
+    float edge=tint.x<0.?meadowReach.z:(sprout.w<4.?meadowReach.x:meadowReach.y);
+    fadeOut=1.-smoothstep(edge*.78,edge,distance(p,cameraPosition));
     tile=vec2(col,row)+uv*.934+.033;
     vec3 n=normalize(vec3(pos.x,.33+.11*wild+.11*lift,pos.z));
     float facing=dot(n,sun);
@@ -101,7 +121,9 @@ const stemsVertex=vertexIO+air+`
   }
 `
 const stemsFrag=fragmentIO+`
+  varying float fadeOut;
   void main(){
+    if(fadeOut<.999&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>fadeOut)discard;
     vec2 st=tile*vec2(.25,.1666667);
     vec4 p=textureGrad(atlas,st,clamp(dFdx(st),-.012,.012),clamp(dFdy(st),-.012,.012));
     if(p.a<.285||signal.x<.04)discard;
@@ -459,7 +481,10 @@ export function meadow(g,sky,planting){
   }
   const lastBell={value:new T.Vector3(0,0,-10)}
   let previousRing=0
-  const U={...sky.U,lastBell}
+  const meadowReach={value:new T.Vector3(30,42,55)}
+  const wake={value:Array.from({length:8},()=>new T.Vector4(0,0,-99,0))}
+  let wakeAt=0,wakeX=0,wakeZ=0
+  const U={...sky.U,lastBell,meadowReach,wake}
   const flora=new Batch(g,weed(),shader(U,atlas,stemsVertex,stemsFrag,brush),4096,null,'Lakeside meadow')
   const leaves=new Batch(g,diecut(),shader(U,atlas,leafVertex,leafFrag,brush),4096,null,'Maple litter')
   const duff=windrows(g,leaves)
@@ -515,6 +540,14 @@ export function meadow(g,sky,planting){
     const bell=g.player?.ring||0
     if(bell>previousRing+.01)lastBell.value.set(g.player.x,g.player.z,g.time||0)
     previousRing=bell
+    const pl=g.player
+    if(pl?.grounded&&(pl.mode==='foot'||pl.mode==='bike')){
+      const pace=hypot(pl.vx||0,pl.vz||0),step=max(.6,pace*.11)
+      if(pace>.6&&(pl.x-wakeX)**2+(pl.z-wakeZ)**2>step*step){
+        wake.value[wakeAt].set(pl.x,pl.z,g.time||0,min(1,.45+pace*.06))
+        wakeAt=(wakeAt+1)%8;wakeX=pl.x;wakeZ=pl.z
+      }
+    }
     if(tend(g))pending=true
     // Creature shadows and released leaves append after an unchanged
     // static prefix. Never invalidate a patch still being filled in.
@@ -544,7 +577,8 @@ export function meadow(g,sky,planting){
         if(abs(i-q.i)>8||abs(j-q.j)>8)archive.delete(k)
       }
     }
-    const range=[26.5,42,52][g.quality??1]
+    const range=[30,46,58][g.quality??1]
+    meadowReach.value.set(range*.71,range,range+13)
     let budget=4
     cull.radius=13.4
     for(const p of patches){
@@ -565,14 +599,14 @@ export function meadow(g,sky,planting){
         const ax=eye.x-x,ay=eye.y-y,az=eye.z-z
         const a=ax*ax+ay*ay+az*az
         if(a>limit*limit)continue
-        const size=min(1,(limit*limit-a)*2.5/(limit*limit))
+        const size=1
         const R=data[i+4],G=data[i+5],B=data[i+6],dark=data[i+7]
         const u=data[i+8],v=data[i+9],h=data[i+10]
         flora.write(x,y,z,k,R,G,B,dark,u,v,h,size)
         const reach=k<4?(lite?88:162):(lite?261:654)
         if(a<reach&&h>.142){
           const diameter=sqrt(u*u+v*v)
-          const strength=(k<4?.153:.367)*min(1,2.7-2.7*a/reach)*size
+          const strength=(k<4?.153:.367)*min(1,2.7-2.7*a/reach)*min(1,(1-sqrt(a)/limit)*4.5)
           contact.write(x,y+.016,z,0,R,G,B,strength,diameter*1.17,diameter*.976,u/diameter,v/diameter)
         }
       }
@@ -586,7 +620,7 @@ export function meadow(g,sky,planting){
       cull.center.set(bed.x,bed.y+.45,bed.z)
       cull.radius=bed.length*.5+1.13
       if(!frustum.intersectsSphere(cull))continue
-      const size=min(1,(reach*reach-q)*3.56/(reach*reach))*(bed.scale??1)
+      const size=bed.scale??1
       if(size<=0)continue
       const a=bed.sprays
       const key=bed.key?2:0
