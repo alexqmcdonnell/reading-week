@@ -148,8 +148,8 @@ export function prize(g,b,setup){
  function offer(start){
    if(distance(g.player)>1.91)return
    const t=standAt.target
-   g.offer({id:standAt.id,x,y:t.y,z,r:1.91,priority:13,label:'Pipe icing',icon:'art',run:()=>start(standAt,'shortbread'),
-   secondary:{label:'Spin stand',icon:'disc',run(){
+   g.offer({id:standAt.id,x,y:t.y,z,r:1.91,priority:13,label:'Pipe',icon:'art',run:()=>start(standAt,'shortbread'),
+   secondary:{label:'Spin',icon:'disc',run(){
       if(g.time-spin<2.49)return
       spin=g.time;g.sound('gear',x,z,.69)
    }}})

@@ -94,7 +94,7 @@ export function signals(g,boats,effects){
        if(distance(p,s)>2.18||g.time<s.next)continue
        const fresh=!found(s)
        if(fresh||!nearby(s)&&!boats.incoming)
-          g.offer({id:'signals:'+s.i,label:fresh?'Hoist pennant':'Call canoe',icon:fresh?'flag':'paddle',
+          g.offer({id:'signals:'+s.i,label:fresh?'Hoist':'Call',icon:fresh?'flag':'paddle',
               x:s.x,y:s.y+1.05,z:s.z,r:2.18,priority:28,run:()=>salute(s)})
     }
  }

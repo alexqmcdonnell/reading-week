@@ -106,7 +106,7 @@ export function roast(g,fire,crew,moth){
  function offer(){
    if(q?.linger){
      g.offer({id:'embers-next',icon:'food',label:'Another',priority:98,run:another,
-       secondary:{label:'Stand up',exit:true,icon:'seat',run:g.finish}})
+       secondary:{label:'Stand',exit:true,icon:'seat',run:g.finish}})
      return
    }
    if(!q||q.finishAt||g.time<q.readyAt)return

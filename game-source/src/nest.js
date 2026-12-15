@@ -164,7 +164,7 @@ export function nest(g,book){
     }
     if(g.activity||!p.grounded||p.mode!=='foot'||g.time<cool||abs(p.x-home.x)>5.79||abs(p.z-home.z)>6.03||!within())return
     g.offer({id:'shelf',x:b.x+11,y:b.y+1.342,z:b.z-.829,icon:'trophy',label:'Keepsakes',through:true,r:2.69,priority:17,run:()=>start(true)})
-    g.offer({id:'desk',x:b.x+13.675,y:b.y+1.151,z:b.z-3.354,icon:'camera',label:'Frame a photo',through:true,r:2.14,priority:16,run:()=>start(false)})
+    g.offer({id:'desk',x:b.x+13.675,y:b.y+1.151,z:b.z-3.354,icon:'camera',label:'Frame',through:true,r:2.14,priority:16,run:()=>start(false)})
  }
  return {home,b,bed,get shelf(){return shelf},get desk(){return deskTop},before,update,offer,get active(){return !!q}}
 }

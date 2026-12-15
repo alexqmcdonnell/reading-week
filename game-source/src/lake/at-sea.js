@@ -222,7 +222,7 @@ export function schoolSail(g,water,boats){
    if(g.activity||!nearest)return
    const b=nearest
    const mark=coords(b,0,1.4,4.34)
-   return {...mark,id:'sloop:'+b.j,label:'Take the helm',icon:'sail',priority:21,run:()=>take(b),secondary:greeting(g,b)}
+   return {...mark,id:'sloop:'+b.j,label:'Steer',icon:'sail',priority:21,run:()=>take(b),secondary:greeting(g,b)}
  }
  function offer(){
    if(active){
@@ -232,7 +232,7 @@ export function schoolSail(g,water,boats){
        q.at={x:p.x,z:p.z}
        q.land=nearestDry(w,p,.365,6.31,g.view.yaw)
      }
-     const [label,icon]=q.land?['Step ashore','foot']:q.tender?['Back to canoe','paddle']:['Take a dip','wave']
+     const [label,icon]=q.land?['Disembark','foot']:q.tender?['Return','paddle']:['Swim','wave']
      g.offer({id:'sloop:step',label,icon,priority:98,run:g.finish,secondary:q.b.speed<1.46?greeting(g,q.b):null})
    }else if(!g.activity&&nearest){
      const {x,y,z,...option}=access()

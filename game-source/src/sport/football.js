@@ -334,11 +334,11 @@ function display(d){
  if(mode==='tee'||mode==='plant'||mode==='uprights'||s.done)return
  let stat=down(d),button,hint='',glyph='football'
  if(mode==='set'){
-    button='Pass'
-    hint=d.down===3?'Pull back to kick':d.hello?'Jump to run':'Hold · aim · release'
+    button='Hold'
+    hint=d.down===3?'Pull back to kick':d.hello?'Jump to run':'Hold to drop back, let go to throw'
  }else if(mode==='pocket'){
-    button='Release'
-    hint=d.lob?'High to '+d.choice.name:abs(d.aim)>.133?d.choice.name+'  ·  #'+d.choice.number:'Aim left or right'
+    button='Throw'
+    hint=d.lob?'Let go · high to '+d.choice.name:abs(d.aim)>.133?'Let go · to '+d.choice.name+'  #'+d.choice.number:'Aim left or right, then let go'
  }else if(mode==='dead'){
     button='Next'
     stat=d.payout===3?'Field goal':d.result

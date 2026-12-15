@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 9
+Browser edition · 15 December 2026 · game build 10
+
+Build 10: walkers hold their line. Ring your bell and they step aside with a thank-you; come up fast and they jump. Riding into a doorway hops you off and leaves the bike outside. At a standstill the rider leans and puts a foot down. A quiet place name appears under the map as you enter an area or arrive. A drop from a height whooshes and lands with a crouch and a beat's pause. Action buttons are single verbs. No one is on a phone. Flag football spells out hold-and-release.
 
 Build 9 smooths the paper map's flight. It eases through corners and re-routes without snapping, and on arrival it points nose-down over the spot, spins and glows with a chime, then tucks back into your bag. The bell now only rings when you're on a bike.
 

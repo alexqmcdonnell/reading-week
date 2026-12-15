@@ -487,7 +487,7 @@ export function discGolf(g,park){
        const q=row.basket
        const next=g.profile.stamps['sport.'+row.id]?row.next:row
        g.offer({id:'green-'+row.id,priority:16,x:q.x,y:q.y+1.14,z:q.z,r:2.671,
-         through:true,label:'Practice putt',icon:'disc',run:()=>start(row,true),
+         through:true,label:'Putt',icon:'disc',run:()=>start(row,true),
          secondary:{label:'Find tee '+next.number,icon:'flag',run:()=>g.navigate(next.tee)}})
      }
    }

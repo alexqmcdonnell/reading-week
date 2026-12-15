@@ -27,6 +27,7 @@ import {critics} from './life/critics.js'
 import {derby} from './derby.js'
 import {footprints} from './footprints/lesson.js'
 import {directions} from './directions.js'
+import {placeCue} from './placecue.js'
 import {lake} from './lake.js'
 import {photos} from './photos.js'
 import {jubilee} from './jubilee.js'
@@ -180,7 +181,7 @@ export function *equip(g,book){
   const label=n.mode==='dog'?'Pat Tuesday':goose?(n.name==='The Dean'?'The Dean':'Honk'):n.name?.split(' ')[0]||'Chat'
   const act=g.life.join?g.life.join.choice(n):n.action
   const borrow=n.canBorrow&&p.mode==='foot'&&act?.kind!=='friend'
-  const second=act?.label||(borrow?'Borrow bike':null)
+  const second=act?.label||(borrow?'Borrow':null)
   const priority=recent||!g.activity&&g.life.reunion?.chosen(n)?23:g.life.join?.asking(n)?22:
     n.friendID&&hypot(p.x-n.x,p.z-n.z)<1.76&&(n.x-p.x)*sin(g.view.yaw)-(n.z-p.z)*cos(g.view.yaw)>.28?21:7
   const card={id:'talk'+n.id,label,icon:goose?'wave':'talk',priority,
@@ -312,6 +313,7 @@ export function *equip(g,book){
  g.race=derby(g);g.systems.push(g.race);yield 0.86
  g.sport=sport(g);g.systems.push(g.sport);yield 0.887
  g.signs=directions(g);g.systems.push(g.signs)
+ g.placeCue=placeCue(g);g.systems.push(g.placeCue)
  g.footprints=footprints(g);g.systems.push(g.footprints)
  g.chimes=chimes(g);g.systems.push(g.chimes)
  g.ensemble=ripple(g);g.systems.push(g.ensemble)

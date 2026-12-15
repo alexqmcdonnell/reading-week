@@ -394,6 +394,16 @@ function vertical(g,p,q,dt,h,h0){
         FX(g,p,h<-.05?'splash':'land',.22+.78*impact)
         p.jolt=max(p.jolt,impact)
         p.touchdown=impact
+        // A real drop: knees take it, a puff of dust, a beat to recover.
+        if(p.air>.5&&impact>.6&&h>=-.05&&!p.gliding){
+          const hard=clip((impact-.6)/.4)
+          p.touchdown=min(1,impact*1.3)
+          if(!bike){
+            p.landHold=.16+.26*hard
+            p.vx*=.3;p.vz*=.3;p.speed*=.3
+          }
+          g.fx?.('ring',p.x,p.y+.06,p.z)
+        }
       }
       // Measure across the gap between the actual substeps of takeoff
       // and touchdown. The artist's jump caption should agree on a phone
@@ -612,7 +622,9 @@ export function movePlayer(g,dt){
       }
     }
   }
-  const x=q.x=clip(input.x||0,-1,1),z=q.z=clip(input.z||0,-1,1)
+  // Recovering from a big landing: hold still a moment before moving on.
+  const held=p.landHold>0?(p.landHold-=dt,0):1
+  const x=q.x=clip((input.x||0)*held,-1,1),z=q.z=clip((input.z||0)*held,-1,1)
   q.mag=clip(hypot(x,z))
   if(q.mag<.016)q.mag=q.x=q.z=0
   q.brake=clip(+(input.brake||0))

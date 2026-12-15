@@ -177,7 +177,7 @@ export function directory(g,deck,known,select,labelFor){
     function offer(){
       const row=deck[choice]
       g.offer({id:'friends-line',priority:99,label:labelFor(row),icon:known(row)?'call':'map',run:call,
-        secondary:row.mail&&g.friends?.letter?{label:'Open letter',icon:'letter',run:()=>{g.finish();g.friends.letter(row.id)}}:
+        secondary:row.mail&&g.friends?.letter?{label:'Open',icon:'letter',run:()=>{g.finish();g.friends.letter(row.id)}}:
           {label:'Hang up',icon:'stop',run:()=>g.cancel()}})
     }
     if(!g.begin({id:'free-line',stop,freeze:true,noJump:true,exclusive:true,brief})){stop();return}

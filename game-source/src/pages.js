@@ -33,7 +33,7 @@ const gamepad=[
  ['→','Hold to skip time'],['Menu','Map and pause'],['Y','Backpack'],['R','Scroll the guide']
 ]
 const touchKeys=[
- ['jump','Jump'],['bell','Ring your bike bell'],['foot','Hop off'],
+ ['jump','Jump'],['bell','Ring your bike bell'],['foot','Dismount'],
  ['camera','Camera'],['clock','Skip time · hold'],['map','Map and pause'],['stop','Leave activity']
 ]
 function pinPill(k,profile){

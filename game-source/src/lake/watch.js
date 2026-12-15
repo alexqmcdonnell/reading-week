@@ -22,7 +22,7 @@ export function takeTurns(g,effects,boats,sailors){
      const b=n.boat
      if(b===along){
        if(p.speed>4.86)continue
-       g.offer({id:'watch:lamp',priority:15,label:'Flash lamp',icon:'stars',
+       g.offer({id:'watch:lamp',priority:15,label:'Flash',icon:'stars',
          run(){
            if(g.time<nextLamp)return
            n.signalUntil=g.time+3.84;nextLamp=g.time+2.891
@@ -41,7 +41,7 @@ export function takeTurns(g,effects,boats,sailors){
      if(distance(n,p)>4.92)continue
      const chat={icon:'talk',label:n.name,
        run(){exchange(g,n,true)}}
-     const turn={label:'Take a turn',icon:'paddle',run(){
+     const turn={label:'Play',icon:'paddle',run(){
        if(g.activity||distance(n,p)>5.51||b===boats?.active)return
        boats.takeWatch(b)
        after=g.time+.81

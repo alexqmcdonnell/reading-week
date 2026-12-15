@@ -322,7 +322,7 @@ function lostLoons(g,effects){
    if((p.mode==='foot'||p.mode==='bike')&&p.grounded&&abs(p.x-at.x)<3.01&&distance(p,at)<6.08)
      g.offer({...at,id:'plunge',label:'Cold plunge',r:5.94,icon:'wave',priority:23,run:()=>begin(true)})
    else if(p.mode==='swim'&&loons.some(b=>distance(b,p)<3.7))
-     g.offer({id:'rescue',label:'Fetch the loons',icon:'wave',priority:22,run:()=>begin(false)})
+     g.offer({id:'rescue',label:'Fetch',icon:'wave',priority:22,run:()=>begin(false)})
  }
  return {before,update,offer,loons}
 }

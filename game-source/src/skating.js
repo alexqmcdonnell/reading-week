@@ -174,7 +174,7 @@ export function skating(g){
    const talk=aurore.visible&&hypot(aurore.x-p.x,aurore.z-p.z)<2.662?
     {id:'talk'+aurore.id,label:chat?'Show me':'Aurore',icon:chat?'plane':'talk',r:3.244,x:aurore.x,z:aurore.z,y:aurore.y+.941,priority:16,run:answer}:null
    if(d<1.036||near<2.296){
-     g.offer({id:site.id,label:'Borrow skates',icon:'foot',priority:21,run:game.start,secondary:talk})
+     g.offer({id:site.id,label:'Borrow',icon:'foot',priority:21,run:game.start,secondary:talk})
    }else if(talk)g.offer(talk)
  }
  function update(dt){

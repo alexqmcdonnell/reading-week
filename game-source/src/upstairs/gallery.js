@@ -97,7 +97,7 @@ function carillon(l){
  plant(3.224,4.481,0,1.283)
  // Open workshop. The bench faces the windows above the quad.
  object(l,'benchChimes',14.272,8.664,N,4.682,1.23,1.312,{},
-  {kind:'carillon',label:'Tune the bells',icon:'bell',skill:'music',gap:1.661,y:1.152})
+  {kind:'carillon',label:'Tune',icon:'bell',skill:'music',gap:1.661,y:1.152})
  rug(14.272,7.793,6.142,4.823,0,'woven',{c:port,edge:brass})
  put('hangingChimes',14.272,10.847,N)
  glow(14.272,8.546,1.793,4.042,1.67)
@@ -134,7 +134,7 @@ function carillon(l){
    glow(x,-9.478,2.316,3.86,1.316)
  }
  object(l,'lastFerry',-15.432,-9.291,0,6.018,1.007,1.578,{},
-  {kind:'lastFerry',label:'Hold the boat',skill:'social',icon:'bell',u:.61,y:1.67,gap:1.446})
+  {kind:'lastFerry',label:'Hold',skill:'social',icon:'bell',u:.61,y:1.67,gap:1.446})
  glow(-15.51,-8.832,1.509,4.416,1.153)
  object(l,'tuning',-19.134,.221,E,4.671,1.394,.918,{})
  put('bunting',-15.23,1.981,0,{w:10.64,n:19,y:3.813,fall:.838})
@@ -180,7 +180,7 @@ function mapRoom(l){
  put('flag',-15.82,2.603,E,{id:'shore',y:4.844,w:1.936,h:2.305,c:navy})
  for(const z of [-6.884,-1.979,3.447])bookcase(l,-16.141,z,E,3.072,2.482,4)
  const work=object(l,'draught',-11.581,6.618,N,3.642,1.738,.956,{},
-  {kind:'draught',label:'Draw a map',icon:'map',skill:'art',gap:1.971,y:.959})
+  {kind:'draught',label:'Draw',icon:'map',skill:'art',gap:1.971,y:.959})
  work.paper={width:2.6,depth:1.34,pitch:-Math.PI/2,yaw:-work.yaw}
  lamp(-13.409,6.762,3.216,4.219,'dome',{c:port})
  host(l,-9.117,6.039,1.261,'Félix Noël','survey crew','think',

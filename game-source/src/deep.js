@@ -136,7 +136,7 @@ export function deep(g){
    }
    if(g.activity?.id!=='deep'||dive.surfacing)return
    if(api.target?.id&&!pr.stamps['photo.'+api.target.id]&&api.reef?.rare?.(c.getWorldDirection(face),c.position)){
-      g.offer({id:'deep-view',priority:120,icon:'camera',label:'Take photo',run:take})
+      g.offer({id:'deep-view',priority:120,icon:'camera',label:'Snap',run:take})
       return
    }
    const at=!!api.ship&&gap(bell)<3.84

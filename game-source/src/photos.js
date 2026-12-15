@@ -432,11 +432,11 @@ export function photos(g,book){
   if(photo){
     const self=photo.mode==='self',next=zooms()[photo.zoom+1]
     const alt=photo.booth?'New pose':self?'Wide':next?next+'×':'Selfie'
-    g.offer({id:'shutter',priority:99,label:'Take photo',icon:'camera',run:shutter,secondary:{label:alt,icon:alt==='Selfie'?'talk':'pick',run:flip}})
+    g.offer({id:'shutter',priority:99,label:'Snap',icon:'camera',run:shutter,secondary:{label:alt,icon:alt==='Selfie'?'talk':'pick',run:flip}})
     return
   }
   if(seat){
-   g.offer({id:'up',priority:99,label:'Stand up',icon:'foot',run:()=>g.finish(),secondary:{label:'Photo',icon:'camera',run:()=>aim('self')}})
+   g.offer({id:'up',priority:99,label:'Stand',icon:'foot',run:()=>g.finish(),secondary:{label:'Photo',icon:'camera',run:()=>aim('self')}})
    return
   }
   if(g.activity||p.mode!=='foot'||!p.grounded||p.speed>6||holdoff>g.time)return

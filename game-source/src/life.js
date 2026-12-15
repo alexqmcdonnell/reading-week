@@ -347,8 +347,8 @@ export function life(g){
     if(count===1&&n.slot?.dialogue&&!n.intro&&!mittenGuide&&!findDog)line=n.slot.dialogue
     const dedicated=profile.air?.[n.id]
     if(dedicated)line=dedicated
-    if(n.canBorrow&&g.player.mode==='foot')n.action={kind:'borrow',label:'Borrow bike',data:n.seed}
-    else if(nearLoan(n))n.action={kind:'internal',label:'Give bike back',data:'return'}
+    if(n.canBorrow&&g.player.mode==='foot')n.action={kind:'borrow',label:'Borrow',data:n.seed}
+    else if(nearLoan(n))n.action={kind:'internal',label:'Return',data:'return'}
     else if(n.show?.host===n&&n.show.playing)n.action=join.tune(n)
     else{
       // A plane is an answer to a real question. A favourite subject or
@@ -502,12 +502,26 @@ export function life(g){
     if(n.outing||abs(n.y-p.y)>1.8||p.airborneRoof||p.gliding)return
     const vx=p.vx||0,vz=p.vz||0,dx=n.x-p.x,dz=n.z-p.z
     const speed=hypot(vx,vz),bike=p.mode==='bike'&&p.grounded!==false
-    if(bike&&n.mode==='foot')anticipate(g,n,p,d,speed,open)
+    // Walkers hold their line on paths and in public spaces. Ring and they
+    // step aside with a thank-you; come up fast and close and they jump.
+    if(bike&&n.mode==='foot'&&!n.aside){
+      const rang=now-lastBell<2.4,fast=speed>5.4&&d<3.6
+      if((rang||fast)&&anticipate(g,n,p,d,speed,open)&&!fast&&n.visible&&n.chatUntil<now&&
+          now-n.bump>9&&!bubbles.length&&(n.index+Math.floor(now))%4!==0){
+        const thanks=['Thanks!','Cheers!','Oh, thank you!','Merci!','Thanks for the bell!','All yours!','Go for it!']
+        if(say(n,thanks[(n.index+Math.floor(now*3))%thanks.length],1.7)){n.bump=now;n.aside&&(n.aside.bark=true)}
+      }
+    }
+    // Otherwise the player's own body slides around them.
+    if(n.mode==='foot'&&n.visible&&!n.room&&d<.62&&d>.001&&p.grounded!==false&&!g.activity){
+      const push=(.62-d)/d
+      p.x-=dx*push;p.z-=dz*push
+    }
     if(d>11)return
     const crossing=speed>.23?(dx*vx+dz*vz)/speed:0
     const side=speed>.23?abs(dx*vz-dz*vx)/speed:d
     const closePass=crossing>-.18&&crossing<speed*.8+.69&&side<1.18
-    if(!n.aside&&n.edge&&(!bike||n.mode==='bike')&&n.chatUntil<now&&
+    if(!n.aside&&n.edge&&n.mode==='bike'&&n.chatUntil<now&&
         (d<.97||speed>1.13&&closePass)&&now>n.jumpAside-.48&&open(p,n))sidestep(n,p,.83)
     const moved=n.aside&&!n.aside.back&&n.aside.shift*n.aside.progress>.17
     // A rider pulling away from their own overtake has already signalled.

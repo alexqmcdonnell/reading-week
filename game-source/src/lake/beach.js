@@ -354,7 +354,7 @@ export function beaches(g,effects){
    if(q){
      const label=q.read?'Close':'Read'
      return g.offer({id:'day:chair',label,icon:'book',priority:99,run:()=>read(q),
-       secondary:{label:'Get up',icon:'foot',run:g.cancel}})
+       secondary:{label:'Stand',icon:'foot',run:g.cancel}})
    }
    if(g.activity)return
    for(const game of games)game.offer()

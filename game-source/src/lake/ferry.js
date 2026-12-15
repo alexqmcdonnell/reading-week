@@ -401,8 +401,8 @@ export function ferry(g,water){
    const q=aboard
    if(q){
      if(q.age<.46||q.water)return
-     const bell={label:'Ring bell',icon:'bell',run:()=>ring()}
-     const wheel={label:'Take wheel',icon:'ship',run:()=>skipper.take(q)}
+     const bell={label:'Ring',icon:'bell',run:()=>ring()}
+     const wheel={label:'Steer',icon:'ship',run:()=>skipper.take(q)}
      if(q.helm){
         return g.offer({id:'tour:captain',label:'Hand back',icon:'foot',priority:99,run:()=>skipper.release(q)})
      }
@@ -415,16 +415,16 @@ export function ferry(g,water){
        return g.offer({id:'tour:pier',priority:99,...(q.returned?leave:cast),secondary:q.returned?cast:canTake?wheel:leave})
      }
      const slot=seats.find(s=>hypot(s.u-q.u,s.v-q.v)<2.18)
-     const act=q.seat?{label:'Stand up',icon:'foot',run:()=>sit(q,null)}:
-       slot?{label:'Sit down',icon:'seat',run:()=>sit(q,slot)}:null
+     const act=q.seat?{label:'Stand',icon:'foot',run:()=>sit(q,null)}:
+       slot?{label:'Sit',icon:'seat',run:()=>sit(q,slot)}:null
      const nearest=runner.aboard&&hypot(runner.station.u-q.u,runner.station.v-q.v)<1.33?runner.station:crew.find(a=>a.seat&&hypot(a.u-q.u,a.v-q.v)<1.83)
      const choice=act||(nearest?{label:nearest.name,icon:'talk',run:()=>g.life?.sayAt?.(nearest.id,nearest.line)}:null)
-     const dip={label:'Take a dip',icon:'wave',run:g.cancel}
+     const dip={label:'Swim',icon:'wave',run:g.cancel}
      g.offer({id:'tour:ride',priority:99,...(choice||bell),secondary:canTake?wheel:choice?bell:dip})
    }else if(!g.activity&&g.time>readyAt&&(p.mode==='swim'||p.mode==='canoe')&&distance(p,b)<8.83){
      const {u,v}=local(b,p)
      if(abs(u)<5.72&&abs(v)<7.8)
-       g.offer({id:'tour:line',label:'Climb aboard',icon:'ship',priority:26,run:tender})
+       g.offer({id:'tour:line',label:'Board',icon:'ship',priority:26,run:tender})
    }else if(!g.activity&&g.time>readyAt&&distance(p,gang)<5.2){
      const label=b.boarding?'Board Tuck Two':returning?'Ferry approaching':'Call ferry'
      g.offer({...gang,id:'tour:board',label,icon:'paddle',priority:23,r:4.85,run:ask})

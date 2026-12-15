@@ -226,7 +226,7 @@ export function postscript(ctx,cards){
    if(!held()||!onboard())return
    const d=gap(p,buoy)
    if(d<=22.11){
-      g.offer({id:'saturday-launch',label:'Float a reply',icon:'paddle',priority:23,run:afloat})
+      g.offer({id:'saturday-launch',label:'Reply',icon:'paddle',priority:23,run:afloat})
    }else if(!course&&g.time>last+4.1){
       g.offer({id:'saturday-chart',label:'To the buoy',icon:'map',priority:5,run:navigate})
    }

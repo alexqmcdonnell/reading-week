@@ -345,6 +345,7 @@ export function directions(g){
    }
    else if(!room&&abs(p.y-(n.y??max(-.4,w.height(n.x,n.z))))>4.8)return
    guide.touchDown(n)
+   if(!n.bike&&n.name)g.placeCue?.arrive(n.name)
    if(n.bike&&g.bikes?.endSearch)g.bikes.endSearch()
    else g.nav=null
    g.sound('discover')

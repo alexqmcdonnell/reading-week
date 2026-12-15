@@ -120,7 +120,7 @@ export function room(g,b){
          g.sound('gear')
        }
      }}
-     g.offer({id:'window-up',icon:'seat',label:q.sleep?'Wake up':'Get up',priority:36,run:g.finish,secondary})
+     g.offer({id:'window-up',icon:'seat',label:q.sleep?'Wake':'Stand',priority:36,run:g.finish,secondary})
    }else if(accessible()){
      const night=overnight(g.hour)
      g.offer({id:'finch-window',label:night?'Sleep till dawn':'Catnap · 2 h',icon:'clock',priority:12,

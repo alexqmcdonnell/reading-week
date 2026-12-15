@@ -195,7 +195,7 @@ export function knock(ctx){
   function greeting(n){
     if(!guest||guest.n!==n)return
     const ready=row.phase==='sit'&&!row.gift
-    const label=ready?(row.coffee?'Take a tart':'Play it'):'Walk together'
+    const label=ready?(row.coffee?'Eat':'Play'):'Walk'
     n.action={kind:'friend',label,icon:ready?(row.coffee?'loaf':'note'):'heart',data:ready?serve:outing}
     return ready?(row.coffee?'One for the road?':'Here’s that bit I was telling you about.'):
       row.coffee?'Picnic somewhere? My break’s just started.':'We could take the guitar out for a walk.'
@@ -206,7 +206,7 @@ export function knock(ctx){
     if(d>3.61||!n.visible||cos(face(p,n)-g.view.yaw)<.39)return
     g.offer({id:'in-finch',x:n.x,y:n.y+1.241,z:n.z,r:3.66,priority:22,
       label:row.coffee?'Take a tart':'Play it',icon:row.coffee?'loaf':'note',run:serve,
-      secondary:{label:'Walk together',icon:'heart',run:outing}})
+      secondary:{label:'Walk',icon:'heart',run:outing}})
   }
   return {before,offer,greeting,free,listen,chair,stand,get guest(){return guest},get row(){return row}}
 }

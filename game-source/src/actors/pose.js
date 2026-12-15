@@ -112,7 +112,7 @@ export function shoeAnchor(p,s,out=vec()){
  out.y=p.y||0
  return out
 }
-const steer=new T.Quaternion(),target=vec(),ankle=vec(),pivot=vec(),shoulder=vec(),wrist=vec(),mountFoot=vec()
+const steer=new T.Quaternion(),target=vec(),ankle=vec(),pivot=vec(),shoulder=vec(),wrist=vec(),mountFoot=vec(),restFoot=vec()
 const kitQ=new T.Quaternion(),kitEuler=new T.Euler()
 function offsetRotate(b,q,x,y,z){
  b.quaternion.copy(q).multiply(kitQ.setFromEuler(kitEuler.set(x,y,z)))
@@ -216,7 +216,8 @@ export function pose(rig,v,p,dt,time){
  const liftFood=smooth(nibble/.218)*smooth((1-nibble)/.16)
  const bite=max(smooth(1-abs(nibble-.44)/.157),smooth(1-abs(nibble-.682)/.126))
  const pet=p.pet||0,love=smooth(pet/.262)*smooth((1-pet)/.238)
- const gesture=p.gesture||'',look=clamp(p.lookYaw||0,-1.08,1.08)
+ // No phones on Bellwether. Anyone scrolling is reading a paperback instead.
+ const gesture=(p.gesture==='phone'?(v.hero?'think':'read'):p.gesture)||'',look=clamp(p.lookYaw||0,-1.08,1.08)
  // Match a single world-space tap on two rigs of different heights.
  // The reach eases independently of the stride. Walking away is allowed.
  const five=p.mode==='foot'&&!p.glide&&!p.dive&&!p.sportPose&&!p.slopeMove&&!p.climb?p.highFive:null
@@ -226,6 +227,12 @@ export function pose(rig,v,p,dt,time){
  const slap=five?pulse(five.t,.253,.483,.527,.764):0
  const scale=cycle||boat?1:v.scale
  rig.root.scale.setScalar(scale)
+ // At a standstill the rider tips the bike a little and puts the left
+ // foot down, the right still on its pedal. Settle in, push off smoothly.
+ if(cycle){
+   const want=p.grounded!==false&&speed<.45&&transfer>.98&&!air&&!(p.manual>.01)&&!(p.whip>.01)?1:0
+   p.footDown=(p.footDown||0)+(want-(p.footDown||0))*(1-Math.exp(-dt*(want?4.5:9)))
+ }else p.footDown=0
  if(cycle||boat)cycleTilt(rig.root,p)
  else{
    rig.root.position.set(p.x||0,p.y||0,p.z||0)
@@ -570,6 +577,13 @@ export function pose(rig,v,p,dt,time){
      }
      shoe.rotation.set(angle,0,0)
      legX=s*.106
+     const down=s<0?smooth(clamp(p.footDown||0)):0
+     if(down>.001){
+       restFoot.set(-.335,.04+.05*sin(PI*down)*(1-down),-.06)
+       shoe.position.lerp(restFoot,down)
+       shoe.rotation.x*=1-down
+       legX=mix(legX,s*.16,down)
+     }
    }else if(gesture==='zip'){
      const t0=sin(t*2.27+s*.58)
      shoe.position.set(.132*s+.044*beat,.256+.049*t0-.048*s,.197+.147*t0-.174*s)

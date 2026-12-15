@@ -320,7 +320,7 @@ export function picnic(g){
  function offer(){
    const q=active
    if(q&&g.activity===q){
-     const stop={label:'Get up',icon:'foot',run:g.cancel}
+     const stop={label:'Stand',icon:'foot',run:g.cancel}
      if(q.eat){
        const k=pr.quick,item=g.pantry?.foods?.[k]
        const pack=item&&!item.raw&&g.pantry.quantity(k)>0
@@ -335,7 +335,7 @@ export function picnic(g){
        return
      }
      const d=recipes[q.chosen]
-     if(!d||q.given[q.chosen])g.offer({id:'potluck:turn',label:'Turn tray',icon:'disc',run:()=>{q.spin++},priority:99,secondary:stop})
+     if(!d||q.given[q.chosen])g.offer({id:'potluck:turn',label:'Turn',icon:'disc',run:()=>{q.spin++},priority:99,secondary:stop})
      else g.offer({id:'potluck:pass',label:d.verb,icon:d.key==='cider'?'cup':'food',run:()=>present(q),priority:99,secondary:stop})
      return
    }

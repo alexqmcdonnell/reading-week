@@ -2630,6 +2630,10 @@ export function radio(g){
     // material flicks toward the loaded wing in a bank.
     const q=g.glider
     const active=p!==airPlayer&&!!(q?.active||p.gliding)
+    // Falling from a height: a rush of air that swells as you drop.
+    const falling=p!==airPlayer&&!active&&!g.menu&&p.grounded===false&&p.mode!=='swim'&&!g.loonlight?.riding&&!g.orbit?.riding?
+      clamp((-(p.vy||0)-4)/10):0
+    layer('fallRush',.34*falling**1.5,.88+.3*falling,0,true,falling>0?.3:.09,'headwind')
     const wing=active?clamp(q?.phase??1):0
     const lift=active?clamp(q?.lift||0):0
     const bend=active?clamp((p.turn||0)*.33+(p.glideRoll||p.lean||0)*.72,-1,1):0

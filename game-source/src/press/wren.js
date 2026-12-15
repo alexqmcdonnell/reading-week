@@ -78,7 +78,7 @@ export function wren(g){
  function offer(){
    if(g.activity){if(active?.a===g.activity)active.offer();return}
    if(!inRoom()||p.speed>5)return
-   g.offer({id:s.id,label:current.n?'Revise map':'Draw a map',icon:'map',priority:25,
+   g.offer({id:s.id,label:current.n?'Revise':'Draw',icon:'map',priority:25,
       x:s.x,y:s.y+1.16,z:s.z,through:true,r:2.48,run:enter})
  }
  function drawing(){

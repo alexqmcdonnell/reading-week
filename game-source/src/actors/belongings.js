@@ -182,7 +182,7 @@ function object(id,palm=navy){
 }
 
 export function accessory(rig,p,time){
- const tool=p.mode==='canoe'&&!(p.gesture==='fish'&&p.angling)?'paddle':p.mode==='bike'||p.mode==='swim'?'':p.highFive?'five':p.gesture
+ const tool=p.mode==='canoe'&&!(p.gesture==='fish'&&p.angling)?'paddle':p.mode==='bike'||p.mode==='swim'?'':p.highFive?'five':p.gesture==='phone'?(rig.hero?'':'read'):p.gesture
  const waving=tool==='wave'
  const open=waving&&!rig.layers?.mittens&&(p.mode==='foot'?
    !p.holdRight&&!p.umbrella&&!p.climb&&!p.sportPose&&(rig.hero||p.distance<16):

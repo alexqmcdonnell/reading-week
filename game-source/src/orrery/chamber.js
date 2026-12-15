@@ -9,7 +9,7 @@ export function starChamber(l,big){
  put('starPress',x,z,r,{big})
  block(x,z,big?3.255:3.703,big?1.194:.963,r,3.832)
  rug(x+.574*sin(r),z+.574*cos(r),4.488,2.998,r,'woven',{c:big?0x522935:0x154868,edge:0xddac6b})
- mark('starPlate',x+.248*sin(r),z+.248*cos(r),r,1.98,1.851,{label:'Draw stars',icon:'art',name:'Draw stars',skill:'sky'})
+ mark('starPlate',x+.248*sin(r),z+.248*cos(r),r,1.98,1.851,{label:'Draw',icon:'art',name:'Draw stars',skill:'sky'})
  glow(x,z+.466,2.449,4.162,1.313)
  put('skySkirt',0,.813,0,{big})
  put('printRails',0,0,0,{big})

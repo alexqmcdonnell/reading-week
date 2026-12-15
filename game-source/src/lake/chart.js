@@ -281,7 +281,7 @@ export function charts(g,sites){
            if(g.nav)Object.assign(g.nav,{fromMap:true,lakeInk:o.lakeInk})
          }
       },
-      secondary:{label:'Fold chart',icon:'book',run:()=>g.finish()}})
+      secondary:{label:'Fold',icon:'book',run:()=>g.finish()}})
  }
  function update(dt){
    if(active)book.update(g.time-active.start,dt)

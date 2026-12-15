@@ -330,12 +330,12 @@ export function bicycles(g){
    if(p.mode==='bike'){
     // A real interaction always wins over this shortcut. If a controller
     // sends both bindings on one frame, handle the request only once.
-    g.offer({id:'park',priority:-5,label:pendingPark?'Stay on':'Hop off',icon:pendingPark?'bike':'foot',
+    g.offer({id:'park',priority:-5,label:pendingPark?'Ride':'Dismount',icon:pendingPark?'bike':'foot',
       run(){if(!g.input.call)requestPark()}})
    }else if(p.mode==='foot'&&p.grounded){
     const bike=nearest()
     const reclaim=bike===g.loan&&g.profile.notes.gooseBike
-    if(bike)g.offer({id:'ride',x:bike.x,z:bike.z,y:bike.y+1.12,r:3.72,icon:'bike',label:reclaim?'Reclaim bike':'Borrow bike',run:()=>mount(bike),priority:reclaim?24:16})
+    if(bike)g.offer({id:'ride',x:bike.x,z:bike.z,y:bike.y+1.12,r:3.72,icon:'bike',label:reclaim?'Reclaim':'Borrow',run:()=>mount(bike),priority:reclaim?24:16})
    }
  }
  function update(dt){
@@ -345,6 +345,14 @@ export function bicycles(g){
    if(!g.activity?.exclusive&&!g.menu&&g.input.bell&&p.mode==='bike')ring()
    const usingOffer=g.input.action&&g.lastOffer?.id!=='park'||g.input.second&&g.lastOffer?.secondary
    if(pendingPark&&(p.mode!=='bike'||g.activity!==pendingPark.activity||g.activity?.exclusive||usingOffer||g.input.cancel))pendingPark=null
+   // Bikes stay outside. Riding up to a doorway, the rider hops off a
+   // stride short of the threshold and walks in; the bike waits by the door.
+   if(p.mode==='bike'&&p.grounded&&p.mount>.75&&!pendingPark&&!g.activity&&!g.menu&&!g.nav?.racing){
+     const ahead=.9+.32*max(0,p.speed||0)
+     const ax=p.x+sin(p.yaw)*ahead,az=p.z-cos(p.yaw)*ahead
+     const here=w.indoor(p.x,p.z),there=w.indoor(ax,az)
+     if(!here&&there?.portals?.length&&(p.speed||0)>.2)park()
+   }
    if(!g.activity?.exclusive&&!g.menu){
      if(g.input.call&&!usingOffer&&!g.input.cancel)call()
      if(pendingPark&&p.grounded)park()

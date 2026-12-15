@@ -348,10 +348,10 @@ export function canoes(g,effects){
      const parked=distance(b,b.home)>6
      if(d<r&&d<best){
        best=d
-       close={x:b.x,z:b.z,y:.61,id:'canoe:'+b.id,label:'Borrow canoe',icon:'paddle',priority:19,r,run:()=>board(b)}
+       close={x:b.x,z:b.z,y:.61,id:'canoe:'+b.id,label:'Borrow',icon:'paddle',priority:19,r,run:()=>board(b)}
      }else if(b!==messenger&&parked&&home<r&&home<best){
        best=home
-       close={x:b.home.x,z:b.home.z,y:.61,id:'canoe:return:'+b.id,label:'Call canoe',icon:'paddle',priority:19,r,run:()=>recall(b)}
+       close={x:b.home.x,z:b.home.z,y:.61,id:'canoe:return:'+b.id,label:'Call',icon:'paddle',priority:19,r,run:()=>recall(b)}
      }
    }
    return g.lake?.chart?.ticket?.(close)||close

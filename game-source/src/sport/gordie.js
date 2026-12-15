@@ -350,7 +350,7 @@ export function gordie(g){
   function offer(){
     if(!s){
       if(returning||g.activity||!d.visible||!p.grounded||p.mode!=='foot'||p.airborneRoof||p.gliding||gap(p,d)>3.818)return
-      g.offer({id:'west-gordie',icon:'disc',label:'Play with Gordie',priority:28,
+      g.offer({id:'west-gordie',icon:'disc',label:'Play',priority:28,
         x:d.x,y:d.y+.57,z:d.z,r:3.82,run:start})
       return
     }

@@ -158,7 +158,7 @@ export function bench(g,s,chart,source,traces,issue){
  function editionNumber(){return {...doc,n:(source.n||0)+1,day:g.day}}
  function offer(){
    if(a.done)return
-   const print={label:'Print map',icon:'map',run:accept}
+   const print={label:'Print',icon:'map',run:accept}
    const tap={label:'Draw',icon:'art',run:()=>{
      if(!down&&!model.down&&ready>=.94){
        model.sample('start')

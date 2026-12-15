@@ -18,7 +18,8 @@ export function cycleTilt(root,p){
  const shift=p.mode==='bike'?.34*(1-f*f*(3-2*f)):0
  const y=(p.y??0)+(p.mode==='bike'?p.suspension||0:0)
  root.position.set((p.x??0)+shift*cos(p.yaw||0),y,(p.z??0)+shift*sin(p.yaw||0))
- root.rotation.set(p.pitch||0,-(p.yaw||0),-(p.lean||0),'YXZ')
+ const rest=p.mode==='bike'?clamp(p.footDown||0):0
+ root.rotation.set(p.pitch||0,-(p.yaw||0),-(p.lean||0)-.105*rest*rest*(3-2*rest),'YXZ')
  if(p.mode==='bike'){
    const lift=p.manual||0,whip=p.whip||0
    // Rider and frame share the transform. Rotate about the rear hub,

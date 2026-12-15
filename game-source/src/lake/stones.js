@@ -314,7 +314,7 @@ export function skipping(g,effects){
      return
    }
    if(g.activity||!p.grounded||!['foot','bike'].includes(p.mode))return
-   for(const a of sites)if(distance(a,p)<4.1)g.offer({id:'skip:'+a.id,label:'Skip stones',icon:'disc',priority:23,
+   for(const a of sites)if(distance(a,p)<4.1)g.offer({id:'skip:'+a.id,label:'Skip',icon:'disc',priority:23,
      x:a.x,y:a.y+1.1,z:a.z,r:4.02,run:()=>begin(a)})
  }
  return {before,update,offer,get active(){return active}}

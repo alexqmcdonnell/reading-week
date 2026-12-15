@@ -173,7 +173,7 @@ export function field(g){
   }
   function offer(){
    g.offer({id:'ranger-plate',priority:99,label:'Pin '+markers[pick].name,icon:'map',run:post,
-    secondary:{label:'Fold map',icon:'foot',run:g.finish}})
+    secondary:{label:'Fold',icon:'foot',run:g.finish}})
   }
   return {...paper,offer,get pick(){return pick}}
  }

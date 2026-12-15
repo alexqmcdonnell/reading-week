@@ -189,7 +189,7 @@ export function sidewalk(ctx){
   function offer(){
     const s=session
     if(!s||p.mode!=='foot'||!p.grounded||p.speed>1.29||s.joined||gap(s.center,p)>5.54||w.indoor(p.x,p.z)!==s.room)return
-    g.offer({id:'press-dance',priority:s.window?14:8.38,label:'Dance along',icon:'note',run:join})
+    g.offer({id:'press-dance',priority:s.window?14:8.38,label:'Dance',icon:'note',run:join})
   }
   return {record,join,stop,before,offer,update(){sleeve(g.time)},get playback(){return session}}
 }

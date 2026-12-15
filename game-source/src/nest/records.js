@@ -1095,7 +1095,7 @@ export function records(g,b){
      return
    }
    if(!reachable())return
-   g.offer({id:'finch-player',label:'Browse records',icon:'disc',...spot,r:1.878,priority:13,
+   g.offer({id:'finch-player',label:'Browse',icon:'disc',...spot,r:1.878,priority:13,
      run:browse,secondary:{label:record?'Stop music':'Play favourite',icon:record?'mute':'note',run:quick}})
  }
  function sound(dt){

@@ -199,7 +199,7 @@ export function lamps(ctx){
  function offer(){
    if(g.activity||p.mode!=='foot'||!p.grounded||arrived.length<2||gap(p,field)>4.531)return
    g.offer({id:'reunion-lawn',priority:15,x:field.x,y:field.y+1.12,z:field.z,r:4.531,
-     label:'Join the photo',icon:'camera',run:join,secondary:button('Lift lanterns','bell',()=>rise())})
+     label:'Join',icon:'camera',run:join,secondary:button('Lift lanterns','bell',()=>rise())})
  }
  return {due,watch,actor,before,update,chime,offer,field,join,attendees:arrived,lights,get portrait(){return portrait}}
 }

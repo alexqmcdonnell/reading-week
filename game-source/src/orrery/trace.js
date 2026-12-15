@@ -317,7 +317,7 @@ export function trace(g,sky,album,projector,room,activity){
      send(encode?'Press':'OK',encode?'art':'accept',encode?typekey:proof,'Set name','accept',encode?proof:null)
    }else if(q.mode==='album'){
      const saved=album.plates[q.slot],draft=album.drafts[q.slot],seen=saved&&!draft
-     send(seen?'Look up':draft?'Continue':'Draw stars',seen?'stars':'art',pick,
+     send(seen?'Look':draft?'Continue':'Draw',seen?'stars':'art',pick,
        seen?'Retouch':saved?'Look up':'Step back',seen?'art':saved?'stars':'foot',seen?edit:saved?()=>shift('watch'):g.finish)
    }else send('Step back','foot',g.finish,'Plates','book',()=>{award();list();g.sound('page')})
  }

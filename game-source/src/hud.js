@@ -23,9 +23,9 @@ function exitAlias(g,o){
  if(!o||!g.activity||g.activity.passive)return false
  if(o.exit!=null)return !!o.exit
  if(o.run===g.cancel||o.id==='up'||o.id==='window-up'||o.id==='tower-floor'&&o.label==='Lobby')return true
- if(o.run===g.finish&&['Step back','Leave the light','Fold map'].includes(o.label))return true
+ if(o.run===g.finish&&['Step back','Leave the light','Fold'].includes(o.label))return true
  if(o.icon==='stop'&&/^(Back|Leave|Finish|Exit|Pack up)$/.test(o.label))return true
- return o.label==='Fold chart'&&g.activity.id==='lake-chart'
+ return o.label==='Fold'&&g.activity.id==='lake-chart'
 }
 const cue=(element,value)=>{
   if(value&&element.getAttribute('aria-label')!==value){
@@ -562,7 +562,7 @@ export function hud(g){
   // Keep the real input bindings intact. When a shortcut and a prompt
   // do the same thing, show the one where a thumb will expect it.
   const duplicate=q=>!q||q.id==='park'||q.id==='deep-echo'||q.id==='deep-bell'||exitAlias(g,q)||
-    deckBell&&q.label==='Ring bell'
+    deckBell&&q.label==='Ring'
   const main=!duplicate(o),alt=!duplicate(s)
   const borrow=foot&&p.grounded&&(o?.id==='ride'||s?.id==='ride')
   const call=!focus&&(bike||foot&&!!g.nav?.bike)&&!borrow
@@ -571,7 +571,7 @@ export function hud(g){
   const walk=touch&&!act?.noMove&&act?.id!=='booth'&&act?.id!=='slow-blink'&&act?.id!=='embark'
   const jump=touch&&!act?.noJump&&mode!=='seat'&&!table&&!leaf&&
     !['skips','fish','potluck','embark','window','last-summer'].includes(act?.id)
-  const reverse=alt&&(!main||!act?.flippers&&(negative(o)&&!negative(s)||s.id==='ride'||s.label==='Borrow bike'))
+  const reverse=alt&&(!main||!act?.flippers&&(negative(o)&&!negative(s)||s.id==='ride'||s.label==='Borrow'))
   const first=reverse?'secondary':main?'primary':''
   const second=main&&alt?(reverse?'primary':'secondary'):''
   const lower=!!(first&&!second&&!call&&!exit&&!table&&!leaf&&negative(main?o:s))
@@ -641,7 +641,7 @@ export function hud(g){
     }
   }
   const parking=bike&&g.bikes?.parking
-  const loanLabel=parking?'Stay on':bike?'Hop off':borrow?(o.id==='ride'?o.label:s.label):g.nav?.bike?'Fold away bike map':'Borrow a bike'
+  const loanLabel=parking?'Ride':bike?'Dismount':borrow?(o.id==='ride'?o.label:s.label):g.nav?.bike?'Fold away bike map':'Borrow a bike'
   const action=node('quickbike'),chime=node('quickbell')
   cue(action,loanLabel)
   const shortcuts=[
