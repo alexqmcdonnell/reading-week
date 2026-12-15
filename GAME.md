@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 16
+Browser edition · 15 December 2026 · game build 17
+
+Build 17: hold jump as you rise from a dive and you break the surface in one motion, straight into the pop. Races play a real song, Open Road by Jason Shaw, in place of the synthesised theme. Sound and music are back the moment you return to the game tab. The lakeshore path by Outpost Eight no longer hugs the island loop; it runs inland with one clean link across.
 
 Build 16: jump while swimming for a little pop up out of the water, like a water polo player, with a splash on the way up and down.
 

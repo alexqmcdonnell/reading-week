@@ -49,6 +49,15 @@ export function resetMotion(g){
   return q
 }
 
+// Rising out of a dive with jump held carries straight on into the
+// swimmer's pop, a little higher for the speed coming up.
+export function swimPop(g,scale=1.35){
+  const p=g.player,q=states.get(p)
+  if(!q||p.mode!=='swim'||q.hop>0)return
+  q.hop=1e-4;q.hopScale=scale
+  FX(g,p,'splash',.5)
+}
+
 // A short, real ballistic hop. Use the ordinary ground sweep and air
 // steering so a tree catches you, a slope changes your landing and a
 // quick turn can still save you. Never write a new position directly.
@@ -472,9 +481,9 @@ function strokes(g,p,q,dt,d){
         q.hop=0
         FX(g,p,'splash',.5)
         g.fx?.('splash',p.x,.06,p.z)
-      }else pop=HOP_HEIGHT*sin(PI*u)*(1-.25*u)
+      }else pop=HOP_HEIGHT*(q.hopScale||1)*sin(PI*u)*(1-.25*u)
     }
-    p.swimHop=pop/HOP_HEIGHT
+    p.swimHop=min(1,pop/HOP_HEIGHT)
     p.y=-1.15+.027*sin(2*p.stride)*(1-p.swimHop)+pop
     p.air=p.vy=0;p.grounded=false;p.wade=1
   }
@@ -561,7 +570,7 @@ function tick(g,p,q,dt){
     // Treading water, jump is a little pop up out of the water and back:
     // a water polo lift, not a leap.
     if(swim&&q.jump>0&&!(q.hop>0)){
-      q.hop=1e-4
+      q.hop=1e-4;q.hopScale=1
       FX(g,p,'splash',.42)
       g.fx?.('splash',p.x,.06,p.z)
     }

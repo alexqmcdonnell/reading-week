@@ -739,11 +739,31 @@ export function radio(g){
       unlock()
     }else if(c.state!=='running'||!unlocked)resume(true)
   }
+  // Leaving the tab freezes the whole mix in place rather than letting
+  // it run on unheard: every loop, song and scheduled note is still
+  // exactly where it was on return, so sound is back at once.
+  let nap=0
+  const retries=[]
   function visible(){
     hidden=!!globalThis.document?.hidden
     watchStart=0;lastClock=-1
+    clearTimeout(nap)
+    for(const id of retries.splice(0))clearTimeout(id)
     setLevel()
-    if(!hidden){resume();schedule()}
+    if(hidden){
+      const ctx=c
+      if(ctx?.state==='running')nap=setTimeout(()=>{
+        if(hidden&&ctx===c&&ctx.state==='running')try{ctx.suspend?.()?.catch?.(()=>{})}catch{}
+      },120)
+      return
+    }
+    resume();schedule()
+    // A phone can take a beat to hand the output back. Keep asking
+    // rather than waiting for the next tap.
+    for(const ms of [60,180,400,800,1400,2200])retries.push(setTimeout(()=>{
+      if(hidden||!c||c.state==='running'||c.state==='closed')return
+      resume();setLevel()
+    },ms))
   }
   function unlock(){
     if(dead)return

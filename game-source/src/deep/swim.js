@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.module.js'
 import {clamp,smooth,mix} from '../shore.js'
 import {follow} from '../pursuit.js'
-import {resetMotion} from '../motion.js'
+import {resetMotion,swimPop} from '../motion.js'
 const {sin,cos,abs,min,max,atan2,hypot,PI,exp}=Math
 const wrap=a=>atan2(sin(a),cos(a))
 const vec=()=>new T.Vector3()
@@ -185,9 +185,11 @@ export function swim(g,d){
     const sway=.051*sin(g.time*1.98)
     for(let j=0;j<count;j++)step(dt/count,sway)
     if(ascend&&d.depth<.142){
-      const fins=p.flyingFins&&i.jumpHeld
+      const fins=p.flyingFins&&i.jumpHeld,held=i.jumpHeld
       g.finish()
       if(fins)breach()
+      // Still holding jump at the surface: break it in one motion.
+      if(held&&p.mode==='swim')swimPop(g)
       return
     }
     camera(dt)

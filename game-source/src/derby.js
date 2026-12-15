@@ -311,6 +311,7 @@ export function derby(g){
      }}
    if(!g.begin(q))return
    active=q;photo=null;g.noPosition=true
+   theme.prime()
    if(prior){theatre.hide();prior=null;reveal=0;cooldown=null}
    route.gate??=apparatus.finish(route)
    theatre??=finish(g)
