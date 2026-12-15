@@ -228,13 +228,12 @@ export function bicycles(g){
    if(p.mode==='bike')return requestPark()
    if(p.mode!=='foot')return
    if(p.airborneRoof||p.climb||g.glider?.flying||!p.grounded){
-     if(!g.activity){if(g.nav?.bike)endSearch();else find()}
+     if(g.nav?.bike)endSearch()
      return
    }
    const b=nearest()
    if(b)return mount(b)
    if(g.nav?.bike)return endSearch()
-   if(!g.activity)find()
  }
  function borrowAt(start){
    if(p.mode==='bike')return true

@@ -23,17 +23,17 @@ const color='#e9dcbc'
 const verbs=[
  ['WASD','Move or steer'],['Shift','Sprint'],['Mouse','Look around'],['J L','Look left or right'],['U K','Look up or down'],
  ['Space','Jump'],['E','Act or talk'],['F','Second action'],['X','Leave an activity'],
- ['G','Find, ride or park a bike'],['B','Ring the bell'],['C','Camera'],['Q','Quick snack'],['T','Hold to skip time'],
+ ['G','Ride or park a bike'],['B','Ring the bell'],['C','Camera'],['Q','Quick snack'],['T','Hold to skip time'],
  ['M','Map and pause'],['Tab','Backpack'],['V','Club pins'],['/','Options']
 ]
 const gamepad=[
  ['L','Move or steer'],['R','Look around'],['RT','Sprint or pedal'],['LT','Brake'],
  ['X','Jump'],['A','Act or talk'],['B','Second action'],['View','Leave an activity'],
- ['RB','Find, ride or park a bike'],['LB','Ring the bell'],['↑','Camera'],['↓','Quick snack'],
+ ['RB','Ride or park a bike'],['LB','Ring the bell'],['↑','Camera'],['↓','Quick snack'],
  ['→','Hold to skip time'],['Menu','Map and pause'],['Y','Backpack'],['R','Scroll the guide']
 ]
 const touchKeys=[
- ['jump','Jump'],['bell','Ring the bell'],['bike','Find a bike'],['foot','Hop off'],
+ ['jump','Jump'],['bell','Ring the bell'],['foot','Hop off'],
  ['camera','Camera'],['clock','Skip time · hold'],['map','Map and pause'],['stop','Leave activity']
 ]
 function pinPill(k,profile){

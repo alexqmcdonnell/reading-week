@@ -565,7 +565,7 @@ export function hud(g){
     deckBell&&q.label==='Ring bell'
   const main=!duplicate(o),alt=!duplicate(s)
   const borrow=foot&&p.grounded&&(o?.id==='ride'||s?.id==='ride')
-  const call=!focus&&(bike||foot)&&!borrow
+  const call=!focus&&(bike||foot&&!!g.nav?.bike)&&!borrow
   const use=!!quick&&!focus
   const cam=!!g.photos&&(deep&&o?.id!=='deep-view'||!act)
   const walk=touch&&!act?.noMove&&act?.id!=='booth'&&act?.id!=='slow-blink'&&act?.id!=='embark'
@@ -641,7 +641,7 @@ export function hud(g){
     }
   }
   const parking=bike&&g.bikes?.parking
-  const loanLabel=parking?'Stay on':bike?'Hop off':borrow?(o.id==='ride'?o.label:s.label):g.nav?.bike?'Fold away bike map':'Find a bike'
+  const loanLabel=parking?'Stay on':bike?'Hop off':borrow?(o.id==='ride'?o.label:s.label):g.nav?.bike?'Fold away bike map':'Borrow a bike'
   const action=node('quickbike'),chime=node('quickbell')
   cue(action,loanLabel)
   const shortcuts=[

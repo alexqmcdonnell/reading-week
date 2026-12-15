@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 14 December 2026 · game build 7
+Browser edition · 15 December 2026 · game build 8
+
+Build 8 removes the Find a bike button. To ride, walk up to a bike and borrow it.
 
 Build 7 fixes a crash when a glider landing sets a new distance record. Desktop action buttons now follow people and objects in the world. The geese have found some quieter places to nest. Existing saves remain compatible on the same origin.
 
