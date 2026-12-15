@@ -21,4 +21,4 @@ Imported from `Reading-Week-Full-Project.zip` (game build 7, 14 Dec 2026). Commi
 
 Pushing to `main` with changes under `site/` runs `.github/workflows/pages.yml`, which republishes `site/` as the `gh-pages` branch. GitHub Pages serves that branch. The URL stays the same, so browser saves (stored per origin) carry across updates.
 
-One-time setting: **Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` / `(root)`**.
+Pages is set to deploy from the `gh-pages` branch (root). If it ever stops serving, check Settings → Pages.
