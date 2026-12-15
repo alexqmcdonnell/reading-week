@@ -4,7 +4,7 @@ import {terraceLife} from './penthouse.js'
 // of timber and glazed field stations. Same stone plinth, new light.
 import {STONE,SLATE,SEAM,WOOD,BOARD,ASHLAR,WINDOW,STANDARD,FLAT} from './fabric.js'
 import {numbers,plaque,print} from './paint.js'
-import {nameboard,lantern} from './walls.js'
+import {nameboard,lantern,run,quoin} from './walls.js'
 import {hip,needle} from './roof.js'
 const {PI,cos,sin,min,max,round}=Math
 const oak=0xbc8154,sun=0xffc459,copper=0x558d80,ivory=0xffedce,stucco=0xe0d3bc,
@@ -22,7 +22,7 @@ export function ribbons(s,a){
  const D=b.kind==='dorm'
  const paint=b.id==='arena'?0x113f2f:b.colour
  if(upper){
-  c.box(0,h+upper*storey*.5,.024,L,upper*storey,.34,k?0x31504b:paint,ASHLAR,'f')
+  c.box(0,h+upper*storey*.5,.024,run(a,L,.024,.34),upper*storey,.34,k?0x31504b:paint,ASHLAR,'f')
   for(let j=0;j<upper;j++){
    const y=h+(j+.5)*storey
    const H=storey*(k?.837:D?.634:.72)
@@ -43,9 +43,10 @@ export function ribbons(s,a){
     c.box(X-step/2,y,.224+depth*.5,k?.135:.094,H+.138,depth,trim,k?WOOD:FLAT,'frlt')
    }
    c.box(0,y+.26*H,.356,L-.246,.082,.091,k?bronze:ivory)
-   c.box(0,y-.5*H-.098,.24,L+.225,.147,.437,masonry)
-   c.box(0,y+.5*H+.169,.501,L+.431,.228,.764,masonry)
-   f.box(0,y+.5*H+.047,.868,L+.438,.078,.096,black)
+   // Sills, hoods and drips turn the corners (see run in walls.js).
+   c.box(0,y-.5*H-.098,.24,run(a,L,.24,.437),.147,.437,masonry)
+   c.box(0,y+.5*H+.169,.501,run(a,L,.501,.764),.228,.764,masonry)
+   f.box(0,y+.5*H+.047,.868,run(a,L,.868,.096),.078,.096,black)
    if(D&&a.side==='front'){
     for(let dir of sides){
      const x=dir*(L*.391)
@@ -60,13 +61,16 @@ export function ribbons(s,a){
  }
  // Cast-in-place pilasters continue between ground-floor windows.
  for(let i=0;i<=a.n;i++){
-  const x=(i-a.n/2)*a.m
-  c.box(x,cap/2,.211,k?.214:.371,cap+.1,.376,columns,k?WOOD:ASHLAR,'frl')
-  c.box(x,.394,.255,.445,.921,.468,slate)
+  const x=(i-a.n/2)*a.m,end=i===0?-1:i===a.n?1:0
+  // The end pilasters are quoins, one piece across the corner.
+  const at=(k,z,d)=>end?quoin(a,k,z,d).map((v,j)=>j?v:v*end):[x,k*2]
+  const [p,P]=at(k?.107:.1855,.211,.376),[q,Q]=at(.2225,.255,.468)
+  c.box(p,cap/2,.211,P,cap+.1,.376,columns,k?WOOD:ASHLAR,'frl')
+  c.box(q,.394,.255,Q,.921,.468,slate)
   if(k)f.box(x+.164,cap/2,.437,.083,cap,.18,walnut,WOOD,'frl')
  }
- c.box(0,h-.068,.24,L+.54,.318,.61,masonry)
- c.box(0,cap,.195,L+.54,.421,.649,stucco)
+ c.box(0,h-.068,.24,run(a,L,.24,.61),.318,.61,masonry)
+ c.box(0,cap,.195,run(a,L,.195,.649),.421,.649,stucco)
  if(!no)return
  const width=min(L*.64,9.57)
  if(a.side!=='front'||!portico(s)){

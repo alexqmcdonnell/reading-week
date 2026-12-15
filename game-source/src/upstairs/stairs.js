@@ -1,5 +1,6 @@
 import {offset} from '../shore.js'
 import {ASHLAR,WOOD,PARQUET,FLAT,BOARD} from '../college/fabric.js'
+import {run} from '../college/walls.js'
 const {abs,hypot,min,max,round,PI}=Math
 const amber=0xffdc96,spruce=0x194344,oak=0xb57444,walnut=0x59332a,
  brass=0xe5af55,claret=0x983743,cream=0xffe3b7,ink=0x232f38
@@ -190,7 +191,7 @@ export function galleryFace(s,a){
      }
    }
    if(i){
-     c.box(0,base,.166,a.L,.143,.162,trim,ASHLAR,'ftu')
+     c.box(0,base,.166,run(a,a.L,.166,.162),.143,.162,trim,ASHLAR,'ftu')
      f.box(0,base,-.193,a.L-.318,.214,.125,colour,WOOD,'btu')
      f.box(0,base-.077,-.259,a.L-.341,.045,.04,brass,FLAT,'b')
    }

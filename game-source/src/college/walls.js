@@ -249,6 +249,21 @@ function entrance(s,a){
   }
  }
 }
+// Reliefs standing proud of the wall turn its corners rather than
+// stopping short of them. Walls are .34 thick on the face line; the long
+// faces (front, back) span the corner, the returns stop inside them. So
+// a course on a long face runs out over the return's course, and the
+// return's course runs on to meet its back. They abut and never overlap,
+// so neither top z-fights.
+const long=a=>abs(sin(a.a))<.5
+export function lap(a,z,d){return long(a)?max(0,z+d*.5-.17):max(0,z-d*.5+.17)}
+export function run(a,L,z,d){return L+2*lap(a,z,d)}
+// A corner piece whose inner edge sits k in from the outer corner. Both
+// faces show the same width. Returns [centre, length] along the face.
+export function quoin(a,k,z,d){
+ const inner=a.L*.5-k+(long(a)?0:.34),outer=a.L*.5+lap(a,z,d)
+ return [(inner+outer)*.5,max(0,outer-inner)]
+}
 function elevation(s,a){
  const {b,core:c,fine:f,glass:g,big,trade,wall,trim,mat,cap,storey,ginger}=s
  const L=a.L,isMain=a.side==='front',display=trade&&isMain
@@ -286,31 +301,36 @@ function elevation(s,a){
     }else sash(c,f,x,z,.17,min(L/total*.51,big?1.64:1.3),storey*(blind?.547:.635),trim,s.frame,s.R,blind)
    }
    if(i>0){
-    c.box(0,y-storey*.5,.176,L,.135,.16,s.trim,ASHLAR,'ftu')
-    f.box(0,y-storey*.5-.09,.194,L,.052,.129,soot,FLAT,'fu')
+    c.box(0,y-storey*.5,.176,run(a,L,.176,.16),.135,.16,s.trim,ASHLAR,'ftu')
+    f.box(0,y-storey*.5-.09,.194,run(a,L,.194,.129),.052,.129,soot,FLAT,'fu')
    }
   }
  }
- if(!s.ribbon)c.box(0,h-.082,.21,L,.236,.227,display?b.colour:trim,FLAT,'frltu')
- if(!s.ribbon)c.box(0,cap-.119,.26,L+.55,.245,.39,s.edge,FLAT,'frltu')
- if(!s.ribbon)f.box(0,cap-.364,.212,L,.112,.183,trim,FLAT,'ftu')
+ if(!s.ribbon)c.box(0,h-.082,.21,run(a,L,.21,.227),.236,.227,display?b.colour:trim,FLAT,'frltu')
+ if(!s.ribbon)c.box(0,cap-.119,.26,run(a,L,.26,.39),.245,.39,s.edge,FLAT,'frltu')
+ if(!s.ribbon)f.box(0,cap-.364,.212,run(a,L,.212,.183),.112,.183,trim,FLAT,'ftu')
  if(big&&!s.ribbon){
   for(let i=0;i<=n;i++){
    const X=(i-n/2)*M
    if(i&&i<n&&(i%2===0||abs(X)<2.2))continue
-   c.box(X,cap*.5-.22,.211,.36,cap+.094,.258,trim,ASHLAR,'flr')
-   f.box(X,.38,.31,.52,.96,.42,0xb5a28a,ASHLAR)
-   f.box(X,cap-.42,.304,.49,.26,.345,trim)
+   // The end piers are quoins: one piece per course across the corner.
+   const end=i===0||i===n?(X<0?-1:1):0
+   const at=(k,z,d)=>end?quoin(a,k,z,d).map((v,j)=>j?v:v*end):[X,k*2]
+   const [p,P]=at(.18,.211,.258),[q,Q]=at(.26,.31,.42),[r,R]=at(.245,.304,.345)
+   c.box(p,cap*.5-.22,.211,P,cap+.094,.258,trim,ASHLAR,'flr')
+   f.box(q,.38,.31,Q,.96,.42,0xb5a28a,ASHLAR)
+   f.box(r,cap-.42,.304,R,.26,.345,trim)
   }
  }
  for(const side of [-1,1]){
-  const x=side*(L/2-.135)
-  c.box(x,cap/2,.228,.273,cap,.198,display?b.colour:trim,FLAT,'frl')
-  f.box(x,.49,.24,.302,1.12,.252,0x8e7d6e,ASHLAR)
+  const [x,X]=quoin(a,.2715,.228,.198),[y,Y]=quoin(a,.286,.24,.252)
+  c.box(side*x,cap/2,.228,X,cap,.198,display?b.colour:trim,FLAT,'frl')
+  f.box(side*y,.49,.24,Y,1.12,.252,0x8e7d6e,ASHLAR)
   const w=(L*.5-(a.hasDoor?a.w*.5:0))
   const m=a.hasDoor?a.w*.5+w/2:w/2
   f.box(m*side,.104,-.186,w,.208,.085,soot,WOOD,'btlr')
-  c.box(m*side,.072,.182,w,.447,.124,display?b.colour:0x968b80,ASHLAR,'frlt')
+  const e=lap(a,.182,.124)
+  c.box((m+e*.5)*side,.072,.182,w+e,.447,.124,display?b.colour:0x968b80,ASHLAR,'frlt')
  }
 }
 // Reserve a building in the world before its architecture enters the

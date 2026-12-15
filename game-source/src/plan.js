@@ -14,6 +14,8 @@ export function university(){
  const buildings=[],paths=[],spots=[],lifeSlots=[],patches=[],groveSites=[],docks=[],runs=[]
  const E=Math.PI/2,W=-E,N=Math.PI,S=0
  let district='jubilee'
+ // `pad` keeps a building on the level its foundations were graded at
+ // when it has since been set back a metre or two from a path.
  function add(id,name,kind,x,z,w,d,rot=0,levels=2,colour,extra={}){
    const b={id,name,kind,x,z,w,d,rot,levels,colour,district,...extra}
    b.doors??=school.includes(kind)?['front','back']:['front']
@@ -76,12 +78,14 @@ export function university(){
  ['spoon','Common Soup','cafe','#286968']]
  // Lots grew around the old printing lane and the hill bend. Keep
  // the club house, laundry cable and the Cyclists' Co-op on the brow.
+ // Every corner stays clear of Cedar Lane, Eden Way and the hill
+ // crossing; the last shop turns with the street where it bends.
  const frontages=[
     [-13,54,E,2],[13,54,W,3],
-    [-13.63,68.35,E+.086,1],[15.93,68.76,W-.114,2],
-    [-10.36,85.79,E-.18,3],[16.96,86.46,W-.147,1],
-    [-6.45,99.27,E+.107,2],[18.9,100.3,W-.155,3],
-    [-2.54,114.4,E+.249,1],[23.64,114,W-.11,2]
+    [-13.33,68.05,E+.086,1],[15.23,67.86,W-.114,2],
+    [-10.36,85.99,E-.105,3],[16.96,86.46,W-.147,1],
+    [-6.45,99.27,E+.107,2],[19.3,99.9,W-.08,3],
+    [-2.04,114.2,E+.249,1],[23.44,114.1,W+.09,2]
  ]
  row.forEach(([id,name,kind,col],i)=>{
    const [x,z,rotation,storeys]=frontages[i]
@@ -131,7 +135,7 @@ export function university(){
  add('tuck','Tuck House','dorm',94,186,34,22,S,3,'#185e63')
  add('maple','Maple Shed','cafe',16,232,15,10,N,1,'#9f4728')
  add('market','Saturday Market','barn',90,236,29,19,S,1,'#762818',{doors:['front','back','right','left']})
- add('ferry','Tuck Ferry Terminal','shop',47,274,20,12,S,1,'#24536d',{doors:['front','back']})
+ add('ferry','Tuck Ferry Terminal','shop',46.7,272.3,20,12,S,1,'#24536d',{doors:['front','back']})
  add('boathouse','Borrow a Boat','boathouse',88,273,21,12,S,1,'#8f342a',{doors:['front','back']})
  add('chippy','Off The Hook','shop',28,275,11,11,S,2,'#176057')
  add('dive','The Common Loon','pub',123,245,25,16,S,2,'#822928')
@@ -153,12 +157,12 @@ export function university(){
  district='fens'
  add('orchid','Orchid Room','greenhouse',104,-29,20,16,W,1,'#1e705a')
  add('aquatic','Fisheries Lab','science',158,-47,34,22,S,2,'#265f70')
- add('pond','Wetlands Cabin','house',304,-17,12,12,S,1,'#186354')
+ add('pond','Wetlands Cabin','house',305.4,-17.8,12,12,S,1,'#186354',{pad:[304,-17]})
  add('apiary','Pollinator House','barn',225,-90,16,12,S,1,'#bc6a31')
  add('gallery','Open Air Studio','arts',144,44,31,18,W,2,'#843437')
  add('chapel','The Hush','library',209,54,19,15,N,1,'#654743')
  add('rope','Knot Club','barn',348,66,20,15,N,1,'#792729')
- add('field','Outpost Eight','boathouse',446,148,26,18,W,2,'#294457')
+ add('field','Outpost Eight','boathouse',446.9,148,26,18,W,2,'#294457',{pad:[446,148]})
  ride('lakeshorePath',5.1,[70,-61],[93,-62],[121,-39],[153,-26],[192,-16],[228,-25],[262,-16],[306,3],[361,6],[391,16],[417,42],[414,87],[423,124],[424,149],[415,190],[397,262],[367,293])
  stone('willow',4.2,[69,16],[95,14],[125,19],[167,21],[209,29],[251,25],[277,7],[306,3])
  stone('pathArts',4.5,[69,40],[93,47],[124,45],[134,44])
@@ -186,14 +190,14 @@ export function university(){
  // across the garden commons rather than lining up with a survey grid.
  const lots=[
    [-166.4,-66.8,1.20,2,'#9a4030'],[-132,-81.4,-.97,2,'#31564b'],
-   [-161.3,-33.05,.11,1,'#345276'],[-128,-59.6,-1.85,2,'#b85f36'],
+   [-161.3,-33.05,.11,1,'#345276'],[-129,-59.6,-1.85,2,'#b85f36'],
    [-171.7,-9.3,1.57,2,'#5c664a'],[-129.2,-20.7,-1.85,1,'#993d33'],
    [-166.4,12.3,2.39,1,'#277076'],[-116.7,17.6,-1.17,2,'#735044'],
    [-163.8,34.4,1.31,2,'#a6572a'],[-130.5,34.4,-1.89,1,'#366052'],
    [-160.8,72.7,2.41,2,'#823639'],[-117.8,67.8,-1.28,2,'#335675']
  ]
  lots.forEach(([x,z,rot,levels,tint],i)=>{
-   add('cottage'+i,homes[i]+' House','house',x,z,14+i%3,13,rot,levels,tint)
+   add('cottage'+i,homes[i]+' House','house',x,z,14+i%3,13,rot,levels,tint,i===3?{pad:[-128,-59.6]}:{})
  })
  stone('circle',4.84,[-144,-121],[-146,-86],[-149,-75],[-147,-60],[-145,-46],
     [-142,-35],[-145,-25],[-152,-17],[-155,-9],[-153,-1],[-147,10],[-144,20],
@@ -233,10 +237,10 @@ export function university(){
  add('mill','Cider Works','barn',-192,212,27,18,S,2,'#88442a')
  add('apples','Over Easy','cafe',-228,246,21,14,N,1,'#962e2a')
  add('coops','The Hen House','house',-179,279,16,13,N,1,'#8c482e')
- add('bush','Sugar Shack','barn',-344,234,22,15,S,1,'#90362b')
+ add('bush','Sugar Shack','barn',-343.6,234.2,22,15,S,1,'#90362b',{pad:[-344,234]})
  add('reef','Loon Lake Lodge','dorm',-414,342,27,16,E,2,'#377067')
  add('hut','Bathers Union','boathouse',-291,455,19,15,S,1,'#bf533b')
- add('corral','The Woodshop','barn',-169,401,19,15,W,1,'#aa5142')
+ add('corral','The Woodshop','barn',-170,400.1,19,15,W,1,'#aa5142',{pad:[-169,401]})
  plot('appleFair',-261,229,48,40,'grass',11.6,0,16)
  ride('orchard',5.6,[-177,114],[-164,156],[-159,190],[-155,246],[-169,256],[-228,229],[-276,257],[-349,264],[-383,304],[-386,353],[-357,407],[-317,440],[-311,470])
  dirt('orchardCut',[-217,132],[-217,168],[-225,195],[-228,229],[-210,239],[-208,257],[-202,299],[-190,337],[-192,401],[-223,433],[-275,473],[-311,470])

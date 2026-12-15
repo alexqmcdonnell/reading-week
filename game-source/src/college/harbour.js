@@ -4,6 +4,7 @@ import * as T from '../vendor/three.module.js'
 import {Sheet,STONE,BOARD,WOOD,SEAM,SLATE,FLAT,WINDOW} from './fabric.js'
 import {hip,needle,crossGable} from './roof.js'
 import {print,numbers,plaque} from './paint.js'
+import {quoin,lap} from './walls.js'
 const {PI,sin,cos,max,round}=Math
 const coal=0x213037,rail=0x344247,wax=0xffddae,pine=0xa47556,bark=0x68483a,
  brass=0xbc8a39,metal=0xa38369,faded=0xd8d2ae,dry=0x80634f,oak=0xbd815a,
@@ -238,13 +239,17 @@ export function slip(s){
   c.face(a.U,a.V,a.a);f.face(a.U,a.V,a.a)
   const n=a.n
   for(let j=0;j<=n;j++){
-   const x=(j-n/2)*a.m
-   c.box(x,1.826,.322,.236,3.684,.177,s.trim,WOOD,'frl')
-   f.box(x,.637,.413,.254,.16,.157,bark)
-   for(const k of [0,1])f.box(x,.147+.339*k,.456,.268,.192,.126,0x604f48)
-   f.box(x,2.769,.411,.264,.21,.148,metal)
+   const x=(j-n/2)*a.m,end=j===0?-1:j===n?1:0
+   // The corner posts are single quoins, not two posts side by side.
+   const at=(k,z,d)=>end?quoin(a,k,z,d).map((v,i)=>i?v:v*end):[x,k*2]
+   let [u,U]=at(.118,.322,.177)
+   c.box(u,1.826,.322,U,3.684,.177,s.trim,WOOD,'frl')
+   ;[u,U]=at(.127,.413,.157);f.box(u,.637,.413,U,.16,.157,bark)
+   ;[u,U]=at(.134,.456,.126)
+   for(const k of [0,1])f.box(u,.147+.339*k,.456,U,.192,.126,0x604f48)
+   ;[u,U]=at(.132,.411,.148);f.box(u,2.769,.411,U,.21,.148,metal)
   }
-  const w=a.L*.5-(a.hasDoor?a.w*.5:0)
+  const e=lap(a,.284,.157),w=a.L*.5-(a.hasDoor?a.w*.5:0)+e
   const x=a.hasDoor?a.w*.5+w*.5:w*.5
   for(const i of pair)c.box(i*x,.107,.284,w,.506,.157,rail,STONE,'frlt')
  }

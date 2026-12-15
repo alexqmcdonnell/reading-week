@@ -42,7 +42,7 @@ export function world(ready){
   return y
  }
  for(const b of buildings){
-  b.y=blockHeight(b.x,b.z)
+  b.y=blockHeight(...(b.pad||[b.x,b.z]))
   // Two sides of a terraced court share the grade at its doorways.
   if(b.id==='cottage2')b.y-=.79
   if(b.id==='cottage4')b.y+=.24
