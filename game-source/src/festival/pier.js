@@ -77,7 +77,7 @@ export function jetty(g,skin){
   sign.rotation.y=PI;sign.position.set(-.995,1.346,.019)
   p.add(sign)
   const back=sign.clone()
-  back.position.z=.239;back.rotation.y=0;p.add(back)
+  back.position.z=.239;back.rotation.set(0,0,0);p.add(back)
   let last=-60
   function update(){
     p.visible=hypot(bell.x-g.camera.position.x,bell.z-g.camera.position.z)<96

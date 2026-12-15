@@ -1,6 +1,8 @@
 # Reading Week · Autumn Term
 
-Browser edition · 15 December 2026 · game build 10
+Browser edition · 15 December 2026 · game build 11
+
+Build 11: the Loonlight sign on Horseshoe Pier reads the right way round from the town side.
 
 Build 10: walkers hold their line. Ring your bell and they step aside with a thank-you; come up fast and they jump. Riding into a doorway hops you off and leaves the bike outside. At a standstill the rider leans and puts a foot down. A quiet place name appears under the map as you enter an area or arrive. A drop from a height whooshes and lands with a crouch and a beat's pause. Action buttons are single verbs. No one is on a phone. Flag football spells out hold-and-release.
 
